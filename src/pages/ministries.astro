@@ -1,0 +1,91 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import { contactAbout } from '../lib/contact';
+import { ministries, nextMeeting, site } from '../lib/content';
+import { clockTime } from '../lib/week';
+
+const longDate = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+const names = ministries.map((m) => `${m.light} ${m.bold}`).join(' and ');
+---
+
+<Page title="Ministries" bannerPage description={`${names} at ${site.name} in ${site.address.city}, Indiana.`}>
+  <PageHead light="You don’t have to" bold="do this alone." text="Find people to talk with, pray with and grow with." />
+  <div class="section">
+    {ministries.map((m) => {
+      const next = nextMeeting(m);
+      return (
+        <section id={m.id}>
+          <h2><span class="light">{m.light}</span> {m.bold}</h2>
+          <div>
+            <p class="who">{m.who}</p>
+            <p class="text">{m.text}</p>
+            {next && (
+              <p class="next" data-until={next.date}>
+                <strong>{longDate(next.date)}</strong>
+                <span>{clockTime(next.start)} at {site.address.street}</span>
+              </p>
+            )}
+            <a class="button" href={contactAbout(m.topic)}>{m.button}</a>
+          </div>
+        </section>
+      );
+    })}
+  </div>
+</Page>
+
+<script>
+  import { hidePast } from '../lib/hide-past';
+  hidePast();
+</script>
+
+<style>
+  section {
+    display: grid;
+    gap: 1.25rem 4rem;
+    padding: 2.5rem 0 3.5rem;
+    border-top: 4px solid var(--black);
+    scroll-margin-top: 6rem;
+  }
+  h2 {
+    font-size: clamp(3.4rem, 9vw, 6rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 800;
+  }
+  h2 .light {
+    display: block;
+  }
+  p {
+    margin: 0 0 1.5rem;
+  }
+  .who {
+    margin-bottom: 0.25rem;
+    font-weight: 700;
+  }
+  .text {
+    font-size: 1.35rem;
+    line-height: 1.5;
+    max-width: 40ch;
+  }
+  .next {
+    display: grid;
+    padding: 1.1rem 0 1.2rem;
+    border-block: 1px solid #b5b5b5;
+  }
+  .next[hidden] {
+    display: none;
+  }
+  .next strong {
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    letter-spacing: -0.035em;
+    line-height: 1.2;
+    color: var(--accent);
+  }
+  @media (min-width: 60rem) {
+    section {
+      grid-template-columns: 1fr 1.2fr;
+    }
+  }
+</style>

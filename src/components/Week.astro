@@ -1,5 +1,5 @@
 ---
-import { gatherings, services, site } from '../lib/content';
+import { gatherings, ministries, nextMeeting, services, site } from '../lib/content';
 import { clockTime, DAYS, timeRange } from '../lib/week';
 import { Image } from 'astro:assets';
 import FifthSunday from './FifthSunday.astro';
@@ -10,6 +10,9 @@ const others = gatherings.weekly.filter((g) => g.kind !== 'service');
 const days = DAYS.map((day) => ({ day, items: others.filter((g) => g.day === day) })).filter(
   (d) => d.items.length > 0,
 );
+// A ministry's next date is in the ministries row instead.
+const shown = ministries.map(nextMeeting);
+const special = gatherings.special.filter((s) => !shown.includes(s));
 const longDate = (date: string) =>
   new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
     timeZone: 'UTC',
@@ -61,7 +64,7 @@ const longDate = (date: string) =>
     ))}
   </div>
   <FifthSunday />
-  {gatherings.special.map((event) => (
+  {special.map((event) => (
     <p class="special" data-until={event.date}>
       <strong>{event.title}</strong>
       <span>{longDate(event.date)} at {clockTime(event.start)}</span>
@@ -72,7 +75,8 @@ const longDate = (date: string) =>
 
 <script>
   import { closedOn, closures, parseDay } from '../lib/closures';
-  import { churchToday, daysBetween, monthAndDay } from '../lib/fifth-sunday';
+  import { churchToday, monthAndDay } from '../lib/fifth-sunday';
+  import { hidePast } from '../lib/hide-past';
   import { whatsOn, type Gathering } from '../lib/now';
 
   const rows = [...document.querySelectorAll<HTMLElement>('[data-slot]')];
@@ -95,10 +99,7 @@ const longDate = (date: string) =>
       : `Back ${monthAndDay(parseDay(closure.back))}`;
     note.hidden = false;
   }
-  for (const event of document.querySelectorAll<HTMLElement>('[data-until]')) {
-    const [year = 0, month = 0, day = 0] = (event.dataset.until ?? '').split('-').map(Number);
-    event.hidden = daysBetween(today, { year, month, day }) < 0;
-  }
+  hidePast();
 </script>
 
 <style>

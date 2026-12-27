@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import Arrow from '../components/Arrow.astro';
 import Banner from '../components/Banner.astro';
+import Ministries from '../components/Ministries.astro';
 import Week from '../components/Week.astro';
 import cafePhoto from '../assets/cafe.jpg';
 import crowdPhoto from '../assets/worship-crowd.jpg';
@@ -23,6 +24,8 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   <Banner />
 
   <Week />
+
+  <Ministries />
 
   <section class="cafe" aria-labelledby="cafe-title">
     <Image

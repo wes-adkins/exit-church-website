@@ -122,7 +122,7 @@ const t = spanish
   select,
   textarea {
     width: 100%;
-    min-height: 3.25rem;
+    height: 3.5rem;
     padding: 0.7rem 0.85rem;
     border: 2px solid #6b7280;
     border-radius: 0;
@@ -130,7 +130,15 @@ const t = spanish
     color: var(--black);
     font: inherit;
   }
+  /* The browser's own drop-down style is a different size on every device, so it's drawn like the other fields. */
+  select {
+    appearance: none;
+    padding-right: 3rem;
+    background: var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.5'%3E%3Cpath d='m5 9 7 7 7-7'/%3E%3C/svg%3E") no-repeat right 0.9rem center / 1.25rem;
+    cursor: pointer;
+  }
   textarea {
+    height: auto;
     resize: vertical;
   }
   input:focus-visible,

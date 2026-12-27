@@ -4,7 +4,7 @@ import PageHead from '../components/PageHead.astro';
 import Arrow from '../components/Arrow.astro';
 import photo from '../assets/next-steps.jpg';
 import { contactAbout } from '../lib/contact';
-import { site } from '../lib/content';
+import { ministries, site } from '../lib/content';
 import { links } from '../lib/links';
 
 const groups = [
@@ -22,8 +22,7 @@ const groups = [
     bold: 'your people',
     steps: [
       { title: 'Join a group', text: 'See which groups are open right now.', href: links.findGroup },
-      { title: 'Ignite, for ages 18 to 25', text: 'Honest conversation, God’s Word and good friends.', href: contactAbout('ignite') },
-      { title: 'Men of Valor', text: 'Our men’s ministry. Dates are on the calendar.', href: '/calendar' },
+      ...ministries.map((m) => ({ title: `${m.light} ${m.bold}`, text: m.text, href: `/ministries#${m.id}` })),
     ],
   },
   {

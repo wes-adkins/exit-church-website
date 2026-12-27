@@ -1,0 +1,20 @@
+[
+  {
+    "id": "men-of-valor",
+    "light": "Men of",
+    "bold": "Valor",
+    "who": "For men",
+    "text": "Our men’s ministry. Come to the next gathering and meet the guys.",
+    "topic": "men",
+    "button": "Ask about Men of Valor"
+  },
+  {
+    "id": "ignite-youth",
+    "light": "Ignite",
+    "bold": "Youth",
+    "who": "Ages 18 to 25",
+    "text": "Honest conversation, God’s Word and good friends.",
+    "topic": "ignite",
+    "button": "Ask about Ignite Youth"
+  }
+]

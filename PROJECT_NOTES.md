@@ -142,6 +142,12 @@ Prayer, Contact.
   owner's other site. Square corners and the slanted Give end keep it in this site's style. Phones are unchanged.
   Simplified the same day because the top looked busy: no outline, no strip above it, no small line under each link. The
   renovation notice is off the home banner; "Back January 10" sits beside the Sunday times there instead.
+- 2026-12-27, seventh round: ministries are in `src/data/ministries.json` (Men of Valor, Ignite Youth). They fill a home
+  page row, the Ministries menu and the `/ministries` page. A ministry's next date comes from the special event with the
+  same name in `gatherings.json`, and hides itself afterward. College Night is the `offer` on Thursday in
+  `gatherings.json`. Belief answers slide open. Footer has social icons. Every page ends with clear space above the slant.
+  **To confirm:** the owner says "Ignite Youth"; the old site says ages 18 to 25, Wednesday 6:30. The Ignite group photo
+  on the old site isn't used until the owner confirms everyone in it is an adult or has permission.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files

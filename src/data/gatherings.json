@@ -37,7 +37,12 @@
       "day": "Thursday",
       "start": "19:00",
       "end": "01:00",
-      "detail": "College Night: 10% off with a valid college ID."
+      "detail": "College Night: 10% off with a valid college ID.",
+      "offer": {
+        "title": "College Night",
+        "deal": "10% off",
+        "note": "with a valid college ID"
+      }
     },
     {
       "title": "The Eleventh Hour Cafe",

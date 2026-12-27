@@ -25,12 +25,18 @@ import { timeRange } from '../lib/week';
         </div>
       </div>
       <ClosureNotice kind="cafe" />
+      {cafeNights.map((n) => n.offer && (
+        <div class="offer">
+          <h2><span class="light">{n.day}s are</span> {n.offer.title}</h2>
+          <p><strong>{n.offer.deal}</strong> {n.offer.note}</p>
+        </div>
+      ))}
       <ul class="nights">
         {cafeNights.map((n) => (
           <li>
             <h2>{n.day}</h2>
             <span class="time">{timeRange(n.start, n.end)}</span>
-            <span>{n.detail}</span>
+            <span>{n.offer ? n.offer.title : n.detail}</span>
           </li>
         ))}
       </ul>
@@ -70,6 +76,37 @@ import { timeRange } from '../lib/week';
     margin: 1.5rem 0 2.75rem;
     font-size: 1.25rem;
     max-width: 50ch;
+  }
+  .offer {
+    display: grid;
+    gap: 1.25rem 3rem;
+    margin-bottom: 3rem;
+    padding: 2.25rem 1.75rem;
+    background: var(--black);
+    color: var(--white);
+  }
+  .offer h2 {
+    font-size: clamp(2.4rem, 6vw, 4.25rem);
+    line-height: 0.98;
+    letter-spacing: -0.05em;
+    font-weight: 800;
+  }
+  .offer h2 .light {
+    display: block;
+  }
+  .offer p {
+    margin: 0;
+    font-size: 1.35rem;
+    font-weight: 500;
+  }
+  .offer strong {
+    display: block;
+    font-size: clamp(4rem, 11vw, 7rem);
+    font-weight: 800;
+    letter-spacing: -0.065em;
+    line-height: 0.95;
+    white-space: nowrap;
+    color: var(--accent);
   }
   .nights {
     list-style: none;
@@ -120,6 +157,11 @@ import { timeRange } from '../lib/week';
     }
   }
   @media (min-width: 60rem) {
+    .offer {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      padding: 3rem;
+    }
     .intro {
       display: grid;
       grid-template-columns: auto 1fr;

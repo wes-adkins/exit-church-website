@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import photo from '../assets/banner-worship.jpg';
-import pastorsPhoto from '../assets/pastors.jpg';
+import pastorsPhoto from '../assets/pastors-close.jpg';
 import { about, site } from '../lib/content';
 ---
 
@@ -37,12 +37,37 @@ import { about, site } from '../lib/content';
       {about.beliefs.map((b) => (
         <details>
           <summary><h3>{b.title}</h3></summary>
-          <p>{b.text}</p>
+          <div class="answer"><p>{b.text}</p></div>
         </details>
       ))}
     </div>
   </section>
 </Page>
+
+<script>
+  // Slides each answer open and closed. Without JavaScript, or when less motion is asked for, they simply open.
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const item of document.querySelectorAll<HTMLDetailsElement>('.beliefs details')) {
+    const answer = item.querySelector<HTMLElement>('.answer')!;
+    let slide: Animation | undefined;
+    item.querySelector('summary')!.addEventListener('click', (event) => {
+      if (calm.matches) return;
+      event.preventDefault();
+      const opening = !item.open || item.classList.contains('closing');
+      const from = item.open ? answer.offsetHeight : 0;
+      slide?.cancel();
+      item.open = true;
+      item.classList.toggle('closing', !opening);
+      const to = opening ? answer.scrollHeight : 0;
+      slide = answer.animate({ height: [`${from}px`, `${to}px`] }, { duration: 320, easing: 'cubic-bezier(0.25, 0.8, 0.3, 1)', fill: 'forwards' });
+      slide.onfinish = () => {
+        if (!opening) item.open = false;
+        item.classList.remove('closing');
+        slide?.cancel();
+      };
+    });
+  }
+</script>
 
 <style>
   .story,
@@ -62,9 +87,7 @@ import { about, site } from '../lib/content';
   .pastors :global(img) {
     display: block;
     width: 100%;
-    height: clamp(22rem, 90vw, 38rem);
-    object-fit: cover;
-    object-position: 50% 60%;
+    height: auto;
   }
   ul {
     list-style: none;
@@ -102,9 +125,13 @@ import { about, site } from '../lib/content';
     font-size: 1.9rem;
     font-weight: 300;
     line-height: 1;
+    transition: transform 0.32s cubic-bezier(0.25, 0.8, 0.3, 1);
   }
-  details[open] summary::after {
-    content: '−';
+  details[open]:not(:global(.closing)) summary::after {
+    transform: rotate(45deg);
+  }
+  .answer {
+    overflow: hidden;
   }
   h3 {
     font-size: 1.4rem;
@@ -113,7 +140,13 @@ import { about, site } from '../lib/content';
     color: var(--accent);
   }
   details p {
-    margin: 0 0 1.5rem;
+    margin: 0;
+    padding-bottom: 1.5rem;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary::after {
+      transition: none;
+    }
   }
   @media (min-width: 60rem) {
     .story,

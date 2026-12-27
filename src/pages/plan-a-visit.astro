@@ -73,7 +73,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
     </div>
   </section>
 
-  <section class="coffee meets-footer" aria-labelledby="coffee-title">
+  <section class="coffee" aria-labelledby="coffee-title">
     <div class="words">
       <Image class="cafe-logo" src={cafeLogo} alt="Eleventh Hour Late Night Café logo" width={280} densities={[1, 2]} loading="lazy" />
       <h2 id="coffee-title"><span class="light">Not ready for a Sunday?</span> Have a coffee first.</h2>
@@ -230,7 +230,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   .coffee .photo {
     display: block;
     width: 100%;
-    height: calc(20rem + var(--cut));
+    height: 20rem;
     object-fit: cover;
     clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
   }
@@ -267,7 +267,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
     }
     .coffee .words {
       align-self: center;
-      padding: 4.5rem clamp(2rem, 4vw, 4rem) calc(4rem + var(--cut)) max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
+      padding: 4.5rem clamp(2rem, 4vw, 4rem) 4.5rem max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
     }
     .coffee .photo {
       height: 100%;

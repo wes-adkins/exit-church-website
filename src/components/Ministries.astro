@@ -1,0 +1,145 @@
+---
+// The church's ministries as two bold panels, joined on the logo's angle.
+import { Image } from 'astro:assets';
+import Arrow from './Arrow.astro';
+import mark from '../assets/logo-mark.png';
+import { ministries, nextMeeting } from '../lib/content';
+import { clockTime } from '../lib/week';
+
+const shortDate = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+---
+
+<section class="ministries" aria-labelledby="ministries-title">
+  <h2 id="ministries-title"><span class="light">Find your people in</span> our ministries</h2>
+  <div class="panels">
+    {ministries.map((m) => {
+      const next = nextMeeting(m);
+      return (
+        <a class="panel" href={`/ministries#${m.id}`}>
+          <Image class="mark" src={mark} alt="" width={520} loading="lazy" />
+          <span class="who">{m.who}</span>
+          <h3><span class="light">{m.light}</span> {m.bold}</h3>
+          <span class="text">{m.text}</span>
+          {next && (
+            <span class="next" data-until={next.date}>
+              Next: {shortDate(next.date)}, {clockTime(next.start)}
+            </span>
+          )}
+          <Arrow size={36} />
+        </a>
+      );
+    })}
+  </div>
+</section>
+
+<script>
+  import { hidePast } from '../lib/hide-past';
+  hidePast();
+</script>
+
+<style>
+  .ministries {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 1.5rem var(--gutter) 5rem;
+  }
+  .panels {
+    display: grid;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+  .panel {
+    --slant: 0rem;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 24rem;
+    padding: 1.75rem;
+    overflow: hidden;
+    background: var(--black);
+    color: var(--white);
+    text-decoration: none;
+  }
+  /* Everything on the accent color is large and bold, so it stays readable. */
+  .panel:nth-child(even) {
+    background: var(--accent);
+  }
+  .panel > :global(*) {
+    position: relative;
+  }
+  .panel > :global(.mark) {
+    position: absolute;
+    right: -5rem;
+    bottom: -6rem;
+    width: 24rem;
+    max-width: none;
+    height: auto;
+    opacity: 0.12;
+  }
+  .who,
+  .text,
+  .next {
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.4;
+  }
+  h3 {
+    margin: 2.5rem 0 1.25rem;
+    font-size: clamp(3.6rem, 15vw, 5.75rem);
+    line-height: 1;
+    letter-spacing: -0.055em;
+    font-weight: 800;
+  }
+  h3 .light {
+    display: block;
+  }
+  .text {
+    max-width: 26ch;
+    margin-bottom: 0.75rem;
+  }
+  .next {
+    margin-bottom: 1.5rem;
+    color: var(--accent-light);
+  }
+  .next[hidden] {
+    display: none;
+  }
+  .panel > :global(.arrow) {
+    margin-top: auto;
+    transition: transform 0.18s ease-out;
+  }
+  .panel:hover > :global(.arrow) {
+    transform: translateX(8px);
+  }
+  .panel:focus-visible {
+    outline-color: var(--black);
+  }
+  @media (min-width: 45rem) {
+    .panels {
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .panel {
+      --slant: 4.5rem;
+      min-height: 30rem;
+      padding: 2.5rem;
+    }
+    .panel:nth-child(odd) {
+      margin-right: calc(var(--slant) / -2 + 0.5rem);
+      padding-right: calc(var(--slant) + 1.5rem);
+      clip-path: polygon(0 0, 100% 0, calc(100% - var(--slant)) 100%, 0 100%);
+    }
+    .panel:nth-child(even) {
+      margin-left: calc(var(--slant) / -2 + 0.5rem);
+      padding-left: calc(var(--slant) + 1.75rem);
+      clip-path: polygon(var(--slant) 0, 100% 0, 100% 100%, 0 100%);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .panel > :global(.arrow) {
+      transition: none;
+    }
+  }
+</style>

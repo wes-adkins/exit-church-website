@@ -30,6 +30,14 @@ const { street, city, state, zip } = site.address;
           <a href={phoneLink}>{site.phone}</a>
           <a href="/contact">Send us a message</a>
         </address>
+        <div class="social">
+          <a href={site.facebook} aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M13.6 22v-8.2h2.8l.45-3.4H13.6V8.25c0-1 .3-1.65 1.7-1.65H17V3.55A23 23 0 0 0 14.5 3.4c-2.5 0-4.2 1.5-4.2 4.3v2.7H7.5v3.4h2.8V22Z"></path></svg>
+          </a>
+          <a href={site.instagram} aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"></rect><circle cx="12" cy="12" r="4.2"></circle><circle cx="17.2" cy="6.8" r="1.3" fill="currentColor" stroke="none"></circle></svg>
+          </a>
+        </div>
       </div>
       <div class="times">
         <h3>Sundays</h3>
@@ -58,8 +66,6 @@ const { street, city, state, zip } = site.address;
     <div class="legal">
       <p>© {new Date().getFullYear()} {site.name}</p>
       <p>
-        <a href={site.facebook}>Facebook</a>
-        <a href={site.instagram}>Instagram</a>
         <a href="/privacy">Privacy</a>
       </p>
     </div>
@@ -193,6 +199,23 @@ const { street, city, state, zip } = site.address;
     width: fit-content;
     padding: 0.2rem 0;
     margin-bottom: 0.3rem;
+  }
+  .social {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+  }
+  .social a {
+    display: grid;
+    place-items: center;
+    width: 3rem;
+    height: 3rem;
+    border: 2px solid rgb(255 255 255 / 0.55);
+  }
+  .social a:hover {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--black);
   }
   .legal {
     display: flex;

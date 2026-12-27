@@ -5,7 +5,8 @@ export const topics = {
   help: { en: 'I’d like to help', es: 'Quiero ayudar' },
   idea: { en: 'An idea for Anderson', es: 'Una idea para Anderson' },
   baptism: { en: 'Baptism', es: 'Bautismo' },
-  ignite: { en: 'Ignite, ages 18 to 25', es: 'Ignite, de 18 a 25 años' },
+  men: { en: 'Men of Valor', es: 'Men of Valor' },
+  ignite: { en: 'Ignite Youth', es: 'Ignite Youth' },
   cafe: { en: 'The Eleventh Hour Cafe', es: 'El Eleventh Hour Cafe' },
   privacy: { en: 'My information', es: 'Mi información' },
 } as const;

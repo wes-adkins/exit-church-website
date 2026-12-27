@@ -4,6 +4,8 @@ import homeData from '../data/home.json';
 import aboutData from '../data/about.json';
 import closuresData from '../data/closures.json';
 import gatheringsData from '../data/gatherings.json';
+import ministriesData from '../data/ministries.json';
+import { topics, type Topic } from './contact.ts';
 import { DAYS } from './week.ts';
 
 // The files in src/data are edited by a volunteer. If something required is missing, the build stops here
@@ -81,6 +83,8 @@ const gatheringsSchema = z.object({
       start: time,
       end: z.union([z.literal(''), time]).default(''),
       detail: text,
+      /** A regular offer that night, shown large on the cafe page. */
+      offer: z.object({ title: text, deal: text, note: text }).optional(),
       /** Shown large beside a service time, such as "English + Español". */
       languages: z.string().trim().default(''),
       /** Kids church runs during this service. */
@@ -89,6 +93,21 @@ const gatheringsSchema = z.object({
   ),
   special: z.array(z.object({ title: text, detail: text, date: z.iso.date(), start: time })),
 });
+
+const ministriesSchema = z
+  .array(
+    z.object({
+      /** Used in links, such as /ministries#men-of-valor. */
+      id: z.string().regex(/^[a-z-]+$/),
+      light: text,
+      bold: text,
+      who: text,
+      text,
+      topic: z.enum(Object.keys(topics) as [Topic, ...Topic[]]),
+      button: text,
+    }),
+  )
+  .min(1);
 
 const closuresSchema = z.array(
   z.object({
@@ -107,6 +126,10 @@ export const site = siteSchema.parse(siteData);
 export const home = homeSchema.parse(homeData);
 export const about = aboutSchema.parse(aboutData);
 export const gatherings = gatheringsSchema.parse(gatheringsData);
+export const ministries = ministriesSchema.parse(ministriesData);
+/** The ministry's next date, when gatherings.json has a special event with the same name. */
+export const nextMeeting = (m: { light: string; bold: string }) =>
+  gatherings.special.filter((s) => s.title === `${m.light} ${m.bold}`).sort((a, b) => a.date.localeCompare(b.date))[0];
 export const services = gatherings.weekly.filter((g) => g.kind === 'service');
 export const cafeNights = gatherings.weekly.filter((g) => g.kind === 'cafe');
 
