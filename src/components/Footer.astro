@@ -1,4 +1,7 @@
 ---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-wide-white.png';
+import mark from '../assets/logo-mark.png';
 import { extraNav, links, nav } from '../lib/links';
 import { cafeNights, directionsUrl, phoneLink, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
@@ -7,59 +10,147 @@ const { street, city, state, zip } = site.address;
 ---
 
 <footer>
+  <Image class="mark" src={mark} alt="" width={900} loading="lazy" />
   <div class="inner">
-    <div>
-      <h2>Sundays</h2>
-      <ul>
-        {services.map((s) => (
-          <li><strong>{clockTime(s.start)}</strong> {s.languages}</li>
-        ))}
-      </ul>
-      <h2 class="second">Eleventh Hour Cafe</h2>
-      <ul>
-        {cafeNights.map((n) => <li><strong>{n.day}</strong> {timeRange(n.start, n.end)}</li>)}
-      </ul>
+    <div class="invite">
+      <h2><span class="light">See you</span> <span data-see-you>Sunday</span>.</h2>
+      <p>
+        <a class="button light" href="/plan-a-visit">Plan a Visit</a>
+        <a class="button outline" href={directionsUrl}>Get directions</a>
+      </p>
     </div>
-    <div>
-      <h2>Find us</h2>
-      <address>
-        <a href={directionsUrl}>{street}<br />{city}, {state} {zip}</a>
-        <a href={phoneLink}>{site.phone}</a>
-        <a href={`mailto:${site.email}`}>{site.email}</a>
-      </address>
+
+    <div class="columns">
+      <div class="home">
+        <a class="logo" href="/">
+          <Image src={logo} alt={`${site.name}, home`} width={260} densities={[1, 2, 3]} loading="lazy" />
+        </a>
+        <address>
+          <a href={directionsUrl}>{street}<br />{city}, {state} {zip}</a>
+          <a href={phoneLink}>{site.phone}</a>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </address>
+      </div>
+      <div class="times">
+        <h3>Sundays</h3>
+        <ul>
+          <li data-back hidden></li>
+          {services.map((s) => (
+            <li><strong>{clockTime(s.start)}</strong> {s.languages}</li>
+          ))}
+        </ul>
+        <h3>Eleventh Hour Cafe</h3>
+        <ul>
+          {cafeNights.map((n) => <li><strong>{n.day}</strong> {timeRange(n.start, n.end)}</li>)}
+        </ul>
+      </div>
+      <nav id="site-links" aria-label="Footer">
+        <h3>Explore</h3>
+        <ul>
+          {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+          {extraNav.map((item) => <li><a href={item.href} lang={item.lang}>{item.label}</a></li>)}
+          <li><a href={links.prayer}>Ask for prayer</a></li>
+          <li><a href={links.give}>Give</a></li>
+        </ul>
+      </nav>
     </div>
-    <nav id="site-links" aria-label="Footer">
-      <h2>Explore</h2>
-      <ul class="columns">
-        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
-        {extraNav.map((item) => <li><a href={item.href} lang={item.lang}>{item.label}</a></li>)}
-        <li><a href={links.prayer}>Ask for prayer</a></li>
-        <li><a href={links.give}>Give</a></li>
-        <li><a href={site.facebook}>Facebook</a></li>
-        <li><a href={site.instagram}>Instagram</a></li>
-      </ul>
-    </nav>
-    <p class="legal">© {new Date().getFullYear()} {site.name}. <a href="/privacy">Privacy</a></p>
+
+    <div class="legal">
+      <p>© {new Date().getFullYear()} {site.name}</p>
+      <p>
+        <a href={site.facebook}>Facebook</a>
+        <a href={site.instagram}>Instagram</a>
+        <a href="/privacy">Privacy</a>
+      </p>
+    </div>
   </div>
 </footer>
 
+<script>
+  import { closedOn, closures, parseDay } from '../lib/closures';
+  import { churchToday, monthAndDay } from '../lib/fifth-sunday';
+
+  const closed = closedOn(closures, 'service', churchToday());
+  const day = document.querySelector('[data-see-you]');
+  const back = document.querySelector<HTMLElement>('[data-back]');
+  if (closed && day && back) {
+    const date = monthAndDay(parseDay(closed.back));
+    day.textContent = date;
+    back.textContent = `Back ${date}`;
+    back.hidden = false;
+  }
+</script>
+
 <style>
+  /* The slanted top edge and the large mark behind the words both come from the logo. */
   footer {
-    background: var(--black);
+    --cut: clamp(1.75rem, 5vw, 4rem);
+    position: relative;
+    /* Slides up over the empty space at the end of the page, so its color shows above the slant. */
+    margin-top: calc(-1 * var(--cut));
+    overflow: hidden;
+    padding-top: var(--cut);
     color: var(--white);
+    background: linear-gradient(120deg, #06090f 0%, #101a2c 55%, #223a63 100%);
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+  }
+  .mark {
+    display: block;
+    position: absolute;
+    right: -9rem;
+    top: -2rem;
+    width: 34rem;
+    max-width: none;
+    height: auto;
+    opacity: 0.07;
+    pointer-events: none;
   }
   .inner {
+    position: relative;
     max-width: var(--page);
     margin: 0 auto;
-    padding: 4rem var(--gutter) 2rem;
+    padding: 3rem var(--gutter) 1.75rem;
+  }
+  .invite {
     display: grid;
-    gap: 2.5rem 3rem;
+    gap: 1.5rem;
+    padding-bottom: 3rem;
   }
-  h2 {
-    font-size: 1.35rem;
-    margin-bottom: 0.75rem;
+  .invite h2 {
+    font-size: clamp(3.25rem, 10vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.05em;
+    font-weight: 800;
   }
-  .second {
+  .invite p {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 0;
+  }
+  .columns {
+    display: grid;
+    gap: 2.75rem 4rem;
+    padding: 2.75rem 0;
+    border-top: 1px solid rgb(255 255 255 / 0.28);
+  }
+  .logo {
+    display: block;
+    width: fit-content;
+    margin-bottom: 1.5rem;
+  }
+  .logo :global(img) {
+    display: block;
+    width: 15rem;
+    height: auto;
+  }
+  h3 {
+    margin-bottom: 0.6rem;
+    font-size: 1.05rem;
+    letter-spacing: -0.01em;
+    color: var(--glow);
+  }
+  ul + h3 {
     margin-top: 1.75rem;
   }
   ul {
@@ -70,13 +161,21 @@ const { street, city, state, zip } = site.address;
   li {
     padding: 0.2rem 0;
   }
-  a {
-    color: inherit;
-    text-underline-offset: 0.25em;
-    text-decoration-color: #8a8a8a;
+  nav ul {
+    columns: 2;
   }
-  a:hover {
-    text-decoration-color: currentColor;
+  a:not(.button) {
+    color: inherit;
+    text-decoration: none;
+  }
+  a:not(.button):hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+  nav a,
+  .legal a {
+    display: inline-block;
+    padding: 0.15rem 0;
   }
   address {
     font-style: normal;
@@ -85,29 +184,40 @@ const { street, city, state, zip } = site.address;
     display: block;
     width: fit-content;
     padding: 0.2rem 0;
-    margin-bottom: 0.4rem;
-  }
-  .columns {
-    columns: 2;
-  }
-  .columns a {
-    display: inline-block;
-    padding: 0.15rem 0;
+    margin-bottom: 0.3rem;
   }
   .legal {
-    max-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 2rem;
+    padding-top: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.28);
+    font-size: 1rem;
+    color: #d3dbe8;
+  }
+  .legal p {
+    display: flex;
+    gap: 1.5rem;
     margin: 0;
-    padding-top: 1.5rem;
-    border-top: 1px solid var(--line-dark);
-    color: #c4c4c4;
-    font-size: 0.95rem;
   }
   @media (min-width: 60rem) {
-    .inner {
-      grid-template-columns: 1.1fr 1fr 1.1fr;
+    .mark {
+      right: -8rem;
+      top: -5rem;
+      width: 56rem;
     }
-    .legal {
-      grid-column: 1 / -1;
+    .invite {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      padding-bottom: 3.5rem;
+    }
+    .columns {
+      grid-template-columns: 1.25fr 1fr 1fr;
+    }
+    .logo :global(img) {
+      width: 17rem;
     }
   }
 </style>

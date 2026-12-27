@@ -2,6 +2,7 @@
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import Services from '../components/Services.astro';
+import ClosureNotice from '../components/ClosureNotice.astro';
 import photo from '../assets/spanish-worship.jpg';
 import { cafeNights, directionsUrl, emailAbout, fullAddress, phoneLink, services, site } from '../lib/content';
 import { links } from '../lib/links';
@@ -20,6 +21,7 @@ const first = services.find((s) => s.titleIsSpanish);
 
   <section class="section">
     <h2><span class="light">Los domingos en</span> {site.address.street}</h2>
+    <div class="notice"><ClosureNotice kind="service" spanish /></div>
     <Services spanish />
     <p>Cuando el mes tiene un quinto domingo, celebramos un solo servicio todos juntos.</p>
     <p class="actions">
@@ -55,6 +57,12 @@ const first = services.find((s) => s.titleIsSpanish);
 </Page>
 
 <style>
+  .notice {
+    margin-top: 1.75rem;
+  }
+  .notice:not(:has(p:not([hidden]))) {
+    display: none;
+  }
   .actions {
     display: flex;
     flex-wrap: wrap;

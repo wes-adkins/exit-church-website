@@ -1,4 +1,5 @@
-import { churchToday, daysBetween, nextFifthSunday, type CalendarDay } from './fifth-sunday.ts';
+import { closedOn, closures, parseDay, type Closure } from './closures.ts';
+import { addDays, churchToday, daysBetween, nextFifthSunday, type CalendarDay } from './fifth-sunday.ts';
 import { clockTime, DAYS, timeRange } from './week.ts';
 
 export interface WeeklyItem {
@@ -27,22 +28,17 @@ export interface UpcomingDay {
   items: UpcomingItem[];
 }
 
-const addDays = (from: CalendarDay, days: number): CalendarDay => {
-  const d = new Date(Date.UTC(from.year, from.month - 1, from.day + days));
-  return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
-};
-const parse = (date: string): CalendarDay => {
-  const [year = 0, month = 0, day = 0] = date.split('-').map(Number);
-  return { year, month, day };
-};
-
-/** Everything on in the coming days, day by day. On a fifth Sunday the services become one combined service. */
+/**
+ * Everything on in the coming days, day by day. On a fifth Sunday the services become one combined service.
+ * Whatever is closed is left out, and Sundays without services say so.
+ */
 export function upcoming(
   weekly: WeeklyItem[],
   special: SpecialItem[],
   combinedTime: string,
   length: number,
   now = new Date(),
+  off: Closure[] = closures,
 ): UpcomingDay[] {
   const today = churchToday(now);
   const result: UpcomingDay[] = [];
@@ -51,7 +47,7 @@ export function upcoming(
     const weekday = DAYS[new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()];
     const fifth = daysBetween(date, nextFifthSunday(date)) === 0;
     const items: (UpcomingItem & { start: string })[] = weekly
-      .filter((g) => g.day === weekday && !(fifth && g.kind === 'service'))
+      .filter((g) => g.day === weekday && !(fifth && g.kind === 'service') && !closedOn(off, g.kind, date))
       .map((g) => ({
         title: g.title,
         detail: g.detail,
@@ -59,7 +55,10 @@ export function upcoming(
         start: g.start,
         time: g.end ? timeRange(g.start, g.end) : clockTime(g.start),
       }));
-    if (fifth) {
+    const noServices = closedOn(off, 'service', date);
+    if (noServices && weekday === 'Sunday') {
+      items.push({ title: 'No services today', detail: noServices.reason, kind: 'closed', start: '00:00', time: 'Closed' });
+    } else if (fifth) {
       items.push({
         title: 'One combined service',
         detail: 'Everyone together, instead of the usual two services.',
@@ -69,7 +68,7 @@ export function upcoming(
       });
     }
     for (const s of special) {
-      if (daysBetween(date, parse(s.date)) === 0) {
+      if (daysBetween(date, parseDay(s.date)) === 0) {
         items.push({ title: s.title, detail: s.detail, kind: 'special', start: s.start, time: clockTime(s.start) });
       }
     }
@@ -82,5 +81,5 @@ export function upcoming(
 /** Dated events that fall after the days shown. */
 export const later = (special: SpecialItem[], length: number, now = new Date()) =>
   special
-    .filter((s) => daysBetween(churchToday(now), parse(s.date)) >= length)
+    .filter((s) => daysBetween(churchToday(now), parseDay(s.date)) >= length)
     .sort((a, b) => a.date.localeCompare(b.date));

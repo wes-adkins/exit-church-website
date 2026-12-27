@@ -36,6 +36,11 @@ export function nextFifthSunday(from: CalendarDay): CalendarDay {
   }
 }
 
+export function addDays(from: CalendarDay, days: number): CalendarDay {
+  const d = new Date(toUtc(from) + days * DAY_MS);
+  return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
+}
+
 export function daysBetween(from: CalendarDay, to: CalendarDay): number {
   return Math.round((toUtc(to) - toUtc(from)) / DAY_MS);
 }

@@ -1,0 +1,41 @@
+---
+// Says when something usual is off. It shows and hides itself by date, so nobody has to take it down.
+import { backText, backTextSpanish, closures } from '../lib/closures';
+
+interface Props {
+  kind: 'service' | 'cafe' | 'gathering';
+  spanish?: boolean;
+}
+const { kind, spanish = false } = Astro.props;
+const list = closures.filter((c) => c.kind === kind);
+---
+
+{list.map((c) => (
+  <p class="closure" data-closure={JSON.stringify(c)}>
+    <strong>{spanish ? c.reasonSpanish : c.reason}</strong> {spanish ? backTextSpanish(c) : backText(c)}.
+  </p>
+))}
+
+<script>
+  import { closedOn, type Closure } from '../lib/closures';
+  import { churchToday } from '../lib/fifth-sunday';
+
+  for (const note of document.querySelectorAll<HTMLElement>('[data-closure]')) {
+    const closure = JSON.parse(note.dataset.closure ?? '{}') as Closure;
+    note.hidden = !closedOn([closure], closure.kind, churchToday());
+  }
+</script>
+
+<style>
+  .closure {
+    max-width: none;
+    margin: 0;
+    padding: 0.85rem var(--notice-edge, 1.25rem);
+    line-height: 1.4;
+    background: var(--blue);
+    color: var(--white);
+  }
+  .closure[hidden] {
+    display: none;
+  }
+</style>

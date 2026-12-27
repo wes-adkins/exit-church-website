@@ -4,6 +4,7 @@ import { Image } from 'astro:assets';
 import worship from '../assets/banner-worship.jpg';
 import cafe from '../assets/banner-cafe.jpg';
 import hug from '../assets/banner-hug.jpg';
+import ClosureNotice from './ClosureNotice.astro';
 import { cafeNights, home, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -58,6 +59,7 @@ const { slides } = home;
     )}
   </section>
 
+  <ClosureNotice kind="service" />
   <section class="band" aria-labelledby="banner-sundays">
     <h2 id="banner-sundays">Sundays</h2>
     <ul>
@@ -134,6 +136,7 @@ const { slides } = home;
 
 <style>
   .banner {
+    --notice-edge: var(--gutter);
     display: flex;
     flex-direction: column;
   }
@@ -383,7 +386,8 @@ const { slides } = home;
 
   @media (min-width: 72rem) {
     .banner {
-      height: max(100svh, 44rem);
+      --notice-edge: var(--edge);
+      height: max(100svh, 48rem);
       max-height: 68rem;
     }
     .slides {

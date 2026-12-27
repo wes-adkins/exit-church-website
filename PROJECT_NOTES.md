@@ -109,6 +109,12 @@ Prayer, Contact.
   `gatherings.json`). The privacy page is approved.
 - 2026-12-27: the cafe's logo is now greyscale, large, at the top of the cafe page, at the owner's request. The gold
   original is in the shared files (`current-site/images/cafe-logo.jpg`).
+- 2026-12-27, from the owner: **no Sunday services until January 10, 2027** (building renovations). `src/data/closures.json`
+  holds it: first day off, first day back, and a reason. The top strip, home page, Plan a Visit, Español, calendar and footer
+  show it and go back to normal by themselves on the "back" date. The cafe stays open
+  throughout (New Year's Eve and Day too) and Men of Valor meets January 9. **Not known yet:** Tuesday prayer before
+  January 10. If it's off, add an entry with `kind` `gathering`.
+- 2026-12-27: the footer was redesigned at the owner's request: logo, "See you Sunday", a slanted edge and the logo mark.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -136,7 +142,7 @@ Prayer, Contact.
     site; the pastors' children aren't named), Next Steps, Calendar (three weeks, worked out in the browser from
     `gatherings.json` by `src/lib/upcoming.ts`), Contact, Español and Privacy. `PageHead.astro` is their shared dark top.
   - `public/_redirects` sends the old site's `/about-us` and `/staff-leaders` to About. The other old addresses are the same.
-  - For the owner to check: the Spanish wording (needs a fluent reader), and cafe hours on Dec 31 and Jan 1. Wednesday 6:30 p.m. is left out until the owner confirms it.
+  - For the owner to check: the Spanish wording (needs a fluent reader). Wednesday 6:30 p.m. is left out until the owner confirms it.
   - Photos in `src/assets` have location data removed. No photo with a child in it is used.
 - To do: the Pages CMS form setup, forms in place of email links, Cloudflare hosting.
 

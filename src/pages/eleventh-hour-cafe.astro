@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
+import ClosureNotice from '../components/ClosureNotice.astro';
 import cafePhoto from '../assets/cafe.jpg';
 import cafeLogo from '../assets/cafe-logo.jpg';
 import { cafeNights, directionsUrl, fullAddress, home, site } from '../lib/content';
@@ -23,6 +24,7 @@ import { timeRange } from '../lib/week';
           <p class="lead">{home.cafeText}</p>
         </div>
       </div>
+      <ClosureNotice kind="cafe" />
       <ul class="nights">
         {cafeNights.map((n) => (
           <li>

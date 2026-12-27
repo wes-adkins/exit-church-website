@@ -2,6 +2,7 @@ import { z } from 'astro/zod';
 import siteData from '../data/site.json';
 import homeData from '../data/home.json';
 import aboutData from '../data/about.json';
+import closuresData from '../data/closures.json';
 import gatheringsData from '../data/gatherings.json';
 import { DAYS } from './week.ts';
 
@@ -89,6 +90,18 @@ const gatheringsSchema = z.object({
   ),
   special: z.array(z.object({ title: text, detail: text, date: z.iso.date(), start: time })),
 });
+
+const closuresSchema = z.array(
+  z.object({
+    kind: z.enum(['service', 'gathering', 'cafe']),
+    from: z.iso.date(),
+    back: z.iso.date(),
+    label: text,
+    reason: text,
+    reasonSpanish: text,
+  }),
+);
+closuresSchema.parse(closuresData);
 
 export const site = siteSchema.parse(siteData);
 export const home = homeSchema.parse(homeData);

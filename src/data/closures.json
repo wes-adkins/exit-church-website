@@ -1,0 +1,10 @@
+[
+  {
+    "kind": "service",
+    "from": "2026-12-27",
+    "back": "2027-01-10",
+    "label": "Renovating",
+    "reason": "We’re renovating. The cafe is still open.",
+    "reasonSpanish": "Estamos renovando el edificio. El café sigue abierto."
+  }
+]
