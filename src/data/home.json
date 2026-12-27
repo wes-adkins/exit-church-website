@@ -1,6 +1,30 @@
 {
-  "headlineLight": "A new church for Anderson.",
-  "headlineBold": "Help shape it.",
+  "slides": [
+    {
+      "name": "Sundays",
+      "photo": "worship",
+      "light": "A new church for Anderson.",
+      "bold": "Help shape it."
+    },
+    {
+      "name": "Cafe",
+      "photo": "cafe",
+      "light": "Open late.",
+      "bold": "Eleventh Hour Cafe",
+      "showCafeHours": true,
+      "button": "See the cafe",
+      "link": "/eleventh-hour-cafe"
+    },
+    {
+      "name": "Get involved",
+      "photo": "hug",
+      "light": "Got an idea for Anderson?",
+      "bold": "Let’s build it.",
+      "text": "In a young church, one person makes a real difference.",
+      "button": "Find your place",
+      "link": "#shape"
+    }
+  ],
   "localLight": "Life here should be better",
   "localBold": "because this church is in it.",
   "localText": "Anderson and Madison County are home. We want our neighbors to be better off for having us here, including the ones who never come on a Sunday. So the cafe stays open until 1 a.m., and next we’re opening a market where everyday things cost very little.",

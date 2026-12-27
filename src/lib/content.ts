@@ -25,8 +25,23 @@ const siteSchema = z.object({
 });
 
 const homeSchema = z.object({
-  headlineLight: text,
-  headlineBold: text,
+  /** The rotating slides at the top of the home page. The first one is what search engines and visitors see first. */
+  slides: z
+    .array(
+      z.object({
+        /** Short name on the slide's button. */
+        name: text,
+        photo: z.enum(['worship', 'cafe', 'hug']),
+        light: text,
+        bold: text,
+        text: z.string().trim().default(''),
+        /** Shows the cafe's nights and hours, taken from the weekly schedule. */
+        showCafeHours: z.boolean().default(false),
+        button: z.string().trim().default(''),
+        link: z.string().trim().default(''),
+      }),
+    )
+    .min(1),
   localLight: text,
   localBold: text,
   localText: text,

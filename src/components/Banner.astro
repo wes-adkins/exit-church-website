@@ -1,76 +1,298 @@
 ---
-// Sunday and late night: two halves of the screen, cut at an angle like the logo.
+// Full-height rotating slides. The Sunday services stay in view underneath, whichever slide is showing.
 import { Image } from 'astro:assets';
 import worship from '../assets/banner-worship.jpg';
-import cafe from '../assets/cafe.jpg';
-import { cafeNights, home, services } from '../lib/content';
+import cafe from '../assets/banner-cafe.jpg';
+import hug from '../assets/banner-hug.jpg';
+import { cafeNights, home, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
 
+const photos = {
+  worship: { src: worship, alt: 'Four people singing together on stage' },
+  cafe: { src: cafe, alt: 'Inside the cafe, with small tables, soft curtains and a wall of clocks' },
+  hug: { src: hug, alt: 'Two people hugging in the church lobby while others talk nearby' },
+};
 const nights = cafeNights.map((n) => n.day).join(' and ');
 const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
-const headline = home.headlineLight;
+const { slides } = home;
 ---
 
 <div class="banner">
-  <section class="side church" aria-label="Sundays">
-    <Image class="photo" src={worship} alt="Four people singing together on stage" widths={[800, 1440, 2160, 3000]} sizes="100vw" loading="eager" fetchpriority="high" />
-    <h1><span class="light">{headline}</span> {home.headlineBold}</h1>
-    <div class="band">
-      <ul>
-        {services.map((s) => (
-          <li>
-            <span class="time">{clockTime(s.start)}</span>
-            <span class="languages">{s.languages}</span>
-            <span class="detail">{s.detail}</span>
-          </li>
+  <h1>{site.name}, {site.address.city}</h1>
+  <section class="slides" aria-roledescription="carousel" aria-label="Highlights">
+    {slides.map((slide, i) => {
+      const text = slide.showCafeHours ? `${nights}, ${hours}` : slide.text;
+      return (
+        <div class:list={['slide', slide.photo, { active: i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
+          <Image
+            class="photo"
+            {...photos[slide.photo]}
+            widths={[800, 1440, 2160, 3000]}
+            sizes="(max-width: 71.99rem) 130vw, 100vw"
+            loading={i === 0 ? 'eager' : 'lazy'}
+            fetchpriority={i === 0 ? 'high' : 'low'}
+          />
+          <div class="words">
+            <h2 class="headline"><span class="light">{slide.light}</span> {slide.bold}</h2>
+            {text && <p>{text}</p>}
+            {slide.button && slide.link && <a class="button light" href={slide.link}>{slide.button}</a>}
+          </div>
+        </div>
+      );
+    })}
+    {slides.length > 1 && (
+      <div class="controls" hidden>
+        {slides.map((slide, i) => (
+          <button type="button" class="pick" aria-label={`Show slide: ${slide.name}`} aria-current={i === 0 ? 'true' : undefined}>
+            {slide.name}
+            <span class="line"></span>
+          </button>
         ))}
-      </ul>
-      <a class="button" href="/plan-a-visit">Plan a Visit</a>
-    </div>
-  </section>
-  <section class="side cafe" aria-labelledby="banner-cafe">
-    <Image class="photo" src={cafe} alt="Inside the cafe, with small tables, soft curtains and a wall of clocks" widths={[640, 1150]} sizes="(min-width: 72rem) 50vw, 100vw" loading="eager" />
-    <div class="band">
-      <div>
-        <h2 id="banner-cafe">Eleventh Hour Cafe</h2>
-        <p>{nights}<br />{hours}</p>
+        <button type="button" class="pause" aria-label="Pause the slides">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path class="to-pause" d="M6 4h4v16H6Z M14 4h4v16h-4Z"></path>
+            <path class="to-play" d="M7 4l13 8-13 8Z"></path>
+          </svg>
+        </button>
       </div>
-      <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
-    </div>
+    )}
+  </section>
+
+  <section class="band" aria-labelledby="banner-sundays">
+    <h2 id="banner-sundays">Sundays</h2>
+    <ul>
+      {services.map((s) => (
+        <li>
+          <span class="time">{clockTime(s.start)}</span>
+          <span class="languages">{s.languages}</span>
+          <span class="detail">{s.detail}</span>
+        </li>
+      ))}
+    </ul>
+    <a class="button" href="/plan-a-visit">Plan a Visit</a>
   </section>
 </div>
 
+<script>
+  const root = document.querySelector<HTMLElement>('.slides');
+  const controls = root?.querySelector<HTMLElement>('.controls');
+  if (root && controls) {
+    const slides = [...root.querySelectorAll<HTMLElement>('.slide')];
+    const picks = [...controls.querySelectorAll<HTMLButtonElement>('.pick')];
+    const pause = controls.querySelector<HTMLButtonElement>('.pause')!;
+    let current = 0;
+
+    const setPaused = (paused: boolean) => {
+      root.classList.toggle('paused', paused);
+      pause.setAttribute('aria-label', paused ? 'Play the slides' : 'Pause the slides');
+    };
+
+    const show = (to: number) => {
+      const next = (to + slides.length) % slides.length;
+      if (next === current) return;
+      slides.forEach((slide, i) => {
+        slide.classList.toggle('leaving', i === current);
+        slide.classList.toggle('active', i === next);
+      });
+      picks.forEach((pick, i) => {
+        if (i === next) pick.setAttribute('aria-current', 'true');
+        else pick.removeAttribute('aria-current');
+      });
+      root.classList.add('moved');
+      current = next;
+    };
+
+    // The line under the current slide's name is the timer: when it has filled, the next slide comes in.
+    // People who ask their device for less motion get no line animation, so the slides stay put for them.
+    controls.addEventListener('animationend', () => show(current + 1));
+
+    // Choosing a slide yourself stops the rotation.
+    const choose = (to: number) => {
+      setPaused(true);
+      show(to);
+    };
+    picks.forEach((pick, i) => pick.addEventListener('click', () => choose(i)));
+    pause.addEventListener('click', () => setPaused(!root.classList.contains('paused')));
+
+    let startX = 0;
+    let startY = 0;
+    root.addEventListener('touchstart', (e) => {
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+    }, { passive: true });
+    root.addEventListener('touchend', (e) => {
+      const x = e.changedTouches[0].clientX - startX;
+      const y = e.changedTouches[0].clientY - startY;
+      if (Math.abs(x) > 45 && Math.abs(x) > Math.abs(y) * 1.5) choose(current + (x < 0 ? 1 : -1));
+    }, { passive: true });
+
+    // Don't rotate while the banner is out of view.
+    new IntersectionObserver(([entry]) => root.classList.toggle('away', !entry.isIntersecting)).observe(root);
+    controls.hidden = false;
+  }
+</script>
+
 <style>
   .banner {
+    display: flex;
+    flex-direction: column;
+  }
+  /* For screen readers and search engines: the visible headlines change with the slides. */
+  h1 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .slides {
     position: relative;
+    overflow: hidden;
+    height: clamp(29.5rem, 58svh, 42rem);
+    background: var(--black);
+    color: var(--white);
+    touch-action: pan-y;
+  }
+  .slide {
+    position: absolute;
+    inset: 0;
+    visibility: hidden;
     background: var(--black);
   }
-  .side {
-    position: relative;
+  .slide.leaving {
+    visibility: visible;
+  }
+  .slide.active {
+    visibility: visible;
+    z-index: 1;
   }
   .photo {
     display: block;
     width: 100%;
+    height: 100%;
     object-fit: cover;
   }
-  h1 {
-    font-size: clamp(2.9rem, 5.6vw, 5.4rem);
+  .worship .photo {
+    object-position: 47% 30%;
+  }
+  .cafe .photo {
+    object-position: 62% 50%;
+  }
+  .hug .photo {
+    object-position: 53% 40%;
+  }
+  .slide::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.35) 22%, transparent 40%),
+      linear-gradient(to top, rgb(0 0 0 / 0.94) 0, rgb(0 0 0 / 0.76) 42%, transparent 72%);
+  }
+  .words {
+    position: absolute;
+    z-index: 1;
+    left: var(--gutter);
+    right: var(--gutter);
+    bottom: 5rem;
+  }
+  .headline {
+    font-size: clamp(2.3rem, 11.4vw, 4.5rem);
     line-height: 0.98;
     letter-spacing: -0.045em;
     font-weight: 800;
-    color: var(--white);
   }
-  h1 .light {
+  .headline .light {
     display: block;
+  }
+  .words p {
+    margin: 0.9rem 0 0;
+    font-size: clamp(1.1rem, 1.6vw, 1.45rem);
+    font-weight: 500;
+    line-height: 1.4;
+    max-width: 32ch;
+  }
+  .words .button {
+    margin-top: 1.1rem;
+  }
+
+  .controls {
+    position: absolute;
+    z-index: 2;
+    left: var(--gutter);
+    right: 0.5rem;
+    bottom: 0.75rem;
+    display: flex;
+    gap: clamp(0.7rem, 4vw, 1.5rem);
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  .controls button {
+    border: 0;
+    padding: 0;
+    min-height: 2.75rem;
+    background: none;
+    color: var(--white);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pick {
+    position: relative;
+    flex: 1 1 auto;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .line {
+    position: absolute;
+    inset: auto 0 0;
+    height: 3px;
+    background: rgb(255 255 255 / 0.4);
+  }
+  .line::after {
+    content: '';
+    display: block;
+    height: 100%;
+    background: var(--white);
+    transform: scaleX(0);
+    transform-origin: left;
+  }
+  [aria-current] .line::after {
+    transform: none;
+  }
+  .pause {
+    display: grid;
+    place-items: center;
+    min-width: 2.75rem;
+  }
+  .to-play,
+  .paused .to-pause {
+    display: none;
+  }
+  .paused .to-play {
+    display: inline;
+  }
+
+  .band {
+    display: grid;
+    gap: 0.9rem;
+    padding: 1.4rem var(--gutter) 1.75rem;
+    background: var(--white);
+    color: var(--black);
+  }
+  .band h2 {
+    font-size: 1.5rem;
+    font-weight: 300;
   }
   ul {
     list-style: none;
-    margin: 0;
+    margin: 0 0 0.4rem;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, auto);
-    justify-content: start;
-    gap: clamp(0.9rem, 7vw, 4rem);
+    grid-template-columns: repeat(2, minmax(0, 19rem));
+    gap: clamp(0.75rem, 3vw, 4rem);
   }
   li {
     display: grid;
@@ -93,142 +315,148 @@ const headline = home.headlineLight;
     white-space: nowrap;
   }
   .detail {
-    font-size: 1rem;
     max-width: 19ch;
     color: #3d3d3d;
-  }
-  .band {
-    display: grid;
-    gap: 1.25rem;
-    padding: 1.4rem var(--gutter) 1.6rem;
-    background: var(--white);
-    color: var(--black);
-  }
-  .cafe .band {
-    background: var(--night);
-    color: var(--black);
-  }
-  h2 {
-    font-size: clamp(1.7rem, 2.3vw, 2.1rem);
   }
   .band .button {
     justify-self: start;
   }
-  .band p {
-    white-space: nowrap;
-    margin: 0.4rem 0 0;
-    font-size: 1.15rem;
-    line-height: 1.35;
-    font-weight: 600;
-    color: var(--blue);
+
+  @media (prefers-reduced-motion: no-preference) {
+    .moved .active {
+      animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1);
+    }
+    [aria-current] .line::after {
+      animation: fill 7s linear;
+    }
+    .paused [aria-current] .line::after {
+      animation: none;
+    }
+    .away [aria-current] .line::after,
+    .slides:has(.words:hover, :focus-visible) [aria-current] .line::after {
+      animation-play-state: paused;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .pause {
+      display: none;
+    }
+  }
+  /* Slides come in behind an edge at the same angle as the cut in the logo. */
+  @keyframes wipe {
+    from {
+      clip-path: polygon(130% 0, 230% 0, 230% 100%, 100% 100%);
+    }
+    to {
+      clip-path: polygon(0 0, 230% 0, 230% 100%, -30% 100%);
+    }
+  }
+  @keyframes fill {
+    from {
+      transform: scaleX(0);
+    }
+    to {
+      transform: none;
+    }
   }
 
-  @media (max-width: 71.99rem) {
-    .church .photo {
-      height: clamp(26rem, 62svh, 40rem);
-      object-position: 47% 30%;
+  @media (max-width: 44.99rem) {
+    /* Keeps the faces above the headline on a phone. */
+    .hug .photo {
+      height: 80%;
     }
-    .church::before {
-      content: '';
-      position: absolute;
-      inset: 0 0 auto;
-      height: clamp(26rem, 62svh, 40rem);
+    .hug::after {
       background:
-        linear-gradient(to bottom, rgb(0 0 0 / 0.75) 0, rgb(0 0 0 / 0.3) 24%, transparent 42%),
-        linear-gradient(to top, rgb(0 0 0 / 0.92) 0, rgb(0 0 0 / 0.72) 30%, transparent 58%);
+        linear-gradient(to bottom, rgb(0 0 0 / 0.7) 0, rgb(0 0 0 / 0.25) 22%, transparent 36%),
+        linear-gradient(to top, #000 20%, rgb(0 0 0 / 0.72) 46%, transparent 74%);
     }
-    h1 {
-      position: absolute;
-      left: var(--gutter);
-      right: var(--gutter);
-      top: calc(clamp(26rem, 62svh, 40rem) - 1.4rem);
-      transform: translateY(-100%);
-      font-size: clamp(2.3rem, 11.9vw, 4.5rem);
+    .hug .words p {
+      display: none;
     }
-    .cafe .photo {
-      height: 17rem;
-      margin-top: -1px;
-      object-position: 50% 40%;
-      clip-path: polygon(0 2.75rem, 100% 0, 100% 100%, 0 100%);
-    }
-    .cafe {
-      background: var(--white);
+  }
+  @media (max-width: 30rem) {
+    .band .button {
+      justify-self: stretch;
     }
   }
 
   @media (min-width: 72rem) {
     .banner {
-      --band: 11.5rem;
       height: max(100svh, 44rem);
       max-height: 68rem;
-      overflow: hidden;
     }
-    .side {
+    .slides {
+      flex: 1;
+      height: auto;
+    }
+    .worship .photo {
       position: absolute;
-      inset: 0;
-    }
-    /* The photos and the bands under them share one cut. */
-    .church {
-      clip-path: polygon(0 0, 82% 0, 58% 100%, 0 100%);
-    }
-    .cafe {
-      clip-path: polygon(82.9% 0, 100% 0, 100% 100%, 58.9% 100%);
-    }
-    .photo {
-      position: absolute;
-      top: 0;
-      height: calc(100% - var(--band));
-      max-width: none;
-    }
-    .church .photo {
       left: 14%;
-      width: 78%;
-      object-position: 50% 40%;
+      width: 86%;
+      object-position: 50% 36%;
     }
     .cafe .photo {
-      left: 52%;
-      width: 48%;
-      object-position: 45% 50%;
+      object-position: 50% 55%;
     }
-    .side::after {
-      content: '';
+    .hug .photo {
       position: absolute;
-      inset: 0 0 var(--band);
-      pointer-events: none;
-      background: linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.62) 9rem, transparent 17rem);
+      left: 14%;
+      width: 86%;
+      object-position: 50% 45%;
     }
-    .church::after {
+    .slide::after {
       background:
-        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.55) 9rem, transparent 17rem),
-        linear-gradient(to right, #000 14%, rgb(0 0 0 / 0.72) 30%, transparent 55%);
+        linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 9rem, transparent 17rem),
+        linear-gradient(to top, rgb(0 0 0 / 0.7) 0, transparent 9rem),
+        linear-gradient(to right, #000 14%, rgb(0 0 0 / 0.75) 32%, transparent 62%);
     }
-    h1 {
-      position: absolute;
-      z-index: 1;
+    .cafe::after {
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 9rem, transparent 17rem),
+        linear-gradient(to top, rgb(0 0 0 / 0.7) 0, transparent 9rem),
+        linear-gradient(to right, rgb(0 0 0 / 0.86) 0, rgb(0 0 0 / 0.7) 34%, transparent 64%);
+    }
+    .words {
       left: var(--edge);
-      bottom: calc(var(--band) + 3.25rem);
-      max-width: 8.6em;
+      right: auto;
+      bottom: 6.25rem;
+      max-width: 44rem;
+    }
+    .headline {
+      font-size: clamp(3.4rem, min(5.6vw, 8.4svh), 5.6rem);
+      max-width: 8.8em;
+    }
+    .words p {
+      max-width: none;
+    }
+    .controls {
+      left: var(--edge);
+      right: var(--edge);
+      bottom: 1.25rem;
+      gap: 1.75rem;
+    }
+    .pick {
+      flex: 0 0 9.5rem;
     }
     .band {
-      position: absolute;
-      inset: auto 0 0;
-      height: var(--band);
-      display: flex;
+      min-height: 10.5rem;
+      grid-template-columns: auto 1fr auto;
       align-items: center;
-      gap: clamp(1.5rem, 2.6vw, 3rem);
-      padding: 0;
+      gap: clamp(2.5rem, 5vw, 5.5rem);
+      padding: 1.5rem var(--edge);
     }
-    .church .band {
-      padding-left: var(--edge);
-    }
-    .cafe .band {
-      padding: 0 var(--gutter) 0 64.5%;
+    .band h2 {
+      font-size: clamp(2.5rem, 3.3vw, 3.25rem);
+      letter-spacing: -0.045em;
     }
     ul {
-      gap: clamp(1.5rem, 2.6vw, 3rem);
+      grid-template-columns: repeat(2, auto);
+      justify-content: start;
+      margin: 0;
+      gap: clamp(2.5rem, 4vw, 4.5rem);
     }
     li + li {
-      padding-left: clamp(1.5rem, 2.6vw, 3rem);
+      padding-left: clamp(2.5rem, 4vw, 4.5rem);
       border-left: 1px solid #b5b5b5;
     }
     .time {
@@ -237,23 +465,8 @@ const headline = home.headlineLight;
     .languages {
       font-size: clamp(1.3rem, 1.6vw, 1.6rem);
     }
-    .button {
-      flex: none;
-    }
-    .band .button {
-      justify-self: auto;
-    }
-  }
-
-  @media (min-width: 88rem) {
-    h2 {
-      font-size: 1.85rem;
-      white-space: nowrap;
-    }
-  }
-  @media (max-width: 30rem) {
-    .band .button {
-      justify-self: stretch;
+    .detail {
+      max-width: none;
     }
   }
 </style>

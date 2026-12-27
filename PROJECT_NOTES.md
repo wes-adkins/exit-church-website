@@ -91,6 +91,12 @@ Prayer, Contact.
 - 2026-12-27, third round: the owner doesn't like brown accents and wants the cafe photo closer to the site's colors.
   Cream and copper are gone; `cafe.jpg` is now a one-tone blue-gray edit (full-color original kept in the shared files,
   `photos-cleaned/cafe-original-color.jpg`).
+- 2026-12-27, fourth round: the split banner wasn't working for the owner, so the home page now opens with **rotating
+  slides** (`Banner.astro`): Sundays, the cafe, getting involved. The two services and their languages stay visible
+  underneath every slide. Words are in `home.json` under `slides`; the cafe slide's hours come from the weekly schedule.
+  Slides change every 7 seconds; they can be swiped, picked by name or paused, picking one stops the rotation, and they
+  don't move for people who ask for less motion. The cafe and lobby photos are toned blue-gray to sit with the stage photo.
+  A Community Market slide can be added once there is a photo and hours.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -100,7 +106,7 @@ Prayer, Contact.
 ## Design
 - Black and white, a blue from the stage lights for "help shape it", a pale blue and
   one-tone blue photo for the cafe. No browns anywhere (only the cafe's own gold logo keeps its color).
-- Headlines pair light and heavy type, like the "THE exit" logo. The banner's angled cut comes from the logo mark.
+- Headlines pair light and heavy type, like the "THE exit" logo. The slides wipe in at the angle of the logo mark.
 - Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.
 
 ## Built so far
