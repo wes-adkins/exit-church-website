@@ -125,6 +125,8 @@ Prayer, Contact.
 - 2026-12-27: the owner said yes to a Cloudflare test address (a `workers.dev` one, kept out of search results by
   `public/_headers`). Cloudflare builds from GitHub: build command `npm run build`, deploy command `npx wrangler deploy`,
   production branch `main`. The Worker's name must be `exit-church-website`. No domain is attached yet.
+  Connected the same day, with the owner's yes to moving the site into `main`:
+  https://exit-church-website.wesadk.workers.dev. The contact form still needs `RESEND_API_KEY` there.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
