@@ -1,0 +1,333 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import Arrow from '../components/Arrow.astro';
+import FifthSunday from '../components/FifthSunday.astro';
+import heroPhoto from '../assets/worship-team.jpg';
+import hugPhoto from '../assets/welcome-hug.jpg';
+import pastorsPhoto from '../assets/pastors.jpg';
+import { directionsUrl, home, site } from '../lib/content';
+import { links } from '../lib/links';
+
+const directory = [
+  { href: links.findGroup, label: 'Find a group', detail: 'Meet people during the week' },
+  { href: links.prayer, label: 'Ask for prayer', detail: 'Goes privately to our pastors and staff' },
+  { href: '/calendar', label: 'See what’s happening', detail: 'Weekly gatherings and special events' },
+  { href: '/next-steps', label: 'Take your next step', detail: 'Ministries and ways to serve' },
+];
+const { street, city, state, zip } = site.address;
+---
+
+<Page description={`${site.name} meets Sundays at ${site.services.map((s) => s.time).join(' and ')} at ${street} in ${city}, Indiana. ${home.intro}`}>
+  <section class="hero">
+    <Image
+      class="photo"
+      src={heroPhoto}
+      alt=""
+      widths={[640, 960, 1440, 2000, 2400]}
+      sizes="100vw"
+      loading="eager"
+      fetchpriority="high"
+    />
+    <div class="inner">
+      <h1>{home.headline.replace('Exit Anderson', 'Exit\u00a0Anderson')}</h1>
+      <p>{home.intro}</p>
+      <div class="actions">
+        <a class="button light" href="/plan-a-visit">Plan a Visit</a>
+        <a class="button outline" href={directionsUrl}>Get directions</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="services" aria-label="Sunday services">
+    <h2 class="visually-hidden">Sunday services</h2>
+    <ul>
+      {site.services.map((s) => (
+        <li>
+          <span class="day">Sundays</span>
+          <span class="time">{s.time}</span>
+          <span class="name" lang={s.nameIsSpanish ? 'es' : undefined}>{s.name}</span>
+          <span class="detail">{s.detail}</span>
+        </li>
+      ))}
+    </ul>
+    <FifthSunday />
+  </section>
+
+  <section class="split">
+    <Image
+      class="photo"
+      src={hugPhoto}
+      alt="Two people hugging in the church lobby while others talk nearby"
+      widths={[480, 800, 1200, 1600]}
+      sizes="(min-width: 60rem) 50vw, 100vw"
+    />
+    <div class="words">
+      <h2>{home.communityHeading}</h2>
+      <p>{home.communityText}</p>
+      <p class="where">
+        <strong>{street}</strong><br />{city}, {state} {zip}
+      </p>
+      <a class="button" href="/plan-a-visit">Plan a Visit</a>
+    </div>
+  </section>
+
+  <section class="directory">
+    <div class="inner">
+      <h2>Where to next?</h2>
+      <ul>
+        {directory.map((item) => (
+          <li>
+            <a href={item.href}>
+              <span class="label">{item.label}</span>
+              <span class="detail">{item.detail}</span>
+              <Arrow />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="split pastors">
+    <div class="words">
+      <h2>{home.pastorsHeading}</h2>
+      <p>{home.pastorsText}</p>
+      <a class="button" href="/about">Our story and beliefs</a>
+    </div>
+    <Image
+      class="photo"
+      src={pastorsPhoto}
+      alt="Pastor Janiel and Leana Caraballo standing together in a garden plaza"
+      widths={[480, 800, 1200, 1500]}
+      sizes="(min-width: 60rem) 50vw, 100vw"
+    />
+  </section>
+</Page>
+
+<style>
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .hero {
+    position: relative;
+    display: grid;
+    align-items: end;
+    background: var(--black);
+    color: var(--white);
+    overflow: hidden;
+  }
+  .hero .photo {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 25rem;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgb(0 0 0 / 0) 13rem, rgb(0 0 0 / 0.8) 20rem, #000 25rem);
+  }
+  .hero .inner {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 17rem var(--gutter) 2.75rem;
+  }
+  h1 {
+    font-size: clamp(2.9rem, 8.4vw, 6rem);
+    line-height: 0.98;
+    letter-spacing: -0.04em;
+    max-width: 12ch;
+  }
+  .hero p {
+    margin: 1.1rem 0 1.6rem;
+    font-size: clamp(1.15rem, 2vw, 1.35rem);
+    max-width: 36ch;
+  }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+
+  /* The two services read like signs over a doorway. */
+  .services ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    background: var(--black);
+    color: var(--white);
+  }
+  .services li {
+    display: grid;
+    align-content: start;
+    padding: 2rem var(--gutter);
+    border-top: 1px solid var(--line-dark);
+  }
+  .services .day {
+    font-weight: 600;
+  }
+  .services .time {
+    font-size: clamp(3rem, 7vw, 5.25rem);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.045em;
+  }
+  .services .name {
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    margin-top: 0.5rem;
+  }
+  .services .detail {
+    color: #d0d0d0;
+  }
+  .services :global(.fifth) {
+    max-width: none;
+  }
+
+  .split {
+    display: grid;
+  }
+  .split .photo {
+    display: block;
+    width: 100%;
+    height: 100%;
+    max-height: 26rem;
+    object-fit: cover;
+  }
+  .words {
+    padding: 3.25rem var(--gutter);
+    align-self: center;
+  }
+  .words p {
+    margin: 1.1rem 0 1.5rem;
+    max-width: 48ch;
+  }
+
+  .directory {
+    background: var(--mist);
+  }
+  .directory .inner {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 4rem var(--gutter);
+  }
+  .directory ul {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    border-top: 3px solid var(--black);
+  }
+  .directory li {
+    border-bottom: 1px solid #8f8f8f;
+  }
+  .directory a {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    column-gap: 1rem;
+    padding: 1.15rem 0;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .directory .label {
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    line-height: 1.2;
+  }
+  .directory .detail {
+    grid-row: 2;
+    color: #444;
+  }
+  .directory a :global(.arrow) {
+    grid-row: 1 / 3;
+    grid-column: 2;
+    transition: transform 0.18s ease-out;
+  }
+  .directory a:hover :global(.arrow) {
+    transform: translateX(6px);
+  }
+
+  .pastors .photo {
+    object-position: 50% 42%;
+    max-height: 30rem;
+  }
+
+  @media (min-width: 40rem) {
+    .services ul {
+      grid-template-columns: 1fr 1fr;
+    }
+    .services li + li {
+      border-left: 1px solid var(--line-dark);
+    }
+  }
+  @media (min-width: 60rem) {
+    .hero {
+      min-height: min(78vh, 48rem);
+    }
+    .hero .photo {
+      left: auto;
+      width: 72%;
+      height: 100%;
+      object-position: 50% 30%;
+    }
+    .hero .inner {
+      padding-block: 5rem 4rem;
+    }
+    .hero h1 {
+      max-width: 8ch;
+    }
+    .hero::after {
+      background: linear-gradient(to right, #000 28%, rgb(0 0 0 / 0.72) 42%, rgb(0 0 0 / 0) 68%);
+    }
+    .services li {
+      padding: 2.75rem var(--gutter);
+    }
+    .services li:first-child {
+      padding-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
+    }
+    .split {
+      grid-template-columns: 1fr 1fr;
+    }
+    .split .photo {
+      max-height: none;
+      height: 40rem;
+    }
+    .words {
+      padding: 4rem clamp(3rem, 6vw, 6rem);
+    }
+    .pastors .words {
+      padding-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
+    }
+    .directory a {
+      grid-template-columns: 1fr 1fr auto;
+    }
+    .directory .detail {
+      grid-row: 1;
+      grid-column: 2;
+    }
+    .directory a :global(.arrow) {
+      grid-row: 1;
+      grid-column: 3;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .directory a :global(.arrow) {
+      transition: none;
+    }
+  }
+</style>

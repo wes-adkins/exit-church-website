@@ -1,0 +1,22 @@
+---
+import Page from '../layouts/Page.astro';
+---
+
+<Page title="Page not found" description="We couldn't find that page.">
+  <section>
+    <h1>We couldn’t find that page</h1>
+    <p>It may have moved when we rebuilt our website.</p>
+    <a class="button" href="/">Go to the home page</a>
+  </section>
+</Page>
+
+<style>
+  section {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 6rem var(--gutter);
+  }
+  h1 {
+    font-size: clamp(2.5rem, 7vw, 4.5rem);
+  }
+</style>

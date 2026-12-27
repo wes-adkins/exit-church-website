@@ -1,0 +1,41 @@
+---
+import { site } from '../lib/content';
+
+const time = site.combinedServiceTime;
+---
+
+<p class="fifth" data-fifth-sunday>
+  <strong>On fifth Sundays, we meet for one combined service{time && ` at ${time}`}.</strong>{' '}
+  <span data-next></span>
+</p>
+
+<script>
+  import { churchToday, daysBetween, monthAndDay, nextFifthSunday } from '../lib/fifth-sunday';
+
+  // Worked out in the browser so the date is right even when the site hasn't been republished for a while.
+  const today = churchToday();
+  const next = nextFifthSunday(today);
+  const days = daysBetween(today, next);
+  for (const note of document.querySelectorAll<HTMLElement>('[data-fifth-sunday]')) {
+    const target = note.querySelector('[data-next]');
+    if (!target) continue;
+    if (days === 0) target.textContent = 'That’s today.';
+    else if (days < 7) target.textContent = `That’s this Sunday, ${monthAndDay(next)}.`;
+    else target.textContent = `The next one is ${monthAndDay(next)}.`;
+    note.classList.toggle('soon', days < 7);
+  }
+</script>
+
+<style>
+  .fifth {
+    margin: 0;
+    padding: 1.1rem var(--gutter);
+    text-align: center;
+    background: var(--mist);
+  }
+  .fifth.soon {
+    background: var(--black);
+    color: var(--white);
+    border-top: 1px solid var(--line-dark);
+  }
+</style>

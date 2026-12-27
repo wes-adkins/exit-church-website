@@ -70,8 +70,19 @@ Prayer, Contact.
   - Open: Wednesdays at 6:30 p.m. (owner is checking) and the combined service time.
   - Give button goes to Church Center for now.
   - A volunteer updates the site as needed. The CRM may supply sermons and other changing content later.
-- 2026-12-27: plan sent to the owner, **waiting for their OK** (Astro on Cloudflare, Pages CMS for editing, $0 a
-  month, eight pages including a Spanish one). Don't build before the OK.
+- 2026-12-27: plan sent to the owner, **approved the same day** (Astro on Cloudflare, Pages CMS for editing, $0 a
+  month, eight pages including a Spanish one). Home page first; the other pages wait for the owner's OK on it.
 
 ## Built so far
-(nothing yet)
+- Home page, first version (2026-12-27). Not live and not on Cloudflare yet.
+  - Words, service times and contact details the volunteer will change: `src/data/site.json` and `home.json`.
+    The site won't publish if a required one is missing.
+  - Give, prayer and CRM page addresses: `src/lib/links.ts`, one place to change.
+  - The next fifth Sunday is worked out in the visitor's browser, so it stays right. Once known, put the combined
+    time in `combinedServiceTime` in `site.json`.
+  - The other pages are stand-ins from `src/pages/[page].astro`. Remove each one's line when its page is built.
+  - Photos in `src/assets` have location data removed. No photo with a child in it is used.
+- To do: the Pages CMS form setup, the remaining pages, forwarding for old page addresses, Cloudflare hosting.
+
+## Running it
+`npm install`, then `npm run dev` to view, `npm test` and `npm run build` before each commit.
