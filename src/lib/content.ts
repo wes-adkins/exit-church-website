@@ -2,7 +2,7 @@ import { z } from 'astro/zod';
 import siteData from '../data/site.json';
 import homeData from '../data/home.json';
 import gatheringsData from '../data/gatherings.json';
-import { DAYS } from './week';
+import { DAYS } from './week.ts';
 
 // The files in src/data are edited by a volunteer. If something required is missing, the build stops here
 // with a clear message and the site that is already live stays as it was.
@@ -27,7 +27,6 @@ const siteSchema = z.object({
 const homeSchema = z.object({
   headlineLight: text,
   headlineBold: text,
-  intro: text,
   localLight: text,
   localBold: text,
   localText: text,
@@ -55,6 +54,8 @@ const gatheringsSchema = z.object({
       start: time,
       end: z.union([z.literal(''), time]).default(''),
       detail: text,
+      /** Shown large beside a service time, such as "English + Español". */
+      languages: z.string().trim().default(''),
     }),
   ),
   special: z.array(z.object({ title: text, detail: text, date: z.iso.date(), start: time })),

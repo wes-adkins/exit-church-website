@@ -10,6 +10,11 @@ const week: Slot[] = [
 ];
 const at = (day: number, h: number, m = 0) => day * 1440 + h * 60 + m;
 
+const found = (slots: Slot[], minute: number) => {
+  const status = currentOrNext(slots, minute);
+  return status && [status.index, status.state];
+};
+
 test('writes times the way people say them', () => {
   assert.equal(clockTime('09:00'), '9:00 a.m.');
   assert.equal(clockTime('12:15'), '12:15 p.m.');
@@ -20,19 +25,19 @@ test('writes times the way people say them', () => {
 });
 
 test('finds what is on now and what is next', () => {
-  assert.deepEqual(currentOrNext(week, at(0, 9, 30)), { index: 0, state: 'now' });
-  assert.deepEqual(currentOrNext(week, at(0, 10, 30)), { index: 1, state: 'next' });
-  assert.deepEqual(currentOrNext(week, at(1, 8)), { index: 2, state: 'next' });
+  assert.deepEqual(found(week, at(0, 9, 30)), [0, 'now']);
+  assert.deepEqual(found(week, at(0, 10, 30)), [1, 'next']);
+  assert.deepEqual(found(week, at(1, 8)), [2, 'next']);
 });
 
 test('stays open past midnight, and closes on time', () => {
-  assert.deepEqual(currentOrNext(week, at(5, 0, 59)), { index: 2, state: 'now' });
-  assert.deepEqual(currentOrNext(week, at(5, 1)), { index: 3, state: 'next' });
+  assert.deepEqual(found(week, at(5, 0, 59)), [2, 'now']);
+  assert.deepEqual(found(week, at(5, 1)), [3, 'next']);
 });
 
 test('handles Saturday night running into Sunday', () => {
-  assert.deepEqual(currentOrNext(week, at(0, 1)), { index: 3, state: 'now' });
-  assert.deepEqual(currentOrNext(week, at(0, 2)), { index: 0, state: 'next' });
+  assert.deepEqual(found(week, at(0, 1)), [3, 'now']);
+  assert.deepEqual(found(week, at(0, 2)), [0, 'next']);
 });
 
 test('has nothing to say about an empty week', () => {
@@ -42,4 +47,9 @@ test('has nothing to say about an empty week', () => {
 test('uses the time in Anderson', () => {
   // 3:00 a.m. UTC on Friday, January 8 is 10:00 p.m. on Thursday in Anderson.
   assert.equal(churchMinuteOfWeek(new Date('2027-01-08T03:00:00Z')), at(4, 22));
+});
+
+test('says how long until the next thing starts', () => {
+  assert.equal(currentOrNext(week, at(0, 8))?.wait, 60);
+  assert.equal(currentOrNext(week, at(0, 9, 10))?.wait, 0);
 });

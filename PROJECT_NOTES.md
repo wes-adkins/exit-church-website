@@ -85,9 +85,9 @@ Prayer, Contact.
   cafe hours on New Year's Eve and New Year's Day.
 
 - 2026-12-27, second round of feedback: no brown background for the cafe (now cream), and the menu needs more
-  character. The owner sent their own mockup (info bar menu, four shortcuts under the hero), then asked for it with a
-  full-height banner and the menu over the image. Two versions went back (one photo, or worship and cafe split);
-  **waiting for a choice**. Mockup code is in the shared files (`menu-mockups/banner/`).
+  character. After several mockups the owner chose a **full-height split banner**: Sunday worship on one side, the cafe
+  on the other, cut at the logo's angle, with the menu on top of the photos. The bottom row has one thing per side
+  (visit and cafe), and **the two services and their languages must stand out**.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -96,8 +96,7 @@ Prayer, Contact.
 
 ## Design
 - Black and white, a blue from the stage lights for "help shape it", cream and copper for the cafe.
-- Headlines pair light and heavy type, like the "THE exit" logo. The hero's split diamond is the logo mark, with
-  Sunday worship above and the late-night cafe below.
+- Headlines pair light and heavy type, like the "THE exit" logo. The banner's angled cut comes from the logo mark.
 - Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.
 
 ## Built so far
@@ -108,7 +107,8 @@ Prayer, Contact.
   - Give, prayer and CRM page addresses: `src/lib/links.ts`, one place to change.
   - The next fifth Sunday is worked out in the visitor's browser, so it stays right. Once known, put the combined
     time in `combinedServiceTime` in `site.json`.
-  - "Next up" and "Open now" labels follow the clock in Anderson. Dated events disappear once their day has passed.
+  - The strip at the top of every page, "Next up" and "Open now" follow the clock in Anderson (`src/lib/now.ts`), and switch to
+    "One combined service" before a fifth Sunday. Dated events disappear once their day has passed.
   - The "help shape it" links open an email to the church for now. They should become a form.
   - The other pages are stand-ins from `src/pages/[page].astro`. Remove each one's line when its page is built.
   - Photos in `src/assets` have location data removed. No photo with a child in it is used.

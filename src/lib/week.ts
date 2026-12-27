@@ -48,6 +48,8 @@ export function churchMinuteOfWeek(now = new Date()): number {
 export interface Status {
   index: number;
   state: 'now' | 'next';
+  /** Minutes until it starts. Zero when it is on now. */
+  wait: number;
 }
 
 /** What is happening now, or else the next thing coming up. */
@@ -57,9 +59,9 @@ export function currentOrNext(slots: Slot[], minuteOfWeek: number): Status | und
     const start = DAYS.indexOf(slot.day) * 1440 + minutes(slot.start);
     const length = slot.end ? (minutes(slot.end) - minutes(slot.start) + 1440) % 1440 : DEFAULT_LENGTH;
     const since = (minuteOfWeek - start + WEEK) % WEEK;
-    if (since < length) return { index, state: 'now' };
+    if (since < length) return { index, state: 'now', wait: 0 };
     const wait = WEEK - since;
     if (!next || wait < next.wait) next = { index, wait };
   }
-  return next && { index: next.index, state: 'next' };
+  return next && { ...next, state: 'next' };
 }

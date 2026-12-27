@@ -1,0 +1,259 @@
+---
+// Sunday and late night: two halves of the screen, cut at an angle like the logo.
+import { Image } from 'astro:assets';
+import worship from '../assets/banner-worship.jpg';
+import cafe from '../assets/cafe.jpg';
+import { cafeNights, home, services } from '../lib/content';
+import { clockTime, timeRange } from '../lib/week';
+
+const nights = cafeNights.map((n) => n.day).join(' and ');
+const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
+const headline = home.headlineLight;
+---
+
+<div class="banner">
+  <section class="side church" aria-label="Sundays">
+    <Image class="photo" src={worship} alt="Four people singing together on stage" widths={[800, 1440, 2160, 3000]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <h1><span class="light">{headline}</span> {home.headlineBold}</h1>
+    <div class="band">
+      <ul>
+        {services.map((s) => (
+          <li>
+            <span class="time">{clockTime(s.start)}</span>
+            <span class="languages">{s.languages}</span>
+            <span class="detail">{s.detail}</span>
+          </li>
+        ))}
+      </ul>
+      <a class="button" href="/plan-a-visit">Plan a Visit</a>
+    </div>
+  </section>
+  <section class="side cafe" aria-labelledby="banner-cafe">
+    <Image class="photo" src={cafe} alt="Inside the cafe, with warm light, small tables and a wall of clocks" widths={[640, 1150]} sizes="(min-width: 72rem) 50vw, 100vw" loading="eager" />
+    <div class="band">
+      <div>
+        <h2 id="banner-cafe">Eleventh Hour Cafe</h2>
+        <p>{nights}<br />{hours}</p>
+      </div>
+      <a class="button copper" href="/eleventh-hour-cafe">See the cafe</a>
+    </div>
+  </section>
+</div>
+
+<style>
+  .banner {
+    position: relative;
+    background: var(--black);
+  }
+  .side {
+    position: relative;
+  }
+  .photo {
+    display: block;
+    width: 100%;
+    object-fit: cover;
+  }
+  h1 {
+    font-size: clamp(2.9rem, 5.6vw, 5.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+    color: var(--white);
+  }
+  h1 .light {
+    display: block;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(2, auto);
+    justify-content: start;
+    gap: clamp(0.9rem, 7vw, 4rem);
+  }
+  li {
+    display: grid;
+    align-content: start;
+    line-height: 1.25;
+  }
+  .time {
+    font-size: clamp(1.6rem, 8vw, 2.9rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+    white-space: nowrap;
+  }
+  .languages {
+    margin: 0.2rem 0 0.25rem;
+    font-size: clamp(1rem, 4.8vw, 1.5rem);
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    color: var(--blue);
+    white-space: nowrap;
+  }
+  .detail {
+    font-size: 1rem;
+    max-width: 19ch;
+    color: #3d3d3d;
+  }
+  .band {
+    display: grid;
+    gap: 1.25rem;
+    padding: 1.4rem var(--gutter) 1.6rem;
+    background: var(--white);
+    color: var(--black);
+  }
+  .cafe .band {
+    background: var(--cream);
+    color: var(--espresso);
+  }
+  h2 {
+    font-size: clamp(1.7rem, 2.3vw, 2.1rem);
+  }
+  .band .button {
+    justify-self: start;
+  }
+  .band p {
+    white-space: nowrap;
+    margin: 0.4rem 0 0;
+    font-size: 1.15rem;
+    line-height: 1.35;
+    font-weight: 600;
+    color: var(--copper);
+  }
+
+  @media (max-width: 71.99rem) {
+    .church .photo {
+      height: clamp(26rem, 62svh, 40rem);
+      object-position: 47% 30%;
+    }
+    .church::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: clamp(26rem, 62svh, 40rem);
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.75) 0, rgb(0 0 0 / 0.3) 24%, transparent 42%),
+        linear-gradient(to top, rgb(0 0 0 / 0.92) 0, rgb(0 0 0 / 0.72) 30%, transparent 58%);
+    }
+    h1 {
+      position: absolute;
+      left: var(--gutter);
+      right: var(--gutter);
+      top: calc(clamp(26rem, 62svh, 40rem) - 1.4rem);
+      transform: translateY(-100%);
+      font-size: clamp(2.3rem, 11.9vw, 4.5rem);
+    }
+    .cafe .photo {
+      height: 17rem;
+      margin-top: -1px;
+      object-position: 50% 40%;
+      clip-path: polygon(0 2.75rem, 100% 0, 100% 100%, 0 100%);
+    }
+    .cafe {
+      background: var(--white);
+    }
+  }
+
+  @media (min-width: 72rem) {
+    .banner {
+      --band: 11.5rem;
+      height: max(100svh, 44rem);
+      max-height: 68rem;
+      overflow: hidden;
+    }
+    .side {
+      position: absolute;
+      inset: 0;
+    }
+    /* The photos and the bands under them share one cut. */
+    .church {
+      clip-path: polygon(0 0, 82% 0, 58% 100%, 0 100%);
+    }
+    .cafe {
+      clip-path: polygon(82.9% 0, 100% 0, 100% 100%, 58.9% 100%);
+    }
+    .photo {
+      position: absolute;
+      top: 0;
+      height: calc(100% - var(--band));
+      max-width: none;
+    }
+    .church .photo {
+      left: 14%;
+      width: 78%;
+      object-position: 50% 40%;
+    }
+    .cafe .photo {
+      left: 52%;
+      width: 48%;
+      object-position: 45% 50%;
+    }
+    .side::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 var(--band);
+      pointer-events: none;
+      background: linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.62) 9rem, transparent 17rem);
+    }
+    .church::after {
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.55) 9rem, transparent 17rem),
+        linear-gradient(to right, #000 14%, rgb(0 0 0 / 0.72) 30%, transparent 55%);
+    }
+    h1 {
+      position: absolute;
+      z-index: 1;
+      left: var(--edge);
+      bottom: calc(var(--band) + 3.25rem);
+      max-width: 8.6em;
+    }
+    .band {
+      position: absolute;
+      inset: auto 0 0;
+      height: var(--band);
+      display: flex;
+      align-items: center;
+      gap: clamp(1.5rem, 2.6vw, 3rem);
+      padding: 0;
+    }
+    .church .band {
+      padding-left: var(--edge);
+    }
+    .cafe .band {
+      padding: 0 var(--gutter) 0 64.5%;
+    }
+    ul {
+      gap: clamp(1.5rem, 2.6vw, 3rem);
+    }
+    li + li {
+      padding-left: clamp(1.5rem, 2.6vw, 3rem);
+      border-left: 1px solid #b5b5b5;
+    }
+    .time {
+      font-size: clamp(2.5rem, 3.3vw, 3.25rem);
+    }
+    .languages {
+      font-size: clamp(1.3rem, 1.6vw, 1.6rem);
+    }
+    .button {
+      flex: none;
+    }
+    .band .button {
+      justify-self: auto;
+    }
+  }
+
+  @media (min-width: 88rem) {
+    h2 {
+      font-size: 1.85rem;
+      white-space: nowrap;
+    }
+  }
+  @media (max-width: 30rem) {
+    .band .button {
+      justify-self: stretch;
+    }
+  }
+</style>

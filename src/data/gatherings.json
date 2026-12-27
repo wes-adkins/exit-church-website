@@ -7,7 +7,8 @@
       "day": "Sunday",
       "start": "09:00",
       "end": "",
-      "detail": "Our Spanish-language service."
+      "detail": "Teaching and worship in Spanish.",
+      "languages": "Español"
     },
     {
       "title": "Bilingual service",
@@ -16,7 +17,8 @@
       "day": "Sunday",
       "start": "10:45",
       "end": "",
-      "detail": "Teaching in English, worship in English and Spanish."
+      "detail": "Teaching in English, worship in both.",
+      "languages": "English + Español"
     },
     {
       "title": "Prayer service",

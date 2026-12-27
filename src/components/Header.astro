@@ -1,124 +1,316 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/logo-white.png';
-import { links, nav } from '../lib/links';
-import { site } from '../lib/content';
+import logo from '../assets/logo-wide-white.png';
+import Icon from './Icon.astro';
+import { directionsUrl, gatherings, services, site } from '../lib/content';
+import { extraNav, links, nav } from '../lib/links';
+import { clockTime } from '../lib/week';
 
+interface Props {
+  /** Sit on top of the banner instead of above the page. */
+  overlay?: boolean;
+}
+const { overlay = false } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const current = (href: string) => (href === path ? 'page' : undefined);
+const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ title, kind, day, start, end }));
 ---
 
-<header>
+<header class:list={{ overlay }}>
+  <div class="strip">
+    <div class="in">
+      <p data-on={JSON.stringify(strip)}>
+        <b data-label>Sundays</b> <span data-text>{services.map((s) => clockTime(s.start)).join(' and ')}</span>
+      </p>
+      <p class="extra">
+        <a href={directionsUrl}>{site.address.street}, {site.address.city}</a>
+        {extraNav.map((item) => <a href={item.href} lang={item.lang} aria-current={current(item.href)}>{item.label}</a>)}
+      </p>
+    </div>
+  </div>
   <div class="bar">
-    <a class="logo" href="/">
-      <Image src={logo} alt={`${site.name}, home`} width={74} densities={[1, 2, 3]} loading="eager" />
-    </a>
-    <nav class="wide" aria-label="Main">
-      {nav.map((item) => (
-        <a href={item.href} lang={item.lang} aria-current={current(item.href)}>{item.label}</a>
-      ))}
-    </nav>
-    <a class="button light give" href={links.give}>Give</a>
-    <details class="narrow">
-      <summary>Menu</summary>
+    <div class="in">
+      <a class="logo" href="/">
+        <Image src={logo} alt={`${site.name}, home`} width={200} densities={[1, 2, 3]} loading="eager" />
+      </a>
       <nav aria-label="Main">
         {nav.map((item) => (
-          <a href={item.href} lang={item.lang} aria-current={current(item.href)}>{item.label}</a>
+          <a href={item.href} aria-current={current(item.href)}>
+            <b>{item.label}</b>
+            <span>{item.detail}</span>
+          </a>
         ))}
-        <a href={links.prayer}>Ask for prayer</a>
       </nav>
-    </details>
+      <a class="give" href={links.give}>Give</a>
+    </div>
   </div>
 </header>
 
+<nav class="tabs" aria-label="Quick links">
+  <a href="/plan-a-visit" aria-current={current('/plan-a-visit')}><Icon name="visit" />Visit</a>
+  <a href="/eleventh-hour-cafe" aria-current={current('/eleventh-hour-cafe')}><Icon name="cafe" />Cafe</a>
+  <a href={links.give}><Icon name="give" />Give</a>
+  <a href="#site-links" data-open-menu><Icon name="more" />More</a>
+</nav>
+
+<dialog id="menu" aria-label="Menu">
+  <button type="button" data-close-menu>Close</button>
+  <nav aria-label="All pages">
+    {nav.map((item) => (
+      <a href={item.href} aria-current={current(item.href)}>
+        <b>{item.label}</b>
+        <span>{item.detail}</span>
+      </a>
+    ))}
+    <a href={links.prayer}><b>Ask for prayer</b></a>
+    {extraNav.map((item) => <a href={item.href} lang={item.lang}><b>{item.label}</b></a>)}
+  </nav>
+</dialog>
+
 <script>
-  const menu = document.querySelector<HTMLDetailsElement>('header details');
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && menu?.open) {
-      menu.open = false;
-      menu.querySelector('summary')?.focus();
-    }
+  import { describe, type Gathering } from '../lib/now';
+
+  const strip = document.querySelector<HTMLElement>('[data-on]');
+  const on = strip && describe(JSON.parse(strip.dataset.on ?? '[]') as Gathering[]);
+  const label = strip?.querySelector('[data-label]');
+  const text = strip?.querySelector('[data-text]');
+  if (on && label && text) {
+    label.textContent = on.label;
+    text.textContent = on.text;
+  }
+
+  const setScrolled = () => document.documentElement.classList.toggle('scrolled', scrollY > 44);
+  addEventListener('scroll', setScrolled, { passive: true });
+  setScrolled();
+
+  // Without JavaScript, "More" goes to the links at the bottom of the page.
+  const menu = document.querySelector<HTMLDialogElement>('#menu');
+  document.querySelector('[data-open-menu]')?.addEventListener('click', (event) => {
+    event.preventDefault();
+    menu?.showModal();
+  });
+  menu?.addEventListener('click', (event) => {
+    if ((event.target as Element).closest('a, [data-close-menu]')) menu.close();
   });
 </script>
 
 <style>
   header {
+    --strip: 44px;
+    --bar: 80px;
+    height: calc(var(--strip) + var(--bar));
     background: var(--black);
     color: var(--white);
     position: relative;
-    z-index: 2;
+    z-index: 5;
   }
-  .bar {
+  header.overlay {
+    position: absolute;
+    inset: 0 0 auto;
+    background: none;
+  }
+  .in {
+    max-width: var(--wide);
+    height: 100%;
+    margin: 0 auto;
+    padding: 0 var(--gutter);
     display: flex;
     align-items: center;
-    gap: 0.75rem;
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: 0.8rem var(--gutter);
+    justify-content: center;
+  }
+  .strip {
+    height: var(--strip);
+    font-size: min(0.95rem, 3.9vw);
+    border-bottom: 1px solid rgb(255 255 255 / 0.28);
+  }
+  .strip p {
+    margin: 0;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .strip b {
+    display: inline-block;
+    margin-right: 0.4rem;
+    padding: 0.1rem 0.6rem;
+    background: var(--blue);
+  }
+  .extra,
+  .bar nav,
+  .give {
+    display: none !important;
+  }
+  .bar {
+    height: var(--bar);
   }
   .logo {
-    margin-right: auto;
-    display: block;
+    flex: none;
   }
   .logo :global(img) {
     display: block;
-    width: 74px;
+    width: 180px;
     height: auto;
   }
-  nav a {
+  :global(.scrolled) .bar {
+    position: fixed;
+    inset: 0 0 auto;
+    height: 64px;
+    background: var(--white);
+    color: var(--black);
+    border-bottom: 1px solid #c9c9c9;
+  }
+  :global(.scrolled) .logo :global(img) {
+    width: 160px;
+    filter: invert(1);
+  }
+
+  .tabs {
+    position: fixed;
+    inset: auto 0 0;
+    z-index: 6;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    padding: 0.4rem 0 calc(0.6rem + env(safe-area-inset-bottom));
+    background: var(--white);
+    border-top: 1px solid #b5b5b5;
+  }
+  .tabs a {
+    display: grid;
+    justify-items: center;
+    gap: 0.1rem;
+    line-height: 1.3;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--black);
+    text-decoration: none;
+  }
+  .tabs a:focus-visible {
+    outline-offset: -3px;
+  }
+  .tabs [aria-current] {
+    color: var(--blue);
+  }
+
+  dialog {
+    width: 100%;
+    max-width: 34rem;
+    height: 100dvh;
+    max-height: none;
+    margin: 0 0 0 auto;
+    padding: 1rem var(--gutter) 2rem;
+    border: 0;
+    background: var(--white);
+    color: var(--black);
+  }
+  dialog::backdrop {
+    background: rgb(0 0 0 / 0.6);
+  }
+  dialog button {
+    display: block;
+    min-height: 44px;
+    margin-left: auto;
+    padding: 0 1.1rem;
+    font: inherit;
+    font-weight: 700;
+    color: inherit;
+    background: none;
+    border: 2px solid var(--black);
+    cursor: pointer;
+  }
+  dialog a {
+    display: grid;
+    padding: 0.6rem 0;
+    line-height: 1.3;
     color: inherit;
     text-decoration: none;
-    font-weight: 500;
+    border-bottom: 1px solid #c9c9c9;
   }
-  nav a:hover,
-  nav a[aria-current] {
-    text-decoration: underline;
-    text-underline-offset: 0.35em;
-    text-decoration-thickness: 2px;
+  dialog b {
+    font-size: 1.5rem;
+    letter-spacing: -0.03em;
   }
-  .wide {
-    display: none;
-    gap: 1.75rem;
-    margin-right: 1rem;
+  dialog span {
+    font-size: 1rem;
+    color: #4a4a4a;
   }
-  .button {
-    min-height: 44px;
-    padding: 0 1.1rem;
-  }
-  summary {
-    display: flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 1rem;
-    border: 2px solid var(--white);
-    font-weight: 700;
-    cursor: pointer;
-    list-style: none;
-  }
-  summary::-webkit-details-marker {
-    display: none;
-  }
-  .narrow nav {
-    position: absolute;
-    left: 0;
-    right: 0;
-    top: 100%;
-    background: var(--black);
-    border-top: 1px solid var(--line-dark);
-    padding: 0.5rem var(--gutter) 1.5rem;
-  }
-  .narrow nav a {
-    display: block;
-    padding: 0.8rem 0;
-    font-size: 1.35rem;
-    font-weight: 700;
-    border-bottom: 1px solid var(--line-dark);
-  }
-  @media (min-width: 60rem) {
-    .wide {
-      display: flex;
+
+  @media (min-width: 72rem) {
+    header {
+      --bar: 96px;
     }
-    .narrow {
+    .in {
+      justify-content: space-between;
+      gap: 1.5rem;
+    }
+    .extra {
+      display: flex !important;
+      gap: 1.75rem;
+    }
+    .extra a {
+      color: inherit;
+      text-underline-offset: 0.25em;
+    }
+    .logo :global(img) {
+      width: 200px;
+    }
+    .bar nav {
+      display: flex !important;
+      gap: clamp(1.1rem, 2vw, 1.9rem);
+      margin-left: auto;
+    }
+    .bar nav a {
+      display: grid;
+      padding: 0.4rem 0;
+      line-height: 1.3;
+      white-space: nowrap;
+      color: inherit;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+    }
+    .bar nav a:hover,
+    .bar nav [aria-current] {
+      border-color: currentColor;
+    }
+    .bar nav b {
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+    .bar nav span {
+      font-size: 0.875rem;
+      color: #e4e4e4;
+    }
+    .give {
+      display: inline-flex !important;
+      align-items: center;
+      min-height: 46px;
+      padding: 0 1.5rem;
+      font-weight: 700;
+      color: var(--black);
+      background: var(--white);
+      text-decoration: none;
+    }
+    .give:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.25em;
+    }
+    :global(.scrolled) .bar nav span {
+      display: none;
+    }
+    :global(.scrolled) .bar nav a:hover,
+    :global(.scrolled) .bar nav [aria-current] {
+      border-color: var(--blue);
+    }
+    :global(.scrolled) .give {
+      color: var(--white);
+      background: var(--blue);
+    }
+    .tabs {
+      display: none;
+    }
+  }
+
+  /* Smaller computer screens have room for the links but not the line under each one. */
+  @media (min-width: 72rem) and (max-width: 83.99rem) {
+    .bar nav span {
       display: none;
     }
   }

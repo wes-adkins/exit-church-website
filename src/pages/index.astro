@@ -2,13 +2,13 @@
 import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import Arrow from '../components/Arrow.astro';
-import Diamond from '../components/Diamond.astro';
+import Banner from '../components/Banner.astro';
 import Week from '../components/Week.astro';
 import cafePhoto from '../assets/cafe.jpg';
 import crowdPhoto from '../assets/worship-crowd.jpg';
 import hugPhoto from '../assets/welcome-hug.jpg';
 import pastorsPhoto from '../assets/pastors.jpg';
-import { cafeNights, directionsUrl, emailAbout, home, services, site } from '../lib/content';
+import { cafeNights, emailAbout, home, services, site } from '../lib/content';
 import { links } from '../lib/links';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -18,24 +18,8 @@ const cafeHours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].e
 const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
 ---
 
-<Page description={`A new church in ${city}, Indiana. Sundays at ${serviceTimes}, ${street}. The Eleventh Hour Cafe is open ${cafeDays}, ${cafeHours}.`}>
-  <section class="hero">
-    <div class="inner">
-      <div class="words">
-        <h1><span class="light">{home.headlineLight}</span> {home.headlineBold}</h1>
-        <p>{home.intro}</p>
-        <div class="actions">
-          <a class="button light-fill" href="/plan-a-visit">Plan a Visit</a>
-          <a class="button outline" href="#shape">Help shape it</a>
-        </div>
-        <p class="when">
-          <strong>Sundays, {serviceTimes}</strong><br />
-          <a href={directionsUrl}>{street}, {city}</a>
-        </p>
-      </div>
-      <div class="window"><Diamond /></div>
-    </div>
-  </section>
+<Page bannerPage description={`A new church in ${city}, Indiana. Sundays at ${serviceTimes}, ${street}. The Eleventh Hour Cafe is open ${cafeDays}, ${cafeHours}.`}>
+  <Banner />
 
   <Week />
 
@@ -137,58 +121,6 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
     object-fit: cover;
   }
 
-  .hero {
-    background: var(--black);
-    color: var(--white);
-    overflow: hidden;
-  }
-  .hero .inner {
-    max-width: var(--page);
-    margin: 0 auto;
-    padding: 2.25rem var(--gutter) 0;
-  }
-  h1 {
-    font-size: clamp(3rem, 5.6vw, 5rem);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
-    font-weight: 800;
-  }
-  h1 .light {
-    display: block;
-    letter-spacing: -0.05em;
-  }
-  .hero p {
-    margin: 1.4rem 0 1.6rem;
-    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
-    max-width: 38ch;
-  }
-  .hero .when {
-    margin: 1.75rem 0 0;
-  }
-  .when a {
-    color: inherit;
-    text-underline-offset: 0.25em;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .light-fill {
-    border-color: var(--white);
-    background: var(--white);
-    color: var(--black);
-  }
-  .light-fill:hover {
-    background: var(--black);
-    color: var(--white);
-  }
-  .window {
-    width: min(112vw, 34rem);
-    margin: 2.5rem 0 -18% 50%;
-    transform: translateX(-50%);
-  }
-
   .cafe {
     display: grid;
     background: var(--cream);
@@ -214,16 +146,6 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
     margin: 0 0 1.75rem;
     max-width: 44ch;
   }
-  .copper {
-    border-color: var(--copper);
-    background: var(--copper);
-    color: var(--white);
-  }
-  .copper:hover {
-    background: transparent;
-    color: var(--copper);
-  }
-
   .local {
     display: grid;
   }
@@ -271,7 +193,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .shape {
     background: var(--blue);
     color: var(--white);
-    scroll-margin-top: 0;
+    scroll-margin-top: 4rem;
   }
   .shape .inner {
     max-width: var(--page);
@@ -354,25 +276,6 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   }
 
   @media (min-width: 60rem) {
-    .hero .inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      align-items: center;
-      padding-block: 0;
-      min-height: 42rem;
-    }
-    .hero .words {
-      position: relative;
-      z-index: 1;
-      padding: 3rem 0 4rem;
-    }
-    .window {
-      width: 38rem;
-      max-width: 50vw;
-      margin: 0.5rem 0 2rem;
-      justify-self: end;
-      transform: none;
-    }
     .cafe {
       grid-template-columns: 58fr 42fr;
     }

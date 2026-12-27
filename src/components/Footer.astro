@@ -1,5 +1,5 @@
 ---
-import { footerNav, links } from '../lib/links';
+import { extraNav, links, nav } from '../lib/links';
 import { cafeNights, directionsUrl, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -12,7 +12,7 @@ const { street, city, state, zip } = site.address;
       <h2>Sundays</h2>
       <ul>
         {services.map((s) => (
-          <li><strong>{clockTime(s.start)}</strong> <span lang={s.titleIsSpanish ? 'es' : undefined}>{s.title}</span></li>
+          <li><strong>{clockTime(s.start)}</strong> {s.languages}</li>
         ))}
       </ul>
       <h2 class="second">Eleventh Hour Cafe</h2>
@@ -28,10 +28,11 @@ const { street, city, state, zip } = site.address;
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </address>
     </div>
-    <nav aria-label="Footer">
+    <nav id="site-links" aria-label="Footer">
       <h2>Explore</h2>
       <ul class="columns">
-        {footerNav.map((item) => <li><a href={item.href} lang={item.lang}>{item.label}</a></li>)}
+        {nav.map((item) => <li><a href={item.href}>{item.label}</a></li>)}
+        {extraNav.map((item) => <li><a href={item.href} lang={item.lang}>{item.label}</a></li>)}
         <li><a href={links.prayer}>Ask for prayer</a></li>
         <li><a href={links.give}>Give</a></li>
         <li><a href={site.facebook}>Facebook</a></li>

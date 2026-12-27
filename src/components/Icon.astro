@@ -1,0 +1,15 @@
+---
+const paths = {
+  visit: 'M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21Z M12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z',
+  cafe: 'M4 9h13v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5Z M17 10.5h1.5a2.5 2.5 0 0 1 0 5H17 M8 3v3 M12.5 3v3',
+  give: 'M12 20S4 15 4 9.5A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 8 2.5C20 15 12 20 12 20Z',
+  more: 'M4 7h16 M4 12h16 M4 17h16',
+};
+interface Props {
+  name: keyof typeof paths;
+}
+---
+
+<svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={paths[Astro.props.name]}></path>
+</svg>

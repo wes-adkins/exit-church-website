@@ -23,7 +23,7 @@ const longDate = (date: string) =>
   <h2 id="week-title"><span class="light">Every week at</span> {site.address.street}</h2>
   <ul class="services">
     {services.map((s) => (
-      <li data-slot={JSON.stringify({ day: s.day, start: s.start, end: s.end })} data-kind={s.kind}>
+      <li data-slot={JSON.stringify({ kind: s.kind, day: s.day, start: s.start, end: s.end })} data-kind={s.kind}>
         <Image
           src={s.titleIsSpanish ? spanishWorship : teaching}
           alt={s.titleIsSpanish ? 'Three singers leading worship on stage' : 'Pastor Janiel teaching from the stage'}
@@ -33,7 +33,7 @@ const longDate = (date: string) =>
         <div class="card">
           <span class="when">{s.day}</span>
           <span class="time">{clockTime(s.start)}</span>
-          <span class="title" lang={s.titleIsSpanish ? 'es' : undefined}>{s.title}</span>
+          <span class="title">{s.languages}</span>
           <span class="detail">{s.detail}</span>
           <span class="status" data-status hidden></span>
         </div>
@@ -46,7 +46,7 @@ const longDate = (date: string) =>
         <h3>{day}</h3>
         <ul>
           {items.map((g) => (
-            <li data-slot={JSON.stringify({ day: g.day, start: g.start, end: g.end })} data-kind={g.kind}>
+            <li data-slot={JSON.stringify({ kind: g.kind, day: g.day, start: g.start, end: g.end })} data-kind={g.kind}>
               <span class="time">{g.end ? timeRange(g.start, g.end) : clockTime(g.start)}</span>
               <span class="title" lang={g.titleIsSpanish ? 'es' : undefined}>
                 {g.kind === 'cafe' ? <a href="/eleventh-hour-cafe">{g.title}</a> : g.title}
@@ -70,25 +70,20 @@ const longDate = (date: string) =>
 </section>
 
 <script>
-  import { churchToday, daysBetween, nextFifthSunday } from '../lib/fifth-sunday';
-  import { churchMinuteOfWeek, currentOrNext, type Slot } from '../lib/week';
+  import { churchToday, daysBetween } from '../lib/fifth-sunday';
+  import { whatsOn, type Gathering } from '../lib/now';
 
-  const today = churchToday();
-  const untilFifth = daysBetween(today, nextFifthSunday(today));
-
-  // On the way to a fifth Sunday the usual service times don't apply, so don't point people to them.
-  const rows = [...document.querySelectorAll<HTMLElement>('[data-slot]')].filter(
-    (row) => !(row.dataset.kind === 'service' && untilFifth < 7),
-  );
-  const found = currentOrNext(rows.map((row) => JSON.parse(row.dataset.slot ?? '{}') as Slot), churchMinuteOfWeek());
-  const row = found && rows[found.index];
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-slot]')];
+  const on = whatsOn(rows.map((row) => JSON.parse(row.dataset.slot ?? '{}') as Gathering));
+  const row = on?.type === 'gathering' ? rows[on.index] : undefined;
   const status = row?.querySelector<HTMLElement>('[data-status]');
-  if (found && row && status) {
+  if (on?.type === 'gathering' && row && status) {
     const open = row.dataset.kind === 'cafe' ? 'Open now' : 'Happening now';
-    status.textContent = found.state === 'now' ? open : 'Next up';
+    status.textContent = on.state === 'now' ? open : 'Next up';
     status.hidden = false;
   }
 
+  const today = churchToday();
   for (const event of document.querySelectorAll<HTMLElement>('[data-until]')) {
     const [year = 0, month = 0, day = 0] = (event.dataset.until ?? '').split('-').map(Number);
     event.hidden = daysBetween(today, { year, month, day }) < 0;
@@ -162,7 +157,8 @@ const longDate = (date: string) =>
     line-height: 1.05;
   }
   .services .title {
-    font-size: 1.35rem;
+    font-size: 1.6rem;
+    color: var(--blue);
     letter-spacing: -0.015em;
     margin-top: 0.35rem;
   }

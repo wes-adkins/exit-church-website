@@ -9,8 +9,10 @@ interface Props {
   title?: string;
   description: string;
   lang?: string;
+  /** The page opens with a full-height banner that the menu sits on. */
+  bannerPage?: boolean;
 }
-const { title, description, lang = 'en' } = Astro.props;
+const { title, description, lang = 'en', bannerPage = false } = Astro.props;
 const fullTitle = title ? `${title} | ${site.name}` : `${site.name} in ${site.address.city}, Indiana`;
 const { announcement } = site;
 ---
@@ -36,8 +38,16 @@ const { announcement } = site;
         {announcement.link ? <a href={announcement.link}>{announcement.text}</a> : announcement.text}
       </p>
     )}
-    <Header />
-    <main id="main" tabindex="-1"><slot /></main>
+    <div class="top">
+      <Header overlay={bannerPage} />
+      <main id="main" tabindex="-1"><slot /></main>
+    </div>
     <Footer />
   </body>
 </html>
+
+<style>
+  .top {
+    position: relative;
+  }
+</style>

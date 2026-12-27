@@ -10,6 +10,8 @@
   --amber: #f3b65a;
   --line-dark: #3d3d3d;
   --page: 78rem;
+  --wide: 88rem;
+  --edge: max(var(--gutter), calc((100vw - var(--wide)) / 2 + var(--gutter)));
   --gutter: clamp(1.25rem, 4vw, 3rem);
 }
 
@@ -100,10 +102,19 @@ main:focus {
   color: var(--black);
 }
 
+.button.copper {
+  border-color: var(--copper);
+  background: var(--copper);
+}
+.button.copper:hover {
+  background: transparent;
+  color: var(--copper);
+}
+
 .skip {
   position: absolute;
   left: -999px;
-  z-index: 3;
+  z-index: 9;
   padding: 0.75rem 1rem;
   background: var(--white);
   color: var(--black);
@@ -124,4 +135,11 @@ main:focus {
 }
 .announcement a {
   color: inherit;
+}
+
+/* Room for the buttons that stay at the bottom of phone screens. */
+@media (max-width: 71.99rem) {
+  body {
+    padding-bottom: 5rem;
+  }
 }
