@@ -20,6 +20,7 @@ const inSpanish = (s: (typeof services)[number]) =>
       <span class="time">{clockTime(s.start)}</span>
       <span class="languages">{s.languages}</span>
       <span>{spanish ? inSpanish(s) : s.detail}</span>
+      {s.kidsChurch && <span class="kids">{spanish ? 'Hay iglesia para niños.' : 'Kids church available.'}</span>}
     </li>
   ))}
 </ul>
@@ -49,6 +50,9 @@ const inSpanish = (s: (typeof services)[number]) =>
     font-weight: 700;
     letter-spacing: -0.02em;
     color: var(--blue);
+  }
+  .kids {
+    font-weight: 700;
   }
   @media (min-width: 45rem) {
     ul {

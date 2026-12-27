@@ -8,6 +8,7 @@ import { cafeNights, directionsUrl, emailAbout, fullAddress, phoneLink, services
 import { clockTime, timeRange } from '../lib/week';
 
 const [spanish, bilingual] = [services.find((s) => s.titleIsSpanish), services.find((s) => !s.titleIsSpanish)];
+const withKids = services.find((s) => s.kidsChurch);
 const nights = cafeNights.map((n) => n.day).join(' or ');
 const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
 ---
@@ -43,7 +44,11 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
         </div>
         <div>
           <dt>Can I bring my kids?</dt>
-          <dd>Yes, please do. Call or email us before Sunday and we’ll tell you what we have for their ages.</dd>
+          <dd>
+            {withKids
+              ? `Yes, please do. Kids church runs during the ${clockTime(withKids.start).replace(/\.$/, '')}. service. There’s no kids church at the other service, but kids are welcome to sit with you.`
+              : 'Yes, please do. Call or email us before Sunday and we’ll help you plan.'}
+          </dd>
         </div>
         <div>
           <dt>Who can I ask?</dt>

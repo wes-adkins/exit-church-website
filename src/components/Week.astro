@@ -35,6 +35,7 @@ const longDate = (date: string) =>
           <span class="time">{clockTime(s.start)}</span>
           <span class="title">{s.languages}</span>
           <span class="detail">{s.detail}</span>
+          {s.kidsChurch && <span class="kids">Kids church available.</span>}
           <span class="status" data-status hidden></span>
         </div>
       </li>
@@ -172,6 +173,10 @@ const longDate = (date: string) =>
   .detail {
     color: #4a4a4a;
     font-size: 1rem;
+  }
+  .kids {
+    font-size: 1rem;
+    font-weight: 700;
   }
   .status {
     margin-top: 0.5rem;

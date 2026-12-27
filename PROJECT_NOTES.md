@@ -105,6 +105,8 @@ Prayer, Contact.
 - The owner reviews the site in a private click-through preview, https://claude.ai/artifact/8FJQ8Kv2dQhwSmUkxYLXjf .
   After a visible change: `npm run build`, run `preview-tool/make-preview.mjs` from the shared files, and update that
   same preview.
+- 2026-12-27, from the owner: kids church is only during the 10:45 service, not the 9:00 (`kidsChurch` in
+  `gatherings.json`). The privacy page is approved.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -132,8 +134,7 @@ Prayer, Contact.
     site; the pastors' children aren't named), Next Steps, Calendar (three weeks, worked out in the browser from
     `gatherings.json` by `src/lib/upcoming.ts`), Contact, Español and Privacy. `PageHead.astro` is their shared dark top.
   - `public/_redirects` sends the old site's `/about-us` and `/staff-leaders` to About. The other old addresses are the same.
-  - For the owner to check: the Spanish wording (needs a fluent reader), the privacy page's promises, the kids' answer on
-    Plan a Visit, and cafe hours on Dec 31 and Jan 1. Wednesday 6:30 p.m. is left out until the owner confirms it.
+  - For the owner to check: the Spanish wording (needs a fluent reader), and cafe hours on Dec 31 and Jan 1. Wednesday 6:30 p.m. is left out until the owner confirms it.
   - Photos in `src/assets` have location data removed. No photo with a child in it is used.
 - To do: the Pages CMS form setup, forms in place of email links, Cloudflare hosting.
 

@@ -83,6 +83,8 @@ const gatheringsSchema = z.object({
       detail: text,
       /** Shown large beside a service time, such as "English + Español". */
       languages: z.string().trim().default(''),
+      /** Kids church runs during this service. */
+      kidsChurch: z.boolean().default(false),
     }),
   ),
   special: z.array(z.object({ title: text, detail: text, date: z.iso.date(), start: time })),
