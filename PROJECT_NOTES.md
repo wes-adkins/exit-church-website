@@ -85,7 +85,11 @@ Prayer, Contact.
   cafe hours on New Year's Eve and New Year's Day.
 
 - 2026-12-27, second round of feedback: no brown background for the cafe (now cream), and the menu needs more
-  character. Three menu mockups went to the owner; **waiting for a choice**. Rough code is in the shared files (`menu-mockups/`).
+  character. The owner sent their own mockup (info bar menu, four shortcuts under the hero), then asked for it with a
+  full-height banner and the menu over the image. Two versions went back (one photo, or worship and cafe split);
+  **waiting for a choice**. Mockup code is in the shared files (`menu-mockups/banner/`).
+- For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
+  (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
   (`photos-cleaned/`). A child was cropped out of the teaching photo. The kids' ministry volunteers photo is **on hold**
   until the owner confirms both people are adults and happy to be shown. The two quote graphics aren't used.
