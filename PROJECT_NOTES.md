@@ -113,7 +113,8 @@ Prayer, Contact.
   holds it: first day off, first day back, and a reason. The top strip, home page, Plan a Visit, Español, calendar and footer
   show it and go back to normal by themselves on the "back" date. The cafe stays open
   throughout (New Year's Eve and Day too) and Men of Valor meets January 9. **Not known yet:** Tuesday prayer before
-  January 10. If it's off, add an entry with `kind` `gathering`.
+  January 10. It shows as not confirmed (`unconfirmed` in
+  that file). If it's on, delete that entry. If it's off, remove the `unconfirmed` line.
 - 2026-12-27: the footer was redesigned at the owner's request: logo, "See you Sunday", a slanted edge and the logo mark.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.

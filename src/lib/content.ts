@@ -96,6 +96,7 @@ const closuresSchema = z.array(
     kind: z.enum(['service', 'gathering', 'cafe']),
     from: z.iso.date(),
     back: z.iso.date(),
+    unconfirmed: z.boolean().optional(),
     label: text,
     reason: text,
     reasonSpanish: text,

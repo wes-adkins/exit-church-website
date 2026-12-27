@@ -47,10 +47,10 @@ export function upcoming(
     const weekday = DAYS[new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()];
     const fifth = daysBetween(date, nextFifthSunday(date)) === 0;
     const items: (UpcomingItem & { start: string })[] = weekly
-      .filter((g) => g.day === weekday && !(fifth && g.kind === 'service') && !closedOn(off, g.kind, date))
+      .filter((g) => g.day === weekday && !(fifth && g.kind === 'service') && (closedOn(off, g.kind, date)?.unconfirmed ?? true))
       .map((g) => ({
         title: g.title,
-        detail: g.detail,
+        detail: closedOn(off, g.kind, date)?.reason ?? g.detail,
         kind: g.kind,
         start: g.start,
         time: g.end ? timeRange(g.start, g.end) : clockTime(g.start),

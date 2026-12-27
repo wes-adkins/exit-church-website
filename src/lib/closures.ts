@@ -9,6 +9,8 @@ export interface Closure {
   from: string;
   /** First day back. */
   back: string;
+  /** It might still happen. The calendar keeps it and shows the reason beside it. */
+  unconfirmed?: boolean;
   /** One word for the strip at the top of the site. */
   label: string;
   reason: string;

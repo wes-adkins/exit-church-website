@@ -39,6 +39,14 @@ test('dated events past the days shown are listed separately, and past ones are 
   assert.equal(later(special, 0, new Date('2027-01-10T17:00:00Z')).length, 0);
 });
 
+test('something unconfirmed stays listed with its reason', () => {
+  const off = [
+    { kind: 'cafe', from: '2026-12-27', back: '2027-01-10', unconfirmed: true, label: '', reason: 'Call first.', reasonSpanish: '' },
+  ];
+  const [day] = upcoming(weekly, [], '', 1, new Date('2026-12-31T17:00:00Z'), off);
+  assert.deepEqual(day?.items.map((i) => [i.title, i.detail]), [['Cafe', 'Call first.']]);
+});
+
 test('closed services are left out until they are back, and those Sundays say so', () => {
   const off = [{ kind: 'service', from: '2026-12-27', back: '2027-01-10', label: 'Renovating', reason: '', reasonSpanish: '' }];
   assert.deepEqual(days('2027-01-03T17:00:00Z', 8, '', off), [
