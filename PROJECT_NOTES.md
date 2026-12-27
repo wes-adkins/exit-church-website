@@ -99,6 +99,9 @@ Prayer, Contact.
   A Community Market slide can be added once there is a photo and hours.
 - 2026-12-27, fifth round: the bright blue was too harsh. The site's blue is now a softer denim (`--blue: #3b5b92`, with a
   pale and a light partner), and the stage, cafe and lobby photos are toned down to match.
+- 2026-12-27: the owner likes the softer blue. The lobby photo is cropped tighter so the person beside the hug isn't in it,
+  and the logo has CHURCH in thin letters under "THE exit" (`logo-wide-white.png`, made from the original logo and Open
+  Sans Light).
 - The owner reviews the site in a private click-through preview, https://claude.ai/artifact/8FJQ8Kv2dQhwSmUkxYLXjf .
   After a visible change: `npm run build`, run `preview-tool/make-preview.mjs` from the shared files, and update that
   same preview.

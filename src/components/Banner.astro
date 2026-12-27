@@ -10,7 +10,7 @@ import { clockTime, timeRange } from '../lib/week';
 const photos = {
   worship: { src: worship, alt: 'Four people singing together on stage' },
   cafe: { src: cafe, alt: 'Inside the cafe, with small tables, soft curtains and a wall of clocks' },
-  hug: { src: hug, alt: 'Two people hugging in the church lobby while others talk nearby' },
+  hug: { src: hug, alt: 'Two people hugging in the church lobby' },
 };
 const nights = cafeNights.map((n) => n.day).join(' and ');
 const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
@@ -181,7 +181,7 @@ const { slides } = home;
     object-position: 62% 50%;
   }
   .hug .photo {
-    object-position: 53% 40%;
+    object-position: 100% 40%;
   }
   .slide::after {
     content: '';
@@ -401,15 +401,21 @@ const { slides } = home;
     }
     .hug .photo {
       position: absolute;
-      left: 14%;
-      width: 86%;
-      object-position: 50% 45%;
+      left: 26%;
+      width: 74%;
+      object-position: 50% 52%;
     }
     .slide::after {
       background:
         linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 9rem, transparent 17rem),
         linear-gradient(to top, rgb(0 0 0 / 0.7) 0, transparent 9rem),
         linear-gradient(to right, #000 14%, rgb(0 0 0 / 0.75) 32%, transparent 62%);
+    }
+    .hug::after {
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.8) 0, rgb(0 0 0 / 0.58) 9rem, transparent 17rem),
+        linear-gradient(to top, rgb(0 0 0 / 0.7) 0, transparent 9rem),
+        linear-gradient(to right, #000 26%, rgb(0 0 0 / 0.72) 40%, transparent 62%);
     }
     .cafe::after {
       background:
