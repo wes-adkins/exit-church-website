@@ -1,0 +1,9 @@
+# Keeps the test address out of search results. The church's own domain isn't affected.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+https://:version.:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin

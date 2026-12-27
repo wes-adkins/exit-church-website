@@ -122,6 +122,9 @@ Prayer, Contact.
   **Before launch:** add a sending-only Resend key for exitanderson.com as the Cloudflare secret `RESEND_API_KEY`, then send
   a real test message. Until then the form says it didn't send. Spam protection: a hidden field, a same-site check and a
   limit of five a minute. If spam still gets through, add Cloudflare Turnstile.
+- 2026-12-27: the owner said yes to a Cloudflare test address (a `workers.dev` one, kept out of search results by
+  `public/_headers`). Cloudflare builds from GitHub: build command `npm run build`, deploy command `npx wrangler deploy`,
+  production branch `main`. The Worker's name must be `exit-church-website`. No domain is attached yet.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
