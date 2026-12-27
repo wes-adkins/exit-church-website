@@ -193,8 +193,8 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   }
 
   .shape {
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--black);
+    color: var(--white);
     scroll-margin-top: 4rem;
   }
   .shape .inner {
@@ -218,7 +218,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 3px solid currentColor;
+    border-top: 3px solid var(--accent);
   }
   .shape li {
     border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
@@ -244,6 +244,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .shape li :global(.arrow) {
     grid-row: 1 / 3;
     grid-column: 2;
+    color: var(--accent);
     transition: transform 0.18s ease-out;
   }
   .shape li a:hover :global(.arrow) {
@@ -252,8 +253,11 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .shape .idea {
     border: 0;
     margin-top: 1.25rem;
-    background: var(--white);
-    color: var(--black);
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .shape .idea :global(.arrow) {
+    color: inherit;
   }
   .idea a {
     padding: 1.25rem !important;

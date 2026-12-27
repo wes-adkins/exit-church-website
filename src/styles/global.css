@@ -3,12 +3,12 @@
   --white: #fff;
   --mist: #ebebeb;
   --ink: #1c1c1c;
-  --accent: #3b5b92;
-  --tint: #ebeff5;
-  --accent-light: #b3c5e3;
+  --accent: #f45700;
+  --tint: #f4f4f4;
+  --accent-light: #ff8a45;
   /* Words on an accent background, and accent words too small for the accent color itself. */
-  --on-accent: #fff;
-  --accent-text: #3b5b92;
+  --on-accent: #000;
+  --accent-text: #000;
   --cut: clamp(1.75rem, 5vw, 4rem); /* how far the footer's slanted edge climbs */
   --line-dark: #3d3d3d;
   --page: 78rem;
