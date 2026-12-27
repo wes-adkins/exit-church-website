@@ -2,59 +2,74 @@
 import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import Arrow from '../components/Arrow.astro';
-import FifthSunday from '../components/FifthSunday.astro';
-import heroPhoto from '../assets/worship-team.jpg';
+import Diamond from '../components/Diamond.astro';
+import Week from '../components/Week.astro';
+import cafePhoto from '../assets/cafe.jpg';
 import hugPhoto from '../assets/welcome-hug.jpg';
 import pastorsPhoto from '../assets/pastors.jpg';
-import { directionsUrl, home, site } from '../lib/content';
+import { cafeNights, directionsUrl, emailAbout, home, services, site } from '../lib/content';
 import { links } from '../lib/links';
+import { clockTime, timeRange } from '../lib/week';
 
-const directory = [
-  { href: links.findGroup, label: 'Find a group', detail: 'Meet people during the week' },
-  { href: links.prayer, label: 'Ask for prayer', detail: 'Goes privately to our pastors and staff' },
-  { href: '/calendar', label: 'See what’s happening', detail: 'Weekly gatherings and special events' },
-  { href: '/next-steps', label: 'Take your next step', detail: 'Ministries and ways to serve' },
-];
-const { street, city, state, zip } = site.address;
+const { street, city } = site.address;
+const cafeDays = cafeNights.map((n) => n.day).join(' and ');
+const cafeHours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
+const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
 ---
 
-<Page description={`${site.name} meets Sundays at ${site.services.map((s) => s.time).join(' and ')} at ${street} in ${city}, Indiana. ${home.intro}`}>
+<Page description={`A new church in ${city}, Indiana. Sundays at ${serviceTimes}, ${street}. The Eleventh Hour Cafe is open ${cafeDays}, ${cafeHours}.`}>
   <section class="hero">
-    <Image
-      class="photo"
-      src={heroPhoto}
-      alt=""
-      widths={[640, 960, 1440, 2000, 2400]}
-      sizes="100vw"
-      loading="eager"
-      fetchpriority="high"
-    />
     <div class="inner">
-      <h1>{home.headline.replace('Exit Anderson', 'Exit\u00a0Anderson')}</h1>
-      <p>{home.intro}</p>
-      <div class="actions">
-        <a class="button light" href="/plan-a-visit">Plan a Visit</a>
-        <a class="button outline" href={directionsUrl}>Get directions</a>
+      <div class="words">
+        <h1><span class="light">{home.headlineLight}</span> {home.headlineBold}</h1>
+        <p>{home.intro}</p>
+        <div class="actions">
+          <a class="button light-fill" href="/plan-a-visit">Plan a Visit</a>
+          <a class="button outline" href="#shape">Help shape it</a>
+        </div>
+        <p class="when">
+          <strong>Sundays, {serviceTimes}</strong><br />
+          <a href={directionsUrl}>{street}, {city}</a>
+        </p>
       </div>
+      <div class="window"><Diamond /></div>
     </div>
   </section>
 
-  <section class="services" aria-label="Sunday services">
-    <h2 class="visually-hidden">Sunday services</h2>
-    <ul>
-      {site.services.map((s) => (
-        <li>
-          <span class="day">Sundays</span>
-          <span class="time">{s.time}</span>
-          <span class="name" lang={s.nameIsSpanish ? 'es' : undefined}>{s.name}</span>
-          <span class="detail">{s.detail}</span>
-        </li>
-      ))}
-    </ul>
-    <FifthSunday />
+  <Week />
+
+  <section class="cafe" aria-labelledby="cafe-title">
+    <Image
+      class="photo"
+      src={cafePhoto}
+      alt="Inside the cafe: a long wooden counter, small tables, a brick fireplace and a wall of clocks"
+      widths={[640, 1150]}
+      sizes="(min-width: 60rem) 58vw, 100vw"
+    />
+    <div class="words">
+      <h2 id="cafe-title"><span class="light">The</span> Eleventh Hour <span class="light">Cafe</span></h2>
+      <p class="hours">{cafeDays}<br />{cafeHours}</p>
+      <p>{home.cafeText}</p>
+      <a class="button amber" href="/eleventh-hour-cafe">Visit the cafe</a>
+    </div>
   </section>
 
-  <section class="split">
+  <section class="local">
+    <div class="words">
+      <h2><span class="light">{home.localLight}</span> {home.localBold}</h2>
+      <p>{home.localText}</p>
+      {home.market.show && (
+        <div class="market">
+          <p class="status">{home.market.status}</p>
+          <h3>{home.market.title}</h3>
+          <p>{home.market.text}</p>
+        </div>
+      )}
+      <p class="also">
+        <a href={links.findGroup}>Find a group</a>
+        <a href={links.prayer}>Ask for prayer</a>
+      </p>
+    </div>
     <Image
       class="photo"
       src={hugPhoto}
@@ -62,271 +77,329 @@ const { street, city, state, zip } = site.address;
       widths={[480, 800, 1200, 1600]}
       sizes="(min-width: 60rem) 50vw, 100vw"
     />
-    <div class="words">
-      <h2>{home.communityHeading}</h2>
-      <p>{home.communityText}</p>
-      <p class="where">
-        <strong>{street}</strong><br />{city}, {state} {zip}
-      </p>
-      <a class="button" href="/plan-a-visit">Plan a Visit</a>
-    </div>
   </section>
 
-  <section class="directory">
+  <section class="shape" id="shape" aria-labelledby="shape-title">
     <div class="inner">
-      <h2>Where to next?</h2>
+      <div class="intro">
+        <h2 id="shape-title"><span class="light">{home.shapeLight}</span> {home.shapeBold}</h2>
+        <p>{home.shapeText}</p>
+      </div>
       <ul>
-        {directory.map((item) => (
+        {home.shapeOptions.map((option) => (
           <li>
-            <a href={item.href}>
-              <span class="label">{item.label}</span>
-              <span class="detail">{item.detail}</span>
+            <a href={emailAbout(`I'd like to help: ${option.label}`)}>
+              <span class="label">{option.label}</span>
+              <span class="detail">{option.detail}</span>
               <Arrow />
             </a>
           </li>
         ))}
+        <li class="idea">
+          <a href={emailAbout('An idea for Anderson')}>
+            <span class="label">{home.ideaLabel}</span>
+            <span class="detail">{home.ideaDetail}</span>
+            <Arrow />
+          </a>
+        </li>
       </ul>
     </div>
   </section>
 
-  <section class="split pastors">
-    <div class="words">
-      <h2>{home.pastorsHeading}</h2>
-      <p>{home.pastorsText}</p>
-      <a class="button" href="/about">Our story and beliefs</a>
-    </div>
+  <section class="pastors">
     <Image
       class="photo"
       src={pastorsPhoto}
       alt="Pastor Janiel and Leana Caraballo standing together in a garden plaza"
       widths={[480, 800, 1200, 1500]}
-      sizes="(min-width: 60rem) 50vw, 100vw"
+      sizes="(min-width: 60rem) 34rem, 100vw"
     />
+    <div class="words">
+      <h2>{home.pastorsHeading}</h2>
+      <p>{home.pastorsText}</p>
+      <a class="button" href="/about">Our story and beliefs</a>
+    </div>
   </section>
 </Page>
 
 <style>
-  .visually-hidden {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
+  .photo {
+    display: block;
+    width: 100%;
+    object-fit: cover;
   }
 
   .hero {
-    position: relative;
-    display: grid;
-    align-items: end;
     background: var(--black);
     color: var(--white);
     overflow: hidden;
   }
-  .hero .photo {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 25rem;
-    object-fit: cover;
-    object-position: 50% 30%;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(to bottom, rgb(0 0 0 / 0) 13rem, rgb(0 0 0 / 0.8) 20rem, #000 25rem);
-  }
   .hero .inner {
-    position: relative;
-    z-index: 1;
-    width: 100%;
     max-width: var(--page);
     margin: 0 auto;
-    padding: 17rem var(--gutter) 2.75rem;
+    padding: 2.25rem var(--gutter) 0;
   }
   h1 {
-    font-size: clamp(2.9rem, 8.4vw, 6rem);
+    font-size: clamp(3rem, 5.6vw, 5rem);
     line-height: 0.98;
-    letter-spacing: -0.04em;
-    max-width: 12ch;
+    letter-spacing: -0.045em;
+    font-weight: 800;
+  }
+  h1 .light {
+    display: block;
+    letter-spacing: -0.05em;
   }
   .hero p {
-    margin: 1.1rem 0 1.6rem;
-    font-size: clamp(1.15rem, 2vw, 1.35rem);
-    max-width: 36ch;
+    margin: 1.4rem 0 1.6rem;
+    font-size: clamp(1.1rem, 1.6vw, 1.25rem);
+    max-width: 38ch;
+  }
+  .hero .when {
+    margin: 1.75rem 0 0;
+  }
+  .when a {
+    color: inherit;
+    text-underline-offset: 0.25em;
   }
   .actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
   }
-
-  /* The two services read like signs over a doorway. */
-  .services ul {
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    display: grid;
+  .light-fill {
+    border-color: var(--white);
+    background: var(--white);
+    color: var(--black);
+  }
+  .light-fill:hover {
     background: var(--black);
     color: var(--white);
   }
-  .services li {
-    display: grid;
-    align-content: start;
-    padding: 2rem var(--gutter);
-    border-top: 1px solid var(--line-dark);
-  }
-  .services .day {
-    font-weight: 600;
-  }
-  .services .time {
-    font-size: clamp(3rem, 7vw, 5.25rem);
-    font-weight: 800;
-    line-height: 1.05;
-    letter-spacing: -0.045em;
-  }
-  .services .name {
-    font-size: 1.5rem;
-    font-weight: 700;
-    letter-spacing: -0.015em;
-    margin-top: 0.5rem;
-  }
-  .services .detail {
-    color: #d0d0d0;
-  }
-  .services :global(.fifth) {
-    max-width: none;
+  .window {
+    width: min(112vw, 34rem);
+    margin: 2.5rem 0 -18% 50%;
+    transform: translateX(-50%);
   }
 
-  .split {
+  .cafe {
     display: grid;
+    background: var(--night);
+    color: #fff4e3;
   }
-  .split .photo {
-    display: block;
-    width: 100%;
+  .cafe .photo {
     height: 100%;
-    max-height: 26rem;
-    object-fit: cover;
+    max-height: 24rem;
   }
-  .words {
-    padding: 3.25rem var(--gutter);
+  .cafe .words {
+    padding: 3rem var(--gutter) 3.5rem;
     align-self: center;
   }
-  .words p {
-    margin: 1.1rem 0 1.5rem;
-    max-width: 48ch;
+  .cafe .hours {
+    margin: 1.1rem 0;
+    font-size: clamp(1.6rem, 3.4vw, 2.4rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--amber);
+  }
+  .cafe p {
+    margin: 0 0 1.75rem;
+    max-width: 44ch;
+  }
+  .amber {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: var(--night);
+  }
+  .amber:hover {
+    background: transparent;
+    color: var(--amber);
   }
 
-  .directory {
-    background: var(--mist);
+  .local {
+    display: grid;
   }
-  .directory .inner {
+  .local .words {
+    padding: 4rem var(--gutter) 3rem;
+    align-self: center;
+  }
+  .local p {
+    margin: 1.4rem 0;
+    max-width: 48ch;
+  }
+  .local .photo {
+    height: 100%;
+    max-height: 26rem;
+  }
+  .market {
+    padding: 1.5rem;
+    background: var(--black);
+    color: var(--white);
+  }
+  .market h3 {
+    font-size: 1.9rem;
+  }
+  .market p {
+    margin: 0.5rem 0 0;
+  }
+  .market .status {
+    margin: 0 0 0.4rem;
+    font-weight: 700;
+    color: var(--amber);
+  }
+  .also {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.75rem;
+  }
+  .also a {
+    color: var(--black);
+    font-weight: 700;
+    text-underline-offset: 0.3em;
+    text-decoration-thickness: 2px;
+    padding: 0.4rem 0;
+  }
+
+  .shape {
+    background: var(--blue);
+    color: var(--white);
+    scroll-margin-top: 0;
+  }
+  .shape .inner {
     max-width: var(--page);
     margin: 0 auto;
-    padding: 4rem var(--gutter);
+    padding: 4.5rem var(--gutter);
+    display: grid;
+    gap: 2.5rem;
   }
-  .directory ul {
+  .shape p {
+    margin: 1.4rem 0 0;
+    max-width: 44ch;
+  }
+  .shape ul {
     list-style: none;
-    margin: 1.75rem 0 0;
+    margin: 0;
     padding: 0;
-    border-top: 3px solid var(--black);
+    border-top: 3px solid var(--white);
   }
-  .directory li {
-    border-bottom: 1px solid #8f8f8f;
+  .shape li {
+    border-bottom: 1px solid rgb(255 255 255 / 0.45);
   }
-  .directory a {
+  .shape li a {
     display: grid;
     grid-template-columns: 1fr auto;
     align-items: center;
     column-gap: 1rem;
-    padding: 1.15rem 0;
-    color: var(--black);
+    padding: 1rem 0;
+    color: inherit;
     text-decoration: none;
   }
-  .directory .label {
-    font-size: clamp(1.4rem, 3vw, 2rem);
+  .shape .label {
+    font-size: clamp(1.35rem, 2.4vw, 1.75rem);
     font-weight: 700;
-    letter-spacing: -0.02em;
-    line-height: 1.2;
+    letter-spacing: -0.025em;
+    line-height: 1.25;
   }
-  .directory .detail {
+  .shape .detail {
     grid-row: 2;
-    color: #444;
   }
-  .directory a :global(.arrow) {
+  .shape li :global(.arrow) {
     grid-row: 1 / 3;
     grid-column: 2;
     transition: transform 0.18s ease-out;
   }
-  .directory a:hover :global(.arrow) {
+  .shape li a:hover :global(.arrow) {
     transform: translateX(6px);
   }
+  .shape .idea {
+    border: 0;
+    margin-top: 1.25rem;
+    background: var(--white);
+    color: var(--black);
+  }
+  .idea a {
+    padding: 1.25rem !important;
+  }
 
+  .pastors {
+    display: grid;
+    max-width: var(--page);
+    margin: 0 auto;
+  }
   .pastors .photo {
-    object-position: 50% 42%;
     max-height: 30rem;
+    object-position: 50% 42%;
+  }
+  .pastors .words {
+    padding: 3rem var(--gutter) 4rem;
+    align-self: center;
+  }
+  .pastors p {
+    margin: 1.2rem 0 1.6rem;
+    max-width: 46ch;
   }
 
-  @media (min-width: 40rem) {
-    .services ul {
-      grid-template-columns: 1fr 1fr;
-    }
-    .services li + li {
-      border-left: 1px solid var(--line-dark);
-    }
-  }
   @media (min-width: 60rem) {
-    .hero {
-      min-height: min(78vh, 48rem);
-    }
-    .hero .photo {
-      left: auto;
-      width: 72%;
-      height: 100%;
-      object-position: 50% 30%;
-    }
     .hero .inner {
-      padding-block: 5rem 4rem;
-    }
-    .hero h1 {
-      max-width: 8ch;
-    }
-    .hero::after {
-      background: linear-gradient(to right, #000 28%, rgb(0 0 0 / 0.72) 42%, rgb(0 0 0 / 0) 68%);
-    }
-    .services li {
-      padding: 2.75rem var(--gutter);
-    }
-    .services li:first-child {
-      padding-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
-    }
-    .split {
+      display: grid;
       grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding-block: 0;
+      min-height: 42rem;
     }
-    .split .photo {
+    .hero .words {
+      position: relative;
+      z-index: 1;
+      padding: 3rem 0 4rem;
+    }
+    .window {
+      width: 38rem;
+      max-width: 50vw;
+      margin: 0.5rem 0 2rem;
+      justify-self: end;
+      transform: none;
+    }
+    .cafe {
+      grid-template-columns: 58fr 42fr;
+    }
+    .cafe .photo {
       max-height: none;
       height: 40rem;
     }
-    .words {
-      padding: 4rem clamp(3rem, 6vw, 6rem);
+    .cafe .words {
+      padding: 4rem clamp(2.5rem, 5vw, 5rem);
+    }
+    .local {
+      grid-template-columns: 1fr 1fr;
+    }
+    .local .words {
+      padding: 5rem clamp(3rem, 6vw, 6rem) 5rem max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
+    }
+    .local .photo {
+      max-height: none;
+      height: 100%;
+      min-height: 42rem;
+    }
+    .shape .inner {
+      grid-template-columns: 1fr 1.15fr;
+      gap: 5rem;
+      padding-block: 6rem;
+    }
+    .pastors {
+      grid-template-columns: 1fr 1.1fr;
+      gap: 5rem;
+      padding: 6rem var(--gutter);
+      align-items: center;
+    }
+    .pastors .photo {
+      max-height: 36rem;
     }
     .pastors .words {
-      padding-left: max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
-    }
-    .directory a {
-      grid-template-columns: 1fr 1fr auto;
-    }
-    .directory .detail {
-      grid-row: 1;
-      grid-column: 2;
-    }
-    .directory a :global(.arrow) {
-      grid-row: 1;
-      grid-column: 3;
+      padding: 0;
     }
   }
   @media (prefers-reduced-motion: reduce) {
-    .directory a :global(.arrow) {
+    .shape li :global(.arrow) {
       transition: none;
     }
   }

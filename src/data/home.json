@@ -1,8 +1,44 @@
 {
-  "headline": "Discover hope at Exit Anderson",
-  "intro": "We gather twice every Sunday, once in Spanish and once in both languages.",
-  "communityHeading": "Join our community",
-  "communityText": "Whether you are new to Anderson, seeking a church home, or simply exploring your faith, we invite you to join us. We believe God has a purpose for your life, and we'd love to walk alongside you as you discover it.",
+  "headlineLight": "A new church for Anderson.",
+  "headlineBold": "Help shape it.",
+  "intro": "We’re less than two years old, so what this church becomes is still being decided. Come on a Sunday and have a say in it.",
+  "localLight": "Life here should be better",
+  "localBold": "because this church is in it.",
+  "localText": "Anderson and Madison County are home. We want our neighbors to be better off for having us here, including the ones who never come on a Sunday. So the cafe stays open until 1 a.m., and next we’re opening a market where everyday things cost very little.",
+  "cafeText": "More than a late-night coffee shop, the Eleventh Hour is a welcoming space to enjoy great coffee, connect with others, and find community after dark.",
+  "shapeLight": "This church isn’t finished.",
+  "shapeBold": "Where would you start?",
+  "shapeText": "In a young church, one person makes a real difference. Pick a place to help, or bring something we haven’t thought of. You don’t need experience.",
+  "shapeOptions": [
+    {
+      "label": "Help open the market",
+      "detail": "Get the Community Market ready for January"
+    },
+    {
+      "label": "Welcome people",
+      "detail": "Be the first friendly face on a Sunday"
+    },
+    {
+      "label": "Invest in kids",
+      "detail": "Help in our children’s ministry"
+    },
+    {
+      "label": "Walk with young adults",
+      "detail": "Ignite, for ages 18 to 25"
+    },
+    {
+      "label": "Run sound, video or photos",
+      "detail": "Join the media team"
+    }
+  ],
+  "ideaLabel": "I have an idea for Anderson",
+  "ideaDetail": "Tell us what our city or county needs. We want to hear it.",
   "pastorsHeading": "Pastor Janiel and Leana Caraballo",
-  "pastorsText": "Since they arrived in Indiana in 2013, Janiel and Leana have worked to build a community where teens and young adults can find and reach their purpose. Now their prayer is to reach all of central Indiana."
+  "pastorsText": "Since they arrived in Indiana in 2013, Janiel and Leana have worked to build a community where teens and young adults can find and reach their purpose. Now their prayer is to reach all of central Indiana.",
+  "market": {
+    "show": true,
+    "status": "Opening in January",
+    "title": "Community Market",
+    "text": "Good things at really low prices, for anyone in the community. Hours are coming soon."
+  }
 }

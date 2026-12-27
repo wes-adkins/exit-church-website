@@ -1,0 +1,123 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import cafePhoto from '../assets/cafe.jpg';
+import cafeLogo from '../assets/cafe-logo.jpg';
+import { cafeNights, directionsUrl, fullAddress, home, site } from '../lib/content';
+import { timeRange } from '../lib/week';
+---
+
+<Page
+  title="The Eleventh Hour Cafe"
+  description={`A late-night coffee shop in ${site.address.city}, Indiana. ${cafeNights.map((n) => `${n.day} ${timeRange(n.start, n.end)}`).join(', ')}. ${fullAddress}.`}
+>
+  <div class="cafe">
+    <Image class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables, a brick fireplace and a wall of clocks" widths={[640, 1150]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="inner">
+      <h1><span class="light">A late-night coffee shop</span> with purpose</h1>
+      <p class="lead">{home.cafeText}</p>
+      <ul class="nights">
+        {cafeNights.map((n) => (
+          <li>
+            <h2>{n.day}</h2>
+            <span class="time">{timeRange(n.start, n.end)}</span>
+            <span>{n.detail}</span>
+          </li>
+        ))}
+      </ul>
+      <div class="find">
+        <Image src={cafeLogo} alt="Eleventh Hour Late Night Café logo" width={220} densities={[1, 2]} />
+        <div>
+          <h2>Find us</h2>
+          <p>We’re inside {site.name}, at {fullAddress}.</p>
+          <a class="button amber" href={directionsUrl}>Get directions</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</Page>
+
+<style>
+  .cafe {
+    background: var(--night);
+    color: #fff4e3;
+  }
+  .photo {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 48vw, 34rem);
+    object-fit: cover;
+    object-position: 50% 45%;
+  }
+  .inner {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 3rem var(--gutter) 5rem;
+  }
+  h1 {
+    font-size: clamp(2.6rem, 6.4vw, 5rem);
+    line-height: 1;
+    letter-spacing: -0.045em;
+    max-width: 16ch;
+  }
+  .lead {
+    margin: 1.5rem 0 2.75rem;
+    font-size: 1.25rem;
+    max-width: 50ch;
+  }
+  .nights {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    border-top: 3px solid var(--amber);
+  }
+  .nights li {
+    display: grid;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #6b4a2b;
+  }
+  h2 {
+    font-size: 1.5rem;
+  }
+  .time {
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+    color: var(--amber);
+  }
+  .find {
+    margin-top: 3.5rem;
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+  .find :global(img) {
+    display: block;
+    width: 220px;
+    height: auto;
+  }
+  .find p {
+    margin: 0.75rem 0 1.5rem;
+  }
+  .amber {
+    border-color: var(--amber);
+    background: var(--amber);
+    color: var(--night);
+  }
+  .amber:hover {
+    background: transparent;
+    color: var(--amber);
+  }
+  @media (min-width: 45rem) {
+    .nights {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+    .find {
+      grid-template-columns: auto 1fr;
+      gap: 3rem;
+    }
+  }
+</style>

@@ -73,13 +73,33 @@ Prayer, Contact.
 - 2026-12-27: plan sent to the owner, **approved the same day** (Astro on Cloudflare, Pages CMS for editing, $0 a
   month, eight pages including a Spanish one). Home page first; the other pages wait for the owner's OK on it.
 
+- 2026-12-27, the owner's feedback on the first home page. This is the site's direction:
+  - A new church plant, under two years old. Emphasize that people can help shape the ministry.
+  - Local is the big focus: improving lives in Anderson and Madison County.
+  - **The Eleventh Hour Cafe**, the late-night cafe in the church building, must be prominent. From the owner's current page
+    `/eleventh-hour-cafe`: Thursday and Friday 7 p.m. to 1 a.m.; College Night every Thursday, 10% off with a valid
+    college ID. The new page keeps the same address.
+  - Men's ministry is **Men of Valor**, next meeting January 9, 2027 at 9:30 a.m.
+  - A **Community Market** with very low prices is planned for early January. Hours and details to come.
+- To confirm: Tuesday prayer service (7 to 8 p.m.) is weekly (the old calendar only showed one week); kids' care;
+  cafe hours on New Year's Eve and New Year's Day.
+
+## Design
+- Black and white, a blue from the stage lights for "help shape it", amber and brown for the cafe.
+- Headlines pair light and heavy type, like the "THE exit" logo. The hero's split diamond is the logo mark, with
+  Sunday worship above and the late-night cafe below.
+- Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.
+
 ## Built so far
-- Home page, first version (2026-12-27). Not live and not on Cloudflare yet.
-  - Words, service times and contact details the volunteer will change: `src/data/site.json` and `home.json`.
+- Home page (second version) and cafe page, 2026-12-27. Not live and not on Cloudflare yet.
+  - What the volunteer will change: `src/data/site.json` (contact details, announcement), `home.json` (words, market)
+    and `gatherings.json` (weekly times, cafe hours, dated events).
     The site won't publish if a required one is missing.
   - Give, prayer and CRM page addresses: `src/lib/links.ts`, one place to change.
   - The next fifth Sunday is worked out in the visitor's browser, so it stays right. Once known, put the combined
     time in `combinedServiceTime` in `site.json`.
+  - "Next up" and "Open now" labels follow the clock in Anderson. Dated events disappear once their day has passed.
+  - The "help shape it" links open an email to the church for now. They should become a form.
   - The other pages are stand-ins from `src/pages/[page].astro`. Remove each one's line when its page is built.
   - Photos in `src/assets` have location data removed. No photo with a child in it is used.
 - To do: the Pages CMS form setup, the remaining pages, forwarding for old page addresses, Cloudflare hosting.

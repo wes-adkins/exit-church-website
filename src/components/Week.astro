@@ -1,0 +1,179 @@
+---
+import { gatherings, site } from '../lib/content';
+import { clockTime, DAYS, timeRange } from '../lib/week';
+import FifthSunday from './FifthSunday.astro';
+
+const days = DAYS.map((day) => ({ day, items: gatherings.weekly.filter((g) => g.day === day) })).filter(
+  (d) => d.items.length > 0,
+);
+const longDate = (date: string) =>
+  new Date(`${date}T12:00:00Z`).toLocaleDateString('en-US', {
+    timeZone: 'UTC',
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+  });
+---
+
+<section class="week" aria-labelledby="week-title">
+  <h2 id="week-title"><span class="light">Every week at</span> {site.address.street}</h2>
+  <div class="days">
+    {days.map(({ day, items }) => (
+      <div class:list={['day', items[0]?.kind]}>
+        <h3>{day}</h3>
+        <ul>
+          {items.map((g) => (
+            <li data-slot={JSON.stringify({ day: g.day, start: g.start, end: g.end })} data-kind={g.kind}>
+              <span class="time">{g.end ? timeRange(g.start, g.end) : clockTime(g.start)}</span>
+              <span class="title" lang={g.titleIsSpanish ? 'es' : undefined}>
+                {g.kind === 'cafe' ? <a href="/eleventh-hour-cafe">{g.title}</a> : g.title}
+              </span>
+              <span class="detail">{g.detail}</span>
+              <span class="status" data-status hidden></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+  </div>
+  <FifthSunday />
+  {gatherings.special.map((event) => (
+    <p class="special" data-until={event.date}>
+      <strong>{event.title}</strong>
+      <span>{longDate(event.date)} at {clockTime(event.start)}</span>
+      <span class="detail">{event.detail}</span>
+    </p>
+  ))}
+</section>
+
+<script>
+  import { churchToday, daysBetween, nextFifthSunday } from '../lib/fifth-sunday';
+  import { churchMinuteOfWeek, currentOrNext, type Slot } from '../lib/week';
+
+  const today = churchToday();
+  const untilFifth = daysBetween(today, nextFifthSunday(today));
+
+  // On the way to a fifth Sunday the usual service times don't apply, so don't point people to them.
+  const rows = [...document.querySelectorAll<HTMLElement>('[data-slot]')].filter(
+    (row) => !(row.dataset.kind === 'service' && untilFifth < 7),
+  );
+  const found = currentOrNext(rows.map((row) => JSON.parse(row.dataset.slot ?? '{}') as Slot), churchMinuteOfWeek());
+  const row = found && rows[found.index];
+  const status = row?.querySelector<HTMLElement>('[data-status]');
+  if (found && row && status) {
+    const open = row.dataset.kind === 'cafe' ? 'Open now' : 'Happening now';
+    status.textContent = found.state === 'now' ? open : 'Next up';
+    status.hidden = false;
+  }
+
+  for (const event of document.querySelectorAll<HTMLElement>('[data-until]')) {
+    const [year = 0, month = 0, day = 0] = (event.dataset.until ?? '').split('-').map(Number);
+    event.hidden = daysBetween(today, { year, month, day }) < 0;
+  }
+</script>
+
+<style>
+  .week {
+    max-width: var(--page);
+    margin: 0 auto;
+    padding: 4.5rem var(--gutter) 3.5rem;
+  }
+  .days {
+    display: grid;
+    margin-top: 2.25rem;
+    border-top: 4px solid var(--black);
+  }
+  .day {
+    padding: 1.25rem 0 1.5rem;
+    border-bottom: 1px solid #b5b5b5;
+  }
+  h3 {
+    font-size: 1.15rem;
+    letter-spacing: -0.01em;
+  }
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+  }
+  li {
+    display: grid;
+    align-content: start;
+    justify-items: start;
+    line-height: 1.4;
+  }
+  .time {
+    white-space: nowrap;
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.25;
+  }
+  .day.service .time {
+    font-size: clamp(2.6rem, 3.6vw, 3.25rem);
+    line-height: 1.1;
+  }
+  .title {
+    font-weight: 700;
+  }
+  .title a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  .detail {
+    color: #4a4a4a;
+    font-size: 1rem;
+  }
+  .status {
+    margin-top: 0.5rem;
+    padding: 0.1rem 0.65rem;
+    font-size: 0.95rem;
+    font-weight: 700;
+    color: var(--white);
+    background: var(--blue);
+  }
+  .special {
+    display: grid;
+    max-width: none;
+    margin: 0.75rem 0 0;
+    padding: 1.1rem 1.25rem;
+    border: 2px solid var(--black);
+  }
+  .special[hidden],
+  .status[hidden] {
+    display: none;
+  }
+  .special strong {
+    font-size: 1.35rem;
+    letter-spacing: -0.02em;
+  }
+  @media (min-width: 40rem) {
+    .day.service ul {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 60rem) {
+    .days {
+      grid-template-columns: 2.5fr 1fr 1.2fr 1.2fr;
+      column-gap: 2rem;
+      border-bottom: 1px solid #b5b5b5;
+      margin-bottom: 1.5rem;
+    }
+    .day {
+      border: 0;
+      padding: 1.25rem 0 2rem;
+    }
+    .day:not(.service) .time {
+      margin-top: 0.5rem;
+      line-height: 1.1;
+      margin-bottom: 0.4rem;
+    }
+    .special {
+      grid-template-columns: auto auto 1fr;
+      align-items: baseline;
+      column-gap: 1.25rem;
+    }
+  }
+</style>

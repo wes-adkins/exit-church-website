@@ -1,24 +1,19 @@
 {
   "name": "The Exit Church",
-  "address": { "street": "2415 Delaware Street", "city": "Anderson", "state": "IN", "zip": "46016" },
+  "address": {
+    "street": "2415 Delaware Street",
+    "city": "Anderson",
+    "state": "IN",
+    "zip": "46016"
+  },
   "phone": "317-516-7692",
   "email": "hello@exitanderson.com",
   "facebook": "https://www.facebook.com/exitchurch765",
   "instagram": "https://www.instagram.com/the_exit_church/",
-  "services": [
-    {
-      "time": "9:00 a.m.",
-      "name": "Servicio en español",
-      "detail": "Our Spanish-language service.",
-      "nameIsSpanish": true
-    },
-    {
-      "time": "10:45 a.m.",
-      "name": "Bilingual service",
-      "detail": "Teaching in English, worship in English and Spanish.",
-      "nameIsSpanish": false
-    }
-  ],
   "combinedServiceTime": "",
-  "announcement": { "show": false, "text": "", "link": "" }
+  "announcement": {
+    "show": false,
+    "text": "",
+    "link": ""
+  }
 }

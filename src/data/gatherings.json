@@ -1,0 +1,57 @@
+{
+  "weekly": [
+    {
+      "title": "Servicio en español",
+      "titleIsSpanish": true,
+      "kind": "service",
+      "day": "Sunday",
+      "start": "09:00",
+      "end": "",
+      "detail": "Our Spanish-language service."
+    },
+    {
+      "title": "Bilingual service",
+      "titleIsSpanish": false,
+      "kind": "service",
+      "day": "Sunday",
+      "start": "10:45",
+      "end": "",
+      "detail": "Teaching in English, worship in English and Spanish."
+    },
+    {
+      "title": "Prayer service",
+      "titleIsSpanish": false,
+      "kind": "gathering",
+      "day": "Tuesday",
+      "start": "19:00",
+      "end": "20:00",
+      "detail": "Come and pray with us."
+    },
+    {
+      "title": "The Eleventh Hour Cafe",
+      "titleIsSpanish": false,
+      "kind": "cafe",
+      "day": "Thursday",
+      "start": "19:00",
+      "end": "01:00",
+      "detail": "College Night: 10% off with a valid college ID."
+    },
+    {
+      "title": "The Eleventh Hour Cafe",
+      "titleIsSpanish": false,
+      "kind": "cafe",
+      "day": "Friday",
+      "start": "19:00",
+      "end": "01:00",
+      "detail": "Good coffee and a place to be after dark."
+    }
+  ],
+  "special": [
+    {
+      "title": "Men of Valor",
+      "detail": "Our men’s ministry.",
+      "date": "2027-01-09",
+      "start": "09:30"
+    }
+  ]
+}

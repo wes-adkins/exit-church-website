@@ -11,8 +11,10 @@ export const links = {
 export const nav = [
   { href: '/plan-a-visit', label: 'Plan a Visit' },
   { href: '/about', label: 'About' },
+  { href: '/eleventh-hour-cafe', label: 'Cafe' },
   { href: '/next-steps', label: 'Next Steps' },
   { href: '/calendar', label: 'Calendar' },
-  { href: '/contact', label: 'Contact' },
   { href: '/espanol', label: 'Español', lang: 'es' },
 ];
+
+export const footerNav = [...nav, { href: '/contact', label: 'Contact' }];

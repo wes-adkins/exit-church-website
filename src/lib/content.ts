@@ -1,6 +1,8 @@
 import { z } from 'astro/zod';
 import siteData from '../data/site.json';
 import homeData from '../data/home.json';
+import gatheringsData from '../data/gatherings.json';
+import { DAYS } from './week';
 
 // The files in src/data are edited by a volunteer. If something required is missing, the build stops here
 // with a clear message and the site that is already live stays as it was.
@@ -13,9 +15,6 @@ const siteSchema = z.object({
   email: z.email(),
   facebook: z.url(),
   instagram: z.url(),
-  services: z
-    .array(z.object({ time: text, name: text, detail: text, nameIsSpanish: z.boolean().default(false) }))
-    .min(1),
   /** Start time of the combined fifth-Sunday service. Empty until the church sets it. */
   combinedServiceTime: z.string().trim().default(''),
   announcement: z.object({
@@ -26,16 +25,49 @@ const siteSchema = z.object({
 });
 
 const homeSchema = z.object({
-  headline: text,
+  headlineLight: text,
+  headlineBold: text,
   intro: text,
-  communityHeading: text,
-  communityText: text,
+  localLight: text,
+  localBold: text,
+  localText: text,
+  market: z.object({ show: z.boolean(), status: text, title: text, text }),
+  cafeText: text,
+  shapeLight: text,
+  shapeBold: text,
+  shapeText: text,
+  shapeOptions: z.array(z.object({ label: text, detail: text })).min(1),
+  ideaLabel: text,
+  ideaDetail: text,
   pastorsHeading: text,
   pastorsText: text,
 });
 
+const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Write times like 09:30 or 19:00');
+
+const gatheringsSchema = z.object({
+  weekly: z.array(
+    z.object({
+      title: text,
+      titleIsSpanish: z.boolean().default(false),
+      kind: z.enum(['service', 'gathering', 'cafe']),
+      day: z.enum(DAYS),
+      start: time,
+      end: z.union([z.literal(''), time]).default(''),
+      detail: text,
+    }),
+  ),
+  special: z.array(z.object({ title: text, detail: text, date: z.iso.date(), start: time })),
+});
+
 export const site = siteSchema.parse(siteData);
 export const home = homeSchema.parse(homeData);
+export const gatherings = gatheringsSchema.parse(gatheringsData);
+export const services = gatherings.weekly.filter((g) => g.kind === 'service');
+export const cafeNights = gatherings.weekly.filter((g) => g.kind === 'cafe');
+
+/** An email that starts with a subject, until these become forms. */
+export const emailAbout = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(
