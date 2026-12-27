@@ -1,0 +1,66 @@
+# Website project notes
+
+## Goal
+A new public website for our church, replacing the current one at exitanderson.com. The first
+version links to pages in our own church management system (CRM), which is a separate project.
+
+## What we know
+- Domain: exitanderson.com. DNS is managed at DreamHost.
+- `www` points to nucleus-proxy.com, so the current site is probably built on Nucleus. **Confirm with the owner.**
+  Also ask what else Nucleus does today (giving, forms, sermons, app), so nothing is lost when it's replaced.
+- Church email runs on the same domain through DreamHost, and there are other mail records too.
+
+## DNS as it stood on 2026-12-27 (public lookup, partial: get the full list from DreamHost before any change)
+- Name servers: ns1, ns2 and ns3.dreamhost.com
+- `exitanderson.com` A: 15.197.132.55
+- `www` CNAME: 9469bf8370d14262b6a7aef504812197.dns1.nucleus-proxy.com
+- MX (church email, do not touch): 0 mx1.mailchannels.net, 0 mx2.mailchannels.net
+
+## Current site, as read on 2026-12-27 (text, look and images)
+Confirmed: built on Nucleus. To be checked with the owner before anything is relied on.
+- Name shown: The Exit Church. Sundays 10:30 a.m. Midweek Bible study Wednesdays 6:30 p.m.
+- 2415 Delaware Street, Anderson, Indiana 46016. Phone 317-516-7692. Email theexit.indy@gmail.com
+- Facebook: facebook.com/exitchurch765. Instagram: instagram.com/the_exit_church
+- Page addresses to redirect: `/`, `/about-us`, `/calendar`, `/staff-leaders`, `/next-steps`
+- Home: welcome, plan a visit, staff, calendar, next steps
+- About: mission, how the church works, the pastors' story, eight beliefs (Trinity, Bible, Jesus, Salvation,
+  Baptism, Holy Spirit, Church, Prayer). It names the pastors' children: ask before carrying that over.
+- Staff: Janiel Caraballo (Lead Pastor), Leana Caraballo (Director of Events and Planning / Church Executive)
+- Next steps: Bible study, Ignite Young Adult Ministry, connect card, prayer, contact, give; ministry list is
+  First Impressions, Children's Ministry, Ignite Young Adults, Media
+- No sermons found on the pages read.
+- Calendar, week of Dec 27, 2026: Sunday Services 10:30-12:00; Prayer Service Tue 7:00-8:00 p.m.; IGNITE (ages
+  18-25) Wed 6:30-8:00 p.m. **Conflict to ask about:** Next Steps says Wednesday 6:30 p.m. is Midweek Bible Study.
+- Look: black, white and light gray, DM Sans font, photos with blue stage light, white/black logo.
+- Logo and original photos are saved in the project's shared files (`current-site/`), not in this repository.
+  Check photos for children, and get the owner's OK, before using any.
+
+What other services do today (needs a replacement or a decision before Nucleus is cancelled):
+- **Giving is on Church Center (Planning Center)**, not Nucleus: exitanderson.churchcenter.com/giving
+- A "Reach Out" form is also on Church Center: exitanderson.churchcenter.com/people/forms/607152
+- Nucleus runs: Plan a Visit, Say Hello, connect card, contact form, prayer page and prayer request form
+
+## Suggested approach (propose it, don't assume it)
+- A fast, mostly static site (for example Astro, latest stable) hosted on Cloudflare.
+- Content the owner changes often (service times, announcements, events, sermons, staff) kept apart from the
+  design, with a simple way to edit it that needs no code. Offer the choices and recommend one.
+- Sermon video from YouTube or similar rather than hosting video files.
+- One setting for the CRM's web address, since it may change later.
+
+## Likely pages (confirm)
+Home, Plan your visit, About and beliefs, Staff, Ministries (kids, students, groups), Sermons, Events, Give,
+Prayer, Contact.
+
+## Before launch
+- List the current site's page addresses and redirect them to the new pages.
+- Write down the current DNS records before changing any. Pointing the bare domain (without www) at Cloudflare
+  may mean moving DNS from DreamHost, so plan that carefully to keep email working.
+- Keep the old site available until the new one is confirmed working.
+- Have a privacy policy.
+
+## Decisions
+- 2026-12-27: this repository stays public, so nothing about how the CRM works goes in it. Those notes are in the
+  project's shared files (`notes/CRM-CONNECTION.md`).
+
+## Built so far
+(nothing yet)
