@@ -66,6 +66,8 @@ Prayer, Contact.
   - Address confirmed: 2415 Delaware Street.
   - Sundays: 9:00 a.m. Spanish-language service; 10:45 a.m. bilingual service (teaching in English, worship in both
     languages). Every fifth Sunday is one combined service, time not known yet. 2027: Jan 31, May 30, Aug 29, Oct 31.
+  - Phone confirmed: 317-516-7692. Email to show is hello@exitanderson.com (replaces the Gmail address).
+  - Open: Wednesdays at 6:30 p.m. (owner is checking) and the combined service time.
   - Give button goes to Church Center for now.
   - A volunteer updates the site as needed. The CRM may supply sermons and other changing content later.
 - 2026-12-27: plan sent to the owner, **waiting for their OK** (Astro on Cloudflare, Pages CMS for editing, $0 a
