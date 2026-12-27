@@ -1,0 +1,92 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import Services from '../components/Services.astro';
+import FifthSunday from '../components/FifthSunday.astro';
+import photo from '../assets/visit.jpg';
+import { cafeNights, directionsUrl, emailAbout, fullAddress, phoneLink, services, site } from '../lib/content';
+import { clockTime, timeRange } from '../lib/week';
+
+const [spanish, bilingual] = [services.find((s) => s.titleIsSpanish), services.find((s) => !s.titleIsSpanish)];
+const nights = cafeNights.map((n) => n.day).join(' or ');
+const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
+---
+
+<Page title="Plan a Visit" bannerPage description={`Visit ${site.name} at ${fullAddress}. Sundays at ${services.map((s) => clockTime(s.start)).join(' and ')}.`}>
+  <PageHead light="New here?" bold="Start with a Sunday." text="Two services, two languages, and people who are glad you came." photo={photo} alt="Pastor Janiel teaching while people listen from their tables" focus="50% 40%" />
+
+  <section class="section">
+    <h2><span class="light">Sundays at</span> {site.address.street}</h2>
+    <Services />
+    <FifthSunday />
+    <p class="actions">
+      <a class="button" href={directionsUrl}>Get directions</a>
+      <a class="button ghost" href={emailAbout('I’m planning a visit')}>Tell us you’re coming</a>
+    </p>
+  </section>
+
+  <section class="tint">
+    <div class="section">
+      <h2><span class="light">Good to know</span> before you come</h2>
+      <dl>
+        {spanish && bilingual && (
+          <div>
+            <dt>Which service should I choose?</dt>
+            <dd>
+              {`If you’d like to hear the message in Spanish, come at ${clockTime(spanish.start)} If you’d like it in English, come at ${clockTime(bilingual.start)} We sing in both languages at that one.`}
+            </dd>
+          </div>
+        )}
+        <div>
+          <dt>What should I wear?</dt>
+          <dd>Whatever you’re comfortable in. You’ll see plenty of T-shirts and jeans.</dd>
+        </div>
+        <div>
+          <dt>Can I bring my kids?</dt>
+          <dd>Yes, please do. Call or email us before Sunday and we’ll tell you what we have for their ages.</dd>
+        </div>
+        <div>
+          <dt>Who can I ask?</dt>
+          <dd>Call <a href={phoneLink}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="section coffee">
+    <h2><span class="light">Not ready for a Sunday?</span> Have a coffee first.</h2>
+    <p>The Eleventh Hour Cafe is in the same building. Stop in on a {nights}, {hours}</p>
+    <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
+  </section>
+</Page>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.75rem 0 0;
+  }
+  dl {
+    display: grid;
+    gap: 2rem 3.5rem;
+    margin: 2rem 0 0;
+  }
+  dt {
+    font-size: 1.3rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+  }
+  dd {
+    margin: 0.3rem 0 0;
+    max-width: 46ch;
+  }
+  .coffee p {
+    margin: 1rem 0 1.5rem;
+  }
+  @media (min-width: 45rem) {
+    dl {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+</style>

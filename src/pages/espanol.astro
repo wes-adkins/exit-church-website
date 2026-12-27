@@ -1,0 +1,82 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import Services from '../components/Services.astro';
+import photo from '../assets/spanish-worship.jpg';
+import { cafeNights, directionsUrl, emailAbout, fullAddress, phoneLink, services, site } from '../lib/content';
+import { links } from '../lib/links';
+import { clockTime, timeRange } from '../lib/week';
+
+const daysInSpanish: Record<string, string> = {
+  Sunday: 'domingo', Monday: 'lunes', Tuesday: 'martes', Wednesday: 'miércoles', Thursday: 'jueves', Friday: 'viernes', Saturday: 'sábado',
+};
+const nights = cafeNights.map((n) => daysInSpanish[n.day]).join(' y ');
+const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end).replace(' to ', ' a ') : '';
+const first = services.find((s) => s.titleIsSpanish);
+---
+
+<Page title="Español" lang="es" bannerPage description={`${site.name}, una iglesia nueva en Anderson, Indiana. Servicio en español los domingos${first ? ` a las ${clockTime(first.start)}` : ''} ${fullAddress}.`}>
+  <PageHead light="Una iglesia nueva" bold="para Anderson." text="Aquí hay un lugar para ti y para tu familia." photo={photo} alt="Tres personas cantando y adorando en la plataforma" focus="50% 25%" />
+
+  <section class="section">
+    <h2><span class="light">Los domingos en</span> {site.address.street}</h2>
+    <Services spanish />
+    <p>Cuando el mes tiene un quinto domingo, celebramos un solo servicio todos juntos.</p>
+    <p class="actions">
+      <a class="button" href={directionsUrl}>Cómo llegar</a>
+      <a class="button ghost" href={emailAbout('Quiero visitar la iglesia')}>Avísanos que vienes</a>
+    </p>
+  </section>
+
+  <section class="tint">
+    <div class="section three">
+      <div>
+        <h2>Café</h2>
+        <p>El Eleventh Hour Cafe está en el mismo edificio. Abre {nights}, {hours}</p>
+        <a href="/eleventh-hour-cafe">Ver el café</a>
+      </div>
+      <div>
+        <h2>Oración</h2>
+        <p>Cuéntanos cómo podemos orar por ti.</p>
+        <a href={links.prayer}>Pedir oración</a>
+      </div>
+      <div>
+        <h2>Participa</h2>
+        <p>Somos una iglesia joven. Tus ideas y tus dones pueden ayudar a formarla.</p>
+        <a href={emailAbout('Quiero ayudar')}>Quiero ayudar</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2><span class="light">¿Preguntas?</span> Hablemos.</h2>
+    <p>Llama al <a href={phoneLink}>{site.phone}</a> o escribe a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+  </section>
+</Page>
+
+<style>
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin: 1.75rem 0 0;
+  }
+  .three {
+    display: grid;
+    gap: 2.5rem 3rem;
+  }
+  .three h2 {
+    font-size: 1.9rem;
+  }
+  .three p {
+    margin: 0.6rem 0;
+  }
+  .three a {
+    font-weight: 700;
+  }
+  @media (min-width: 60rem) {
+    .three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

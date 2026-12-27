@@ -1,0 +1,60 @@
+{
+  "headLight": "We’re new here too.",
+  "headBold": "Come build with us.",
+  "storyLight": "The church is",
+  "storyBold": "people, not a building.",
+  "story": [
+    "The Exit Church is a young church in Anderson, Indiana. Our mission is to love God, love others, and share the good news of Jesus Christ.",
+    "We live that out by studying God’s Word together, reaching out in our community, working with other churches, and loving our families and neighbors well.",
+    "Because we’re just getting started, there’s room for you to help decide what this church becomes."
+  ],
+  "leaders": [
+    {
+      "name": "Janiel Caraballo",
+      "role": "Lead Pastor"
+    },
+    {
+      "name": "Leana Caraballo",
+      "role": "Director of Events and Planning, Church Executive"
+    }
+  ],
+  "leadersText": [
+    "Pastor Janiel and Leana have been married since 2003, and they love being hands on in the community.",
+    "Since they came to Indiana in 2013, they have worked to build a community where teens and young adults can find and reach their purpose. Now their prayer is to reach all of central Indiana.",
+    "As a family they love the outdoors, sports, cooking, music and dancing."
+  ],
+  "beliefs": [
+    {
+      "title": "The Trinity",
+      "text": "We believe in the Trinity, which is the doctrine that God is one, existing in three persons: Father, Son, and Holy Spirit. The three persons of the Trinity are distinct and unified, co-existing in perfect harmony and working together to create and sustain the world. We recognize that since God is the Creator and the source of all life, He exists in three persons who are distinct yet united, understanding each other completely and working together to bring about His plans for humanity. We believe that the Trinity is an essential part of understanding God and His purpose for us. By embracing the Trinity, we can have a deeper relationship with the Lord and better understand His will for our lives."
+    },
+    {
+      "title": "The Bible",
+      "text": "We believe in the divine inspiration of the Bible, that it is the true and inspired word of God. We believe that the Bible is our standard for life, and its truth, integrity, and relevance is of utmost importance. The Bible is not just a book, but a living guide, full of God’s wisdom and guidance. Through scripture, we learn about God’s character, how to live and act, and how to grow in our spiritual journey. We believe that by reading and studying the Bible, we are able to draw closer to God and deepen our understanding of His love."
+    },
+    {
+      "title": "Jesus",
+      "text": "We believe in Jesus Christ, the Son of God. He is the central figure of Christianity, the Word of God made flesh. Jesus was sent by God to be the ultimate sacrifice for our sins so that we could enjoy an eternal life with Him. Jesus’ teachings on love, forgiveness, humility, and repentance are at the core of our beliefs. We also believe in Jesus’ resurrection, that it was proof of His deity and the promise of eternal life for all those who believe. We are called to follow Jesus, to live lives of holiness, and to share the good news of the gospel. As we learn to love and serve others, we are reminded of Jesus’ example of love and sacrifice."
+    },
+    {
+      "title": "Salvation",
+      "text": "We believe in salvation through faith in Jesus Christ. We believe that Jesus was sent by God to save us and give us eternal life. Salvation is only possible through faith in Jesus and repentance of our sins. We understand that we are saved through grace and not by any works of our own. The Bible teaches us that no matter what mistakes we make, God’s love and grace are always available to us. We believe that through accepting Jesus as our Lord and Savior, we are able to have the assurance of salvation and the promise of eternal life with God."
+    },
+    {
+      "title": "Baptism",
+      "text": "We believe in the importance of baptism. Baptism symbolizes a believer’s commitment to Jesus and His teachings, and is an outward act of confessing our faith in Him. We believe that baptism is essential to Christian discipleship, and it is a beautiful way to proclaim our allegiance to Jesus. Baptism is a sacred and meaningful experience, and we are deeply committed to helping believers celebrate this important milestone in their journey of faith. By celebrating and honoring baptism, we are proclaiming our faith in Jesus and our desire to serve Him and others."
+    },
+    {
+      "title": "Holy Spirit",
+      "text": "We believe in the Holy Spirit, who is the third person of the Trinity. The Holy Spirit is the unifying power between God and humanity, and is the source of our comfort, guidance, and strength. The Holy Spirit helps us to understand and appreciate the Bible, and helps us to live out its teachings in our lives. We believe that the Holy Spirit is with us always, faithfully guiding us in our walk with God. We also believe that the Holy Spirit gives us gifts such as wisdom, knowledge, understanding, healing, miracles, tongues, and prophecy so that we can be used to serve God and spread His love."
+    },
+    {
+      "title": "The Church",
+      "text": "We believe in the Christian doctrinal belief of The Church. We believe that the Church is a holy assembly of believers, united in faith and love. We strive to be a community of believers who are united in our faith in Jesus Christ and in our commitment to serve Him and His kingdom. We are committed to loving God and loving others, and to be known for our love for one another. We believe that the Church is a body of believers who are called to serve and to proclaim the gospel of Jesus Christ to all people. With the guidance of the Holy Spirit, we seek to be faithful disciples of Jesus and to follow His teachings. We strive to live out our faith through loving actions and service to our community and the world."
+    },
+    {
+      "title": "Prayer",
+      "text": "We believe in the power of prayer, both individually and corporately, as an expression of faith in God’s work in our lives. Prayer is an essential part of a Christian life and is used to talk to God and to communicate with Him. We pray for guidance, strength, healing, protection, and for our families, friends, and community. Through prayer, we seek to deepen our understanding of God’s will and His plans for our lives. Praying helps us grow closer to God and to gain a better understanding of His will and how we can best serve Him. When we pray, we open ourselves up to God and He will answer us in His own way and in His own time. Prayer is a beautiful and powerful way to communicate with our Heavenly Father and to seek His love and guidance."
+    }
+  ]
+}

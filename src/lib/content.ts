@@ -1,6 +1,7 @@
 import { z } from 'astro/zod';
 import siteData from '../data/site.json';
 import homeData from '../data/home.json';
+import aboutData from '../data/about.json';
 import gatheringsData from '../data/gatherings.json';
 import { DAYS } from './week.ts';
 
@@ -57,6 +58,17 @@ const homeSchema = z.object({
   pastorsText: text,
 });
 
+const aboutSchema = z.object({
+  headLight: text,
+  headBold: text,
+  storyLight: text,
+  storyBold: text,
+  story: z.array(text).min(1),
+  leaders: z.array(z.object({ name: text, role: text })).min(1),
+  leadersText: z.array(text).min(1),
+  beliefs: z.array(z.object({ title: text, text })).min(1),
+});
+
 const time = z.string().regex(/^([01]\d|2[0-3]):[0-5]\d$/, 'Write times like 09:30 or 19:00');
 
 const gatheringsSchema = z.object({
@@ -78,12 +90,15 @@ const gatheringsSchema = z.object({
 
 export const site = siteSchema.parse(siteData);
 export const home = homeSchema.parse(homeData);
+export const about = aboutSchema.parse(aboutData);
 export const gatherings = gatheringsSchema.parse(gatheringsData);
 export const services = gatherings.weekly.filter((g) => g.kind === 'service');
 export const cafeNights = gatherings.weekly.filter((g) => g.kind === 'cafe');
 
 /** An email that starts with a subject, until these become forms. */
 export const emailAbout = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
+
+export const phoneLink = `tel:+1${site.phone.replaceAll('-', '')}`;
 
 export const fullAddress = `${site.address.street}, ${site.address.city}, ${site.address.state} ${site.address.zip}`;
 export const directionsUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(

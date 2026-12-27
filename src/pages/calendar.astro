@@ -1,0 +1,167 @@
+---
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import FifthSunday from '../components/FifthSunday.astro';
+import { gatherings, site } from '../lib/content';
+import { clockTime, DAYS, timeRange } from '../lib/week';
+
+const weekly = gatherings.weekly.map(({ title, kind, day, start, end, detail }) => ({ title, kind, day, start, end, detail }));
+const data = { weekly, special: gatherings.special, combined: site.combinedServiceTime };
+const days = DAYS.map((day) => ({ day, items: weekly.filter((g) => g.day === day) })).filter((d) => d.items.length > 0);
+---
+
+<Page title="Calendar" bannerPage description={`What’s happening at ${site.name} and the Eleventh Hour Cafe in ${site.address.city}, Indiana.`}>
+  <PageHead light="What’s on" bold="the next three weeks" />
+  <section class="section">
+    <ol data-upcoming={JSON.stringify(data)}>
+      {/* Without JavaScript, the usual week stands in for the dated list. */}
+      {days.map(({ day, items }) => (
+        <li>
+          <h2>{day}s</h2>
+          <ul>
+            {items.map((g) => (
+              <li>
+                <span class="time">{g.end ? timeRange(g.start, g.end) : clockTime(g.start)}</span>
+                <strong>{g.title}</strong>
+                <span class="detail">{g.detail}</span>
+              </li>
+            ))}
+          </ul>
+        </li>
+      ))}
+    </ol>
+    <div data-later hidden>
+      <h2>Later on</h2>
+      <ul></ul>
+    </div>
+    <FifthSunday />
+    <p>Everything is at {site.address.street}, {site.address.city}.</p>
+  </section>
+</Page>
+
+<script>
+  import { later, upcoming, type SpecialItem, type UpcomingItem, type WeeklyItem } from '../lib/upcoming';
+  import { clockTime } from '../lib/week';
+
+  const LENGTH = 21;
+  const list = document.querySelector<HTMLElement>('[data-upcoming]');
+  if (list) {
+    const { weekly, special, combined } = JSON.parse(list.dataset.upcoming ?? '{}') as {
+      weekly: WeeklyItem[];
+      special: SpecialItem[];
+      combined: string;
+    };
+    const el = (tag: string, text = '', className = '') => {
+      const node = document.createElement(tag);
+      node.textContent = text;
+      if (className) node.className = className;
+      return node;
+    };
+    const row = (item: UpcomingItem) => {
+      const li = el('li');
+      if (item.kind === 'special') li.className = 'special';
+      const title = el('strong');
+      if (item.kind === 'cafe') {
+        const a = el('a', item.title) as HTMLAnchorElement;
+        // The cafe link already on the page, so it's right wherever the site is hosted.
+        a.href = document.querySelector<HTMLAnchorElement>('footer a[href*="eleventh-hour-cafe"]')?.getAttribute('href') ?? '';
+        title.append(a);
+      } else title.textContent = item.title;
+      li.append(el('span', item.time, 'time'), title, el('span', item.detail, 'detail'));
+      return li;
+    };
+    const longDate = (y: number, m: number, d: number) =>
+      new Date(Date.UTC(y, m - 1, d)).toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'long', month: 'long', day: 'numeric' });
+
+    list.replaceChildren(
+      ...upcoming(weekly, special, combined, LENGTH).map(({ date, items }) => {
+        const li = el('li');
+        const [weekday = '', rest = ''] = longDate(date.year, date.month, date.day).split(', ');
+        const heading = el('h2');
+        heading.append(el('span', weekday, 'light'), ` ${rest}`);
+        const ul = el('ul');
+        ul.append(...items.map(row));
+        li.append(heading, ul);
+        return li;
+      }),
+    );
+
+    const more = later(special, LENGTH);
+    const box = document.querySelector<HTMLElement>('[data-later]');
+    if (box && more.length > 0) {
+      box.querySelector('ul')?.append(
+        ...more.map((s) => {
+          const [y = 0, m = 0, d = 0] = s.date.split('-').map(Number);
+          return row({ title: s.title, detail: s.detail, kind: 'special', time: `${longDate(y, m, d)}, ${clockTime(s.start)}` });
+        }),
+      );
+      box.hidden = false;
+    }
+  }
+</script>
+
+<style is:global>
+  [data-upcoming],
+  [data-upcoming] ul,
+  [data-later] ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  [data-upcoming] > li {
+    display: grid;
+    gap: 0.5rem 4rem;
+    padding: 1.5rem 0;
+    border-bottom: 1px solid #b5b5b5;
+  }
+  [data-upcoming] h2,
+  [data-later] h2 {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+  }
+  [data-later] {
+    padding: 1.5rem 0;
+  }
+  [data-upcoming] ul li,
+  [data-later] li {
+    display: grid;
+    padding: 0.6rem 0;
+    line-height: 1.4;
+  }
+  [data-upcoming] .time,
+  [data-later] .time {
+    font-weight: 700;
+    color: var(--blue);
+  }
+  [data-upcoming] strong,
+  [data-later] strong {
+    font-size: 1.2rem;
+    letter-spacing: -0.015em;
+  }
+  [data-upcoming] .detail,
+  [data-later] .detail {
+    color: #4a4a4a;
+  }
+  [data-upcoming] a {
+    color: inherit;
+    text-underline-offset: 0.2em;
+  }
+  [data-upcoming] .special {
+    margin: 0.4rem 0;
+    padding: 0.9rem 1.1rem;
+    background: var(--night);
+  }
+  [data-upcoming] .special .detail {
+    color: var(--black);
+  }
+  @media (min-width: 60rem) {
+    [data-upcoming] > li {
+      grid-template-columns: 1fr 1.8fr;
+    }
+    [data-upcoming] ul li {
+      grid-template-columns: 11.5rem 1fr;
+    }
+    [data-upcoming] ul .detail {
+      grid-column: 2;
+    }
+  }
+</style>

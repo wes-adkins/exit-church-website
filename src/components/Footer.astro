@@ -1,6 +1,6 @@
 ---
 import { extraNav, links, nav } from '../lib/links';
-import { cafeNights, directionsUrl, services, site } from '../lib/content';
+import { cafeNights, directionsUrl, phoneLink, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
 
 const { street, city, state, zip } = site.address;
@@ -24,7 +24,7 @@ const { street, city, state, zip } = site.address;
       <h2>Find us</h2>
       <address>
         <a href={directionsUrl}>{street}<br />{city}, {state} {zip}</a>
-        <a href={`tel:+1${site.phone.replaceAll('-', '')}`}>{site.phone}</a>
+        <a href={phoneLink}>{site.phone}</a>
         <a href={`mailto:${site.email}`}>{site.email}</a>
       </address>
     </div>

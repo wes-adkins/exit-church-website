@@ -1,0 +1,128 @@
+---
+import { Image } from 'astro:assets';
+import Page from '../layouts/Page.astro';
+import PageHead from '../components/PageHead.astro';
+import photo from '../assets/banner-worship.jpg';
+import pastorsPhoto from '../assets/pastors.jpg';
+import { about, site } from '../lib/content';
+---
+
+<Page title="About" bannerPage description={`${site.name} is a young church in ${site.address.city}, Indiana. Meet the pastors and read what we believe.`}>
+  <PageHead light={about.headLight} bold={about.headBold} photo={photo} alt="Four people singing together on stage" focus="50% 32%" />
+
+  <section class="section story">
+    <h2><span class="light">{about.storyLight}</span> {about.storyBold}</h2>
+    <div>
+      {about.story.map((p) => <p>{p}</p>)}
+      <a class="button" href="/#shape">Help shape it</a>
+    </div>
+  </section>
+
+  <section class="tint" id="pastors">
+    <div class="section pastors">
+      <Image src={pastorsPhoto} alt="Pastor Janiel and Leana Caraballo standing together in a garden plaza" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 32rem, 92vw" />
+      <div>
+        <h2><span class="light">Meet</span> Janiel and Leana</h2>
+        <ul>
+          {about.leaders.map((l) => <li><strong>{l.name}</strong> {l.role}</li>)}
+        </ul>
+        {about.leadersText.map((p) => <p>{p}</p>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section beliefs" id="beliefs">
+    <h2><span class="light">What we</span> believe</h2>
+    <div>
+      {about.beliefs.map((b) => (
+        <details>
+          <summary><h3>{b.title}</h3></summary>
+          <p>{b.text}</p>
+        </details>
+      ))}
+    </div>
+  </section>
+</Page>
+
+<style>
+  .story,
+  .pastors,
+  .beliefs {
+    display: grid;
+    gap: 1.75rem 4rem;
+  }
+  .story p:first-child {
+    margin-top: 0;
+    font-size: 1.35rem;
+    line-height: 1.5;
+  }
+  .story .button {
+    margin-top: 0.75rem;
+  }
+  .pastors :global(img) {
+    display: block;
+    width: 100%;
+    height: clamp(22rem, 90vw, 38rem);
+    object-fit: cover;
+    object-position: 50% 60%;
+  }
+  ul {
+    list-style: none;
+    margin: 1.25rem 0;
+    padding: 0;
+  }
+  li {
+    padding: 0.7rem 0;
+    border-bottom: 1px solid #b4c0d2;
+  }
+  li strong {
+    display: block;
+    font-size: 1.2rem;
+  }
+  details {
+    border-bottom: 1px solid #b5b5b5;
+  }
+  details:first-child {
+    border-top: 4px solid var(--black);
+  }
+  summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    cursor: pointer;
+    list-style: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary::after {
+    content: '+';
+    font-size: 1.9rem;
+    font-weight: 300;
+    line-height: 1;
+  }
+  details[open] summary::after {
+    content: '−';
+  }
+  h3 {
+    font-size: 1.4rem;
+  }
+  summary:hover h3 {
+    color: var(--blue);
+  }
+  details p {
+    margin: 0 0 1.5rem;
+  }
+  @media (min-width: 60rem) {
+    .story,
+    .beliefs {
+      grid-template-columns: 1fr 1.5fr;
+    }
+    .pastors {
+      grid-template-columns: 1fr 1.15fr;
+      align-items: center;
+    }
+  }
+</style>

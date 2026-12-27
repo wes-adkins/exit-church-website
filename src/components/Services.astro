@@ -1,0 +1,59 @@
+---
+// The two Sunday services, large, with their languages.
+import { services } from '../lib/content';
+import { clockTime } from '../lib/week';
+
+interface Props {
+  /** Says the details in Spanish. */
+  spanish?: boolean;
+}
+const { spanish = false } = Astro.props;
+const inSpanish = (s: (typeof services)[number]) =>
+  s.titleIsSpanish
+    ? 'Enseñanza y adoración en español.'
+    : 'Enseñanza en inglés y adoración en los dos idiomas.';
+---
+
+<ul>
+  {services.map((s) => (
+    <li>
+      <span class="time">{clockTime(s.start)}</span>
+      <span class="languages">{s.languages}</span>
+      <span>{spanish ? inSpanish(s) : s.detail}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  ul {
+    list-style: none;
+    margin: 1.75rem 0 0;
+    padding: 0;
+    display: grid;
+    border-top: 4px solid var(--black);
+  }
+  li {
+    display: grid;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #b5b5b5;
+  }
+  .time {
+    font-size: clamp(2.75rem, 6vw, 4.25rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.05;
+  }
+  .languages {
+    margin: 0.3rem 0 0.2rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--blue);
+  }
+  @media (min-width: 45rem) {
+    ul {
+      grid-template-columns: 1fr 1fr;
+      column-gap: 3rem;
+    }
+  }
+</style>

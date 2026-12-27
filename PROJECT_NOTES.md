@@ -118,7 +118,7 @@ Prayer, Contact.
 - Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.
 
 ## Built so far
-- Home page (second version) and cafe page, 2026-12-27. Not live and not on Cloudflare yet.
+- Home page and cafe page, 2026-12-27. Not live and not on Cloudflare yet.
   - What the volunteer will change: `src/data/site.json` (contact details, announcement), `home.json` (words, market)
     and `gatherings.json` (weekly times, cafe hours, dated events).
     The site won't publish if a required one is missing.
@@ -128,9 +128,14 @@ Prayer, Contact.
   - The strip at the top of every page, "Next up" and "Open now" follow the clock in Anderson (`src/lib/now.ts`), and switch to
     "One combined service" before a fifth Sunday. Dated events disappear once their day has passed.
   - The "help shape it" links open an email to the church for now. They should become a form.
-  - The other pages are stand-ins from `src/pages/[page].astro`. Remove each one's line when its page is built.
+  - The other pages, 2026-12-27: Plan a Visit, About (words in `about.json`; beliefs are the church's own text from the old
+    site; the pastors' children aren't named), Next Steps, Calendar (three weeks, worked out in the browser from
+    `gatherings.json` by `src/lib/upcoming.ts`), Contact, Español and Privacy. `PageHead.astro` is their shared dark top.
+  - `public/_redirects` sends the old site's `/about-us` and `/staff-leaders` to About. The other old addresses are the same.
+  - For the owner to check: the Spanish wording (needs a fluent reader), the privacy page's promises, the kids' answer on
+    Plan a Visit, and cafe hours on Dec 31 and Jan 1. Wednesday 6:30 p.m. is left out until the owner confirms it.
   - Photos in `src/assets` have location data removed. No photo with a child in it is used.
-- To do: the Pages CMS form setup, the remaining pages, forwarding for old page addresses, Cloudflare hosting.
+- To do: the Pages CMS form setup, forms in place of email links, Cloudflare hosting.
 
 ## Running it
 `npm install`, then `npm run dev` to view, `npm test` and `npm run build` before each commit.

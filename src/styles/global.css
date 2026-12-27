@@ -81,6 +81,14 @@ main:focus {
   background: var(--white);
   color: var(--black);
 }
+.button.ghost {
+  background: transparent;
+  color: var(--black);
+}
+.button.ghost:hover {
+  background: var(--black);
+  color: var(--white);
+}
 .button.light {
   border-color: var(--white);
   background: var(--white);
@@ -98,6 +106,25 @@ main:focus {
 .button.outline:hover {
   background: var(--white);
   color: var(--black);
+}
+
+/* Shared by the inside pages. */
+.section {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 4rem var(--gutter);
+}
+.tint {
+  background: var(--night);
+  color: var(--black);
+}
+.section a:not([class]) {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+a[href^='tel:'] {
+  white-space: nowrap;
 }
 
 .skip {
