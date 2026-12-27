@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
+import { contactAbout } from '../lib/contact';
 import { phoneLink, site } from '../lib/content';
 ---
 
@@ -10,11 +11,11 @@ import { phoneLink, site } from '../lib/content';
     <h2>What this website collects</h2>
     <p>This website doesn’t use advertising trackers or set its own cookies, and you can read all of it without telling us who you are. The company that hosts it keeps basic technical records, such as IP addresses, to keep the site running and safe.</p>
     <h2>When you contact us</h2>
-    <p>If you email, call, or send us a form or prayer request, we use what you share to answer you and care for you. We don’t sell it.</p>
+    <p>The contact form sends your name, contact details and message to our church’s email inbox, using an email delivery service. This website doesn’t keep a copy. If you write, call or send a prayer request, we use what you share to answer you and care for you. We don’t sell it.</p>
     <h2>Links to other services</h2>
     <p>Some links open other services, such as Church Center for giving, our church’s own forms, Google Maps, Facebook and Instagram. They handle information under their own privacy policies.</p>
     <h2>Questions</h2>
-    <p>To ask what we have about you, or to have it corrected or deleted, email <a href={`mailto:${site.email}`}>{site.email}</a> or call <a href={phoneLink}>{site.phone}</a>.</p>
+    <p>To ask what we have about you, or to have it corrected or deleted, <a href={contactAbout('privacy')}>send us a message</a> or call <a href={phoneLink}>{site.phone}</a>.</p>
   </section>
 </Page>
 

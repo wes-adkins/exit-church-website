@@ -116,6 +116,12 @@ Prayer, Contact.
   January 10. It shows as not confirmed (`unconfirmed` in
   that file). If it's on, delete that entry. If it's off, remove the `unconfirmed` line.
 - 2026-12-27: the footer was redesigned at the owner's request: logo, "See you Sunday", a slanted edge and the logo mark.
+- 2026-12-27: the owner wants a **contact form instead of email links**. It's on Contact and Español, and links across the
+  site open it with the subject chosen (`src/lib/contact.ts`). `worker/index.ts` emails it to hello@exitanderson.com
+  through Resend (Cloudflare's own email sending needs the domain's DNS at Cloudflare, which it isn't).
+  **Before launch:** add a sending-only Resend key for exitanderson.com as the Cloudflare secret `RESEND_API_KEY`, then send
+  a real test message. Until then the form says it didn't send. Spam protection: a hidden field, a same-site check and a
+  limit of five a minute. If spam still gets through, add Cloudflare Turnstile.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -138,14 +144,13 @@ Prayer, Contact.
     time in `combinedServiceTime` in `site.json`.
   - The strip at the top of every page, "Next up" and "Open now" follow the clock in Anderson (`src/lib/now.ts`), and switch to
     "One combined service" before a fifth Sunday. Dated events disappear once their day has passed.
-  - The "help shape it" links open an email to the church for now. They should become a form.
   - The other pages, 2026-12-27: Plan a Visit, About (words in `about.json`; beliefs are the church's own text from the old
     site; the pastors' children aren't named), Next Steps, Calendar (three weeks, worked out in the browser from
     `gatherings.json` by `src/lib/upcoming.ts`), Contact, Español and Privacy. `PageHead.astro` is their shared dark top.
   - `public/_redirects` sends the old site's `/about-us` and `/staff-leaders` to About. The other old addresses are the same.
   - For the owner to check: the Spanish wording (needs a fluent reader). Wednesday 6:30 p.m. is left out until the owner confirms it.
   - Photos in `src/assets` have location data removed. No photo with a child in it is used.
-- To do: the Pages CMS form setup, forms in place of email links, Cloudflare hosting.
+- To do: the Pages CMS form setup, Cloudflare hosting and the form's email key.
 
 ## Running it
-`npm install`, then `npm run dev` to view, `npm test` and `npm run build` before each commit.
+`npm install`, then `npm run dev` to view (`npm run build` and `npx wrangler dev` to try the form), `npm test` and `npm run build` before each commit.

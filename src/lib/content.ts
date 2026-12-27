@@ -14,7 +14,6 @@ const siteSchema = z.object({
   name: text,
   address: z.object({ street: text, city: text, state: text, zip: text }),
   phone: z.string().regex(/^\d{3}-\d{3}-\d{4}$/, 'Write the phone number like 317-555-0100'),
-  email: z.email(),
   facebook: z.url(),
   instagram: z.url(),
   /** Start time of the combined fifth-Sunday service. Empty until the church sets it. */
@@ -110,9 +109,6 @@ export const about = aboutSchema.parse(aboutData);
 export const gatherings = gatheringsSchema.parse(gatheringsData);
 export const services = gatherings.weekly.filter((g) => g.kind === 'service');
 export const cafeNights = gatherings.weekly.filter((g) => g.kind === 'cafe');
-
-/** An email that starts with a subject, until these become forms. */
-export const emailAbout = (subject: string) => `mailto:${site.email}?subject=${encodeURIComponent(subject)}`;
 
 export const phoneLink = `tel:+1${site.phone.replaceAll('-', '')}`;
 

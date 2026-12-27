@@ -5,7 +5,8 @@ import Services from '../components/Services.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
 import FifthSunday from '../components/FifthSunday.astro';
 import photo from '../assets/visit.jpg';
-import { cafeNights, directionsUrl, emailAbout, fullAddress, phoneLink, services, site } from '../lib/content';
+import { cafeNights, directionsUrl, fullAddress, phoneLink, services, site } from '../lib/content';
+import { contactAbout } from '../lib/contact';
 import { clockTime, timeRange } from '../lib/week';
 
 const [spanish, bilingual] = [services.find((s) => s.titleIsSpanish), services.find((s) => !s.titleIsSpanish)];
@@ -24,7 +25,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
     <FifthSunday />
     <p class="actions">
       <a class="button" href={directionsUrl}>Get directions</a>
-      <a class="button ghost" href={emailAbout('I’m planning a visit')}>Tell us you’re coming</a>
+      <a class="button ghost" href={contactAbout('visit')}>Tell us you’re coming</a>
     </p>
   </section>
 
@@ -49,12 +50,12 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
           <dd>
             {withKids
               ? `Yes, please do. Kids church runs during the ${clockTime(withKids.start).replace(/\.$/, '')}. service. It isn’t offered at the other service, where kids are welcome to sit with you.`
-              : 'Yes, please do. Call or email us before Sunday and we’ll help you plan.'}
+              : 'Yes, please do. Call or message us before Sunday and we’ll help you plan.'}
           </dd>
         </div>
         <div>
           <dt>Who can I ask?</dt>
-          <dd>Call <a href={phoneLink}>{site.phone}</a> or email <a href={`mailto:${site.email}`}>{site.email}</a>.</dd>
+          <dd>Call <a href={phoneLink}>{site.phone}</a> or <a href={contactAbout('question')}>send us a message</a>.</dd>
         </div>
       </dl>
     </div>

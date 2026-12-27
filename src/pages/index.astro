@@ -8,7 +8,8 @@ import cafePhoto from '../assets/cafe.jpg';
 import crowdPhoto from '../assets/worship-crowd.jpg';
 import hugPhoto from '../assets/welcome-hug.jpg';
 import pastorsPhoto from '../assets/pastors.jpg';
-import { cafeNights, emailAbout, home, services, site } from '../lib/content';
+import { cafeNights, home, services, site } from '../lib/content';
+import { contactAbout } from '../lib/contact';
 import { links } from '../lib/links';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -80,7 +81,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
       <ul>
         {home.shapeOptions.map((option) => (
           <li>
-            <a href={emailAbout(`I'd like to help: ${option.label}`)}>
+            <a href={contactAbout('help', `I’d like to help: ${option.label}`)}>
               <span class="label">{option.label}</span>
               <span class="detail">{option.detail}</span>
               <Arrow />
@@ -88,7 +89,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
           </li>
         ))}
         <li class="idea">
-          <a href={emailAbout('An idea for Anderson')}>
+          <a href={contactAbout('idea')}>
             <span class="label">{home.ideaLabel}</span>
             <span class="detail">{home.ideaDetail}</span>
             <Arrow />

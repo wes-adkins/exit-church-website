@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
+import ContactForm from '../components/ContactForm.astro';
 import { cafeNights, directionsUrl, phoneLink, services, site } from '../lib/content';
 import { links } from '../lib/links';
 import { clockTime, timeRange } from '../lib/week';
@@ -8,11 +9,12 @@ import { clockTime, timeRange } from '../lib/week';
 const { street, city, state, zip } = site.address;
 ---
 
-<Page title="Contact" bannerPage description={`Contact ${site.name}: ${street}, ${city}, ${state} ${zip}. Call ${site.phone} or email ${site.email}.`}>
+<Page title="Contact" bannerPage description={`Contact ${site.name}: ${street}, ${city}, ${state} ${zip}. Call ${site.phone} or send a message.`}>
   <PageHead light="Say hello." bold="We’d love to meet you." />
   <section class="section">
+    <h2 class="big"><span class="light">Send us</span> a message</h2>
+    <ContactForm />
     <div class="ways">
-      <a class="way" href={`mailto:${site.email}`}><span>Email</span><strong>{site.email}</strong></a>
       <a class="way" href={phoneLink}><span>Call</span><strong>{site.phone}</strong></a>
       <a class="way" href={directionsUrl}><span>Get directions</span><strong>{street}<br />{city}, {state} {zip}</strong></a>
       <a class="way" href={links.prayer}><span>Need prayer?</span><strong>Send a prayer request</strong></a>
@@ -38,7 +40,12 @@ const { street, city, state, zip } = site.address;
 </Page>
 
 <style>
+  .big {
+    margin-bottom: 1.75rem;
+    font-size: clamp(2rem, 4.6vw, 3.25rem);
+  }
   .ways {
+    margin-top: 4rem;
     border-top: 4px solid var(--black);
   }
   .way {
@@ -55,7 +62,7 @@ const { street, city, state, zip } = site.address;
     color: var(--blue);
   }
   .way strong {
-    font-size: clamp(1.35rem, 6vw, 2.1rem);
+    font-size: clamp(1.35rem, 2.3vw, 1.75rem);
     letter-spacing: -0.035em;
   }
   .way:hover strong {
@@ -68,7 +75,7 @@ const { street, city, state, zip } = site.address;
     gap: 2rem;
     margin-top: 3rem;
   }
-  h2 {
+  .when h2 {
     font-size: 1.4rem;
   }
   ul {
@@ -82,7 +89,7 @@ const { street, city, state, zip } = site.address;
   @media (min-width: 60rem) {
     .ways {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(3, 1fr);
       column-gap: 3rem;
     }
     .when {

@@ -3,7 +3,8 @@ import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import Arrow from '../components/Arrow.astro';
 import photo from '../assets/next-steps.jpg';
-import { emailAbout, site } from '../lib/content';
+import { contactAbout } from '../lib/contact';
+import { site } from '../lib/content';
 import { links } from '../lib/links';
 
 const groups = [
@@ -13,7 +14,7 @@ const groups = [
     steps: [
       { title: 'Come on a Sunday', text: 'See the times and what to expect.', href: '/plan-a-visit' },
       { title: 'Ask for prayer', text: 'Tell us what’s going on. We’d be glad to pray for you.', href: links.prayer },
-      { title: 'Talk about baptism', text: 'Ask a question, or tell us you’re ready.', href: emailAbout('I’d like to talk about baptism') },
+      { title: 'Talk about baptism', text: 'Ask a question, or tell us you’re ready.', href: contactAbout('baptism') },
     ],
   },
   {
@@ -21,7 +22,7 @@ const groups = [
     bold: 'your people',
     steps: [
       { title: 'Join a group', text: 'See which groups are open right now.', href: links.findGroup },
-      { title: 'Ignite, for ages 18 to 25', text: 'Honest conversation, God’s Word and good friends.', href: emailAbout('Tell me about Ignite') },
+      { title: 'Ignite, for ages 18 to 25', text: 'Honest conversation, God’s Word and good friends.', href: contactAbout('ignite') },
       { title: 'Men of Valor', text: 'Our men’s ministry. Dates are on the calendar.', href: '/calendar' },
     ],
   },
@@ -30,7 +31,7 @@ const groups = [
     bold: 'shape it',
     steps: [
       { title: 'Pick a place to help', text: 'Welcome people, invest in kids, run sound or open the market.', href: '/#shape' },
-      { title: 'Share an idea for Anderson', text: 'Tell us what our city or county needs.', href: emailAbout('An idea for Anderson') },
+      { title: 'Share an idea for Anderson', text: 'Tell us what our city or county needs.', href: contactAbout('idea') },
       { title: 'Give', text: 'Support what God is doing here.', href: links.give },
     ],
   },

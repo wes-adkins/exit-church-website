@@ -1,10 +1,11 @@
 ---
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
+import ContactForm from '../components/ContactForm.astro';
 import Services from '../components/Services.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
 import photo from '../assets/spanish-worship.jpg';
-import { cafeNights, directionsUrl, emailAbout, fullAddress, phoneLink, services, site } from '../lib/content';
+import { cafeNights, directionsUrl, fullAddress, phoneLink, services, site } from '../lib/content';
 import { links } from '../lib/links';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -26,7 +27,7 @@ const first = services.find((s) => s.titleIsSpanish);
     <p>Cuando el mes tiene un quinto domingo, celebramos un solo servicio todos juntos.</p>
     <p class="actions">
       <a class="button" href={directionsUrl}>Cómo llegar</a>
-      <a class="button ghost" href={emailAbout('Quiero visitar la iglesia')}>Avísanos que vienes</a>
+      <a class="button ghost" href="#mensaje">Avísanos que vienes</a>
     </p>
   </section>
 
@@ -45,14 +46,15 @@ const first = services.find((s) => s.titleIsSpanish);
       <div>
         <h2>Participa</h2>
         <p>Somos una iglesia joven. Tus ideas y tus dones pueden ayudar a formarla.</p>
-        <a href={emailAbout('Quiero ayudar')}>Quiero ayudar</a>
+        <a href="#mensaje">Quiero ayudar</a>
       </div>
     </div>
   </section>
 
   <section class="section">
     <h2><span class="light">¿Preguntas?</span> Hablemos.</h2>
-    <p>Llama al <a href={phoneLink}>{site.phone}</a> o escribe a <a href={`mailto:${site.email}`}>{site.email}</a>.</p>
+    <p>Llama al <a href={phoneLink}>{site.phone}</a> o envíanos un mensaje.</p>
+    <ContactForm spanish />
   </section>
 </Page>
 
@@ -68,6 +70,9 @@ const first = services.find((s) => s.titleIsSpanish);
     flex-wrap: wrap;
     gap: 0.75rem;
     margin: 1.75rem 0 0;
+  }
+  p + :global(form) {
+    margin-top: 2rem;
   }
   .three {
     display: grid;
