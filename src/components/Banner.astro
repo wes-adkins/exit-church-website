@@ -259,7 +259,7 @@ const { slides } = home;
     content: '';
     display: block;
     height: 100%;
-    background: var(--white);
+    background: var(--timer, var(--white));
     transform: scaleX(0);
     transform-origin: left;
   }
@@ -315,7 +315,7 @@ const { slides } = home;
     font-size: clamp(1rem, 4.8vw, 1.5rem);
     font-weight: 700;
     letter-spacing: -0.025em;
-    color: var(--blue);
+    color: var(--accent-text);
     white-space: nowrap;
   }
   .detail {
@@ -326,6 +326,11 @@ const { slides } = home;
     justify-self: start;
   }
 
+  @media (min-width: 26rem) {
+    .languages {
+      color: var(--accent);
+    }
+  }
   @media (prefers-reduced-motion: no-preference) {
     .moved .active {
       animation: wipe 0.9s cubic-bezier(0.7, 0, 0.2, 1);

@@ -132,7 +132,8 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     display: inline-block;
     margin-right: 0.4rem;
     padding: 0.1rem 0.6rem;
-    background: var(--blue);
+    background: var(--accent);
+    color: var(--on-accent);
   }
   .extra,
   .bar nav,
@@ -187,7 +188,8 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     outline-offset: -3px;
   }
   .tabs [aria-current] {
-    color: var(--blue);
+    color: var(--accent-text);
+    box-shadow: 0 -0.4rem 0 var(--white), 0 calc(-0.4rem - 3px) 0 var(--accent);
   }
 
   dialog {
@@ -297,11 +299,11 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     }
     :global(.scrolled) .bar nav a:hover,
     :global(.scrolled) .bar nav [aria-current] {
-      border-color: var(--blue);
+      border-color: var(--accent);
     }
     :global(.scrolled) .give {
-      color: var(--white);
-      background: var(--blue);
+      color: var(--on-accent);
+      background: var(--accent);
     }
     .tabs {
       display: none;

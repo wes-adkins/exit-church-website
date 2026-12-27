@@ -36,6 +36,9 @@ export function nextFifthSunday(from: CalendarDay): CalendarDay {
   }
 }
 
+/** The combined service is mentioned from two weeks before it. */
+export const FIFTH_SUNDAY_NOTICE_DAYS = 14;
+
 export function addDays(from: CalendarDay, days: number): CalendarDay {
   const d = new Date(toUtc(from) + days * DAY_MS);
   return { year: d.getUTCFullYear(), month: d.getUTCMonth() + 1, day: d.getUTCDate() };
@@ -45,7 +48,7 @@ export function daysBetween(from: CalendarDay, to: CalendarDay): number {
   return Math.round((toUtc(to) - toUtc(from)) / DAY_MS);
 }
 
-/** For example "January 31". */
-export function monthAndDay(d: CalendarDay): string {
-  return new Date(toUtc(d)).toLocaleDateString('en-US', { timeZone: 'UTC', month: 'long', day: 'numeric' });
+/** For example "January 31", or "31 de enero" in Spanish. */
+export function monthAndDay(d: CalendarDay, language: 'en-US' | 'es-US' = 'en-US'): string {
+  return new Date(toUtc(d)).toLocaleDateString(language, { timeZone: 'UTC', month: 'long', day: 'numeric' });
 }

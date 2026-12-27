@@ -124,7 +124,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
 
   .cafe {
     display: grid;
-    background: var(--night);
+    background: var(--tint);
     color: var(--black);
   }
   .cafe .photo {
@@ -141,7 +141,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.03em;
-    color: var(--blue);
+    color: var(--accent);
   }
   .cafe p {
     margin: 0 0 1.75rem;
@@ -161,6 +161,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .local .photo {
     height: 100%;
     max-height: 26rem;
+    object-position: 50% 30%;
   }
   .market {
     padding: 1.5rem;
@@ -176,7 +177,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .market .status {
     margin: 0 0 0.4rem;
     font-weight: 700;
-    color: var(--glow);
+    color: var(--accent-light);
   }
   .also {
     display: flex;
@@ -192,8 +193,8 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   }
 
   .shape {
-    background: var(--blue);
-    color: var(--white);
+    background: var(--accent);
+    color: var(--on-accent);
     scroll-margin-top: 4rem;
   }
   .shape .inner {
@@ -217,10 +218,10 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
     list-style: none;
     margin: 0;
     padding: 0;
-    border-top: 3px solid var(--white);
+    border-top: 3px solid currentColor;
   }
   .shape li {
-    border-bottom: 1px solid rgb(255 255 255 / 0.45);
+    border-bottom: 1px solid color-mix(in srgb, currentColor 45%, transparent);
   }
   .shape li a {
     display: grid;

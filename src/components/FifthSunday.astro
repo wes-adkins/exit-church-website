@@ -1,28 +1,38 @@
 ---
+// Says when the combined service is. It stays hidden until two weeks before a fifth Sunday.
 import { site } from '../lib/content';
 
+interface Props {
+  spanish?: boolean;
+}
+const { spanish = false } = Astro.props;
 const time = site.combinedServiceTime;
 ---
 
-<p class="fifth" data-fifth-sunday>
-  <strong>On fifth Sundays, we meet for one combined service{time && ` at ${time}`}.</strong>{' '}
-  <span data-next></span>
+<p class="fifth" data-fifth-sunday={spanish ? 'es-US' : 'en-US'} hidden>
+  <strong data-when></strong>{' '}
+  {spanish
+    ? `Celebramos un solo servicio todos juntos${time && `, a las ${time}`}.`
+    : `We meet for one combined service${time && ` at ${time}`}.`}
 </p>
 
 <script>
-  import { churchToday, daysBetween, monthAndDay, nextFifthSunday } from '../lib/fifth-sunday';
+  import { churchToday, daysBetween, FIFTH_SUNDAY_NOTICE_DAYS, monthAndDay, nextFifthSunday } from '../lib/fifth-sunday';
 
   // Worked out in the browser so the date is right even when the site hasn't been republished for a while.
   const today = churchToday();
   const next = nextFifthSunday(today);
   const days = daysBetween(today, next);
   for (const note of document.querySelectorAll<HTMLElement>('[data-fifth-sunday]')) {
-    const target = note.querySelector('[data-next]');
-    if (!target) continue;
-    if (days === 0) target.textContent = 'That’s today.';
-    else if (days < 7) target.textContent = `That’s this Sunday, ${monthAndDay(next)}.`;
-    else target.textContent = `The next one is ${monthAndDay(next)}.`;
-    note.classList.toggle('soon', days < 7);
+    const when = note.querySelector('[data-when]');
+    if (!when || days > FIFTH_SUNDAY_NOTICE_DAYS) continue;
+    if (note.dataset.fifthSunday === 'es-US') {
+      const date = monthAndDay(next, 'es-US');
+      when.textContent = days === 0 ? 'Hoy es quinto domingo.' : `El ${date} es quinto domingo.`;
+    } else {
+      when.textContent = days === 0 ? 'Today is a fifth Sunday.' : `${monthAndDay(next)} is a fifth Sunday.`;
+    }
+    note.hidden = false;
   }
 </script>
 
@@ -31,10 +41,10 @@ const time = site.combinedServiceTime;
     max-width: none;
     margin: 1.5rem 0 0;
     padding: 1.1rem 1.25rem;
-    background: var(--mist);
+    background: var(--accent);
+    color: var(--on-accent);
   }
-  .fifth.soon {
-    background: var(--blue);
-    color: var(--white);
+  .fifth[hidden] {
+    display: none;
   }
 </style>

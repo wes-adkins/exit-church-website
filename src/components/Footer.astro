@@ -84,7 +84,6 @@ const { street, city, state, zip } = site.address;
 <style>
   /* The slanted top edge and the large mark behind the words both come from the logo. */
   footer {
-    --cut: clamp(1.75rem, 5vw, 4rem);
     position: relative;
     /* Slides up over the empty space at the end of the page, so its color shows above the slant. */
     margin-top: calc(-1 * var(--cut));
@@ -93,6 +92,15 @@ const { street, city, state, zip } = site.address;
     color: var(--white);
     background: linear-gradient(120deg, #06090f 0%, #101a2c 55%, #223a63 100%);
     clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
+  }
+  footer::before {
+    content: '';
+    position: absolute;
+    z-index: 1;
+    inset: 0 0 auto;
+    height: calc(var(--cut) + 0.5rem);
+    background: var(--accent);
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 0.5rem, 0 100%);
   }
   .mark {
     display: block;
@@ -148,7 +156,7 @@ const { street, city, state, zip } = site.address;
     margin-bottom: 0.6rem;
     font-size: 1.05rem;
     letter-spacing: -0.01em;
-    color: var(--glow);
+    color: var(--accent-light);
   }
   ul + h3 {
     margin-top: 1.75rem;

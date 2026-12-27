@@ -1,9 +1,13 @@
 ---
+import { Image } from 'astro:assets';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import Services from '../components/Services.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
 import FifthSunday from '../components/FifthSunday.astro';
+import cafeLogo from '../assets/cafe-logo.jpg';
+import cafePhoto from '../assets/cafe.jpg';
+import crowd from '../assets/worship-crowd.jpg';
 import photo from '../assets/visit.jpg';
 import { cafeNights, directionsUrl, fullAddress, phoneLink, services, site } from '../lib/content';
 import { contactAbout } from '../lib/contact';
@@ -29,42 +33,55 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
     </p>
   </section>
 
-  <section class="tint">
-    <div class="section">
-      <h2><span class="light">Good to know</span> before you come</h2>
-      <dl>
-        {spanish && bilingual && (
-          <div>
-            <dt>Which service should I choose?</dt>
-            <dd>
-              {`If you’d like to hear the message in Spanish, come at ${clockTime(spanish.start)} If you’d like it in English, come at ${clockTime(bilingual.start)} We sing in both languages at that one.`}
-            </dd>
-          </div>
-        )}
-        <div>
-          <dt>What should I wear?</dt>
-          <dd>Whatever you’re comfortable in. You’ll see plenty of T-shirts and jeans.</dd>
+  <section class="section" aria-labelledby="know-title">
+    <h2 id="know-title"><span class="light">Good to know</span> before you come</h2>
+    <div class="tiles">
+      {spanish && bilingual && (
+        <div class="tile choose">
+          <h3>Pick your language</h3>
+          <dl>
+            <div>
+              <dt>Message in Spanish</dt>
+              <dd>{clockTime(spanish.start)}</dd>
+            </div>
+            <div>
+              <dt>Message in English</dt>
+              <dd>{clockTime(bilingual.start)}</dd>
+            </div>
+          </dl>
+          <p>We sing in both languages at the {clockTime(bilingual.start).replace(/\.$/, '')}. service.</p>
         </div>
-        <div>
-          <dt>Can I bring my kids?</dt>
-          <dd>
-            {withKids
-              ? `Yes, please do. Kids church runs during the ${clockTime(withKids.start).replace(/\.$/, '')}. service. It isn’t offered at the other service, where kids are welcome to sit with you.`
-              : 'Yes, please do. Call or message us before Sunday and we’ll help you plan.'}
-          </dd>
-        </div>
-        <div>
-          <dt>Who can I ask?</dt>
-          <dd>Call <a href={phoneLink}>{site.phone}</a> or <a href={contactAbout('question')}>send us a message</a>.</dd>
-        </div>
-      </dl>
+      )}
+      <div class="tile wear">
+        <Image src={crowd} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 32rem, 92vw" loading="lazy" />
+        <h3>Come as you are</h3>
+        <p>You’ll see plenty of T-shirts and jeans.</p>
+      </div>
+      <div class="tile kids">
+        <h3>Bring your kids</h3>
+        <p>
+          {withKids
+            ? `Kids church runs during the ${clockTime(withKids.start).replace(/\.$/, '')}. service. At the other service, they’re welcome to sit with you.`
+            : 'Call or message us before Sunday and we’ll help you plan.'}
+        </p>
+      </div>
+      <div class="tile ask">
+        <h3>Ask us anything</h3>
+        <a class="phone" href={phoneLink}>{site.phone}</a>
+        <p><a href={contactAbout('question')}>Send us a message</a></p>
+      </div>
     </div>
   </section>
 
-  <section class="section coffee">
-    <h2><span class="light">Not ready for a Sunday?</span> Have a coffee first.</h2>
-    <p>The Eleventh Hour Cafe is in the same building. Stop in on a {nights}, {hours}</p>
-    <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
+  <section class="coffee meets-footer" aria-labelledby="coffee-title">
+    <div class="words">
+      <Image class="cafe-logo" src={cafeLogo} alt="Eleventh Hour Late Night Café logo" width={280} densities={[1, 2]} loading="lazy" />
+      <h2 id="coffee-title"><span class="light">Not ready for a Sunday?</span> Have a coffee first.</h2>
+      <p class="hours">{nights}<br />{hours}</p>
+      <p>The Eleventh Hour Cafe is in the same building.</p>
+      <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
+    </div>
+    <Image class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables and a brick fireplace" widths={[640, 1150]} sizes="(min-width: 60rem) 56vw, 100vw" loading="lazy" />
   </section>
 </Page>
 
@@ -81,26 +98,176 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
     gap: 0.75rem;
     margin: 1.75rem 0 0;
   }
-  dl {
+  .tiles {
     display: grid;
-    gap: 2rem 3.5rem;
-    margin: 2rem 0 0;
+    gap: 1rem;
+    margin-top: 2.25rem;
+  }
+  .tile {
+    position: relative;
+    display: grid;
+    align-content: end;
+    min-height: 15rem;
+    padding: 1.75rem;
+    overflow: hidden;
+  }
+  .tile h3 {
+    font-size: clamp(1.6rem, 2.6vw, 2.1rem);
+    letter-spacing: -0.035em;
+  }
+  .tile p {
+    margin: 0.5rem 0 0;
+    max-width: 40ch;
+  }
+  .choose {
+    align-content: space-between;
+    gap: 2rem;
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+  .choose dl {
+    display: grid;
+    gap: 1.25rem 2.5rem;
+    margin: 0;
+  }
+  .choose dl div {
+    padding-top: 0.75rem;
+    border-top: 3px solid currentColor;
   }
   dt {
-    font-size: 1.3rem;
-    font-weight: 700;
-    letter-spacing: -0.02em;
+    font-weight: 600;
   }
   dd {
-    margin: 0.3rem 0 0;
-    max-width: 46ch;
+    margin: 0;
+    font-size: clamp(2.75rem, 5vw, 4rem);
+    font-weight: 800;
+    letter-spacing: -0.05em;
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .wear {
+    min-height: 20rem;
+    background: var(--black);
+    color: var(--white);
+  }
+  .wear :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 50% 30%;
+  }
+  .wear::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgb(0 0 0 / 0.92) 0, rgb(0 0 0 / 0.7) 32%, transparent 68%);
+  }
+  .wear h3,
+  .wear p {
+    position: relative;
+    z-index: 1;
+  }
+  .kids {
+    background: var(--tint);
+    color: var(--black);
+  }
+  .ask {
+    background: var(--black);
+    color: var(--white);
+  }
+  .phone {
+    width: fit-content;
+    margin-top: 0.4rem;
+    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    font-weight: 300;
+    letter-spacing: -0.045em;
+    line-height: 1.2;
+    color: inherit;
+    text-decoration: none;
+  }
+  .phone:hover {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .coffee {
+    display: grid;
+    background: var(--tint);
+    color: var(--black);
+  }
+  .coffee .words {
+    padding: 3.5rem var(--gutter) 3rem;
+  }
+  .coffee :global(.cafe-logo) {
+    display: block;
+    width: 9rem;
+    height: auto;
+    margin-bottom: 1.5rem;
+    mix-blend-mode: multiply;
+  }
+  .coffee .light {
+    display: block;
   }
   .coffee p {
-    margin: 1rem 0 1.5rem;
+    margin: 0 0 1.5rem;
+  }
+  .coffee .hours {
+    margin: 1.1rem 0 0.75rem;
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    color: var(--accent);
+  }
+  .coffee .photo {
+    display: block;
+    width: 100%;
+    height: calc(20rem + var(--cut));
+    object-fit: cover;
+    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
   }
   @media (min-width: 45rem) {
-    dl {
+    .choose dl {
       grid-template-columns: 1fr 1fr;
+    }
+    .tiles {
+      grid-template-columns: 1fr 1fr;
+    }
+    .choose {
+      grid-column: 1 / -1;
+    }
+    .wear {
+      grid-row: span 2;
+    }
+  }
+  @media (min-width: 60rem) {
+    .tiles {
+      grid-template-columns: 1.35fr 1fr;
+    }
+    .choose {
+      grid-column: auto;
+    }
+    .choose,
+    .wear {
+      min-height: 25rem;
+    }
+    .wear {
+      grid-row: auto;
+    }
+    .coffee {
+      grid-template-columns: 46fr 54fr;
+    }
+    .coffee .words {
+      align-self: center;
+      padding: 4.5rem clamp(2rem, 4vw, 4rem) calc(4rem + var(--cut)) max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
+    }
+    .coffee .photo {
+      height: 100%;
+      min-height: 40rem;
+      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
     }
   }
 </style>

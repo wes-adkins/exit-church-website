@@ -3,9 +3,13 @@
   --white: #fff;
   --mist: #ebebeb;
   --ink: #1c1c1c;
-  --blue: #3b5b92;
-  --night: #ebeff5;
-  --glow: #b3c5e3;
+  --accent: #3b5b92;
+  --tint: #ebeff5;
+  --accent-light: #b3c5e3;
+  /* Words on an accent background, and accent words too small for the accent color itself. */
+  --on-accent: #fff;
+  --accent-text: #3b5b92;
+  --cut: clamp(1.75rem, 5vw, 4rem); /* how far the footer's slanted edge climbs */
   --line-dark: #3d3d3d;
   --page: 78rem;
   --wide: 88rem;
@@ -115,7 +119,7 @@ main:focus {
   padding: 4rem var(--gutter);
 }
 .tint {
-  background: var(--night);
+  background: var(--tint);
   color: var(--black);
 }
 .section a:not([class]) {
