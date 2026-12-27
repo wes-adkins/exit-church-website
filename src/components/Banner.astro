@@ -4,7 +4,6 @@ import { Image } from 'astro:assets';
 import worship from '../assets/banner-worship.jpg';
 import cafe from '../assets/banner-cafe.jpg';
 import hug from '../assets/banner-hug.jpg';
-import ClosureNotice from './ClosureNotice.astro';
 import { cafeNights, home, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -59,9 +58,8 @@ const { slides } = home;
     )}
   </section>
 
-  <ClosureNotice kind="service" />
   <section class="band" aria-labelledby="banner-sundays">
-    <h2 id="banner-sundays">Sundays</h2>
+    <h2 id="banner-sundays">Sundays <span class="back" data-services-back hidden></span></h2>
     <ul>
       {services.map((s) => (
         <li>
@@ -76,6 +74,17 @@ const { slides } = home;
 </div>
 
 <script>
+  import { closedOn, closures, parseDay } from '../lib/closures';
+  import { churchToday, monthAndDay } from '../lib/fifth-sunday';
+
+  // While services are off, the date they return sits quietly beside the times.
+  const closed = closedOn(closures, 'service', churchToday());
+  const back = document.querySelector<HTMLElement>('[data-services-back]');
+  if (closed && back) {
+    back.textContent = `Back ${monthAndDay(parseDay(closed.back))}`;
+    back.hidden = false;
+  }
+
   const root = document.querySelector<HTMLElement>('.slides');
   const controls = root?.querySelector<HTMLElement>('.controls');
   if (root && controls) {
@@ -136,7 +145,6 @@ const { slides } = home;
 
 <style>
   .banner {
-    --notice-edge: var(--gutter);
     display: flex;
     flex-direction: column;
   }
@@ -290,6 +298,15 @@ const { slides } = home;
     font-size: 1.5rem;
     font-weight: 300;
   }
+  .back {
+    margin-left: 0.4rem;
+    font-size: 1.125rem;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .back[hidden] {
+    display: none;
+  }
   ul {
     list-style: none;
     margin: 0 0 0.4rem;
@@ -391,7 +408,6 @@ const { slides } = home;
 
   @media (min-width: 72rem) {
     .banner {
-      --notice-edge: var(--edge);
       height: max(100svh, 48rem);
       max-height: 68rem;
     }
@@ -416,19 +432,19 @@ const { slides } = home;
     }
     .slide::after {
       background:
-        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.36) 5rem, rgb(0 0 0 / 0.24) 9rem, transparent 15rem),
+        linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.28) 6rem, transparent 13rem),
         linear-gradient(to top, rgb(0 0 0 / 0.7) 0, transparent 9rem),
         linear-gradient(to right, #000 14%, rgb(0 0 0 / 0.75) 32%, transparent 62%);
     }
     .hug::after {
       background:
-        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.36) 5rem, rgb(0 0 0 / 0.24) 9rem, transparent 15rem),
+        linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.28) 6rem, transparent 13rem),
         linear-gradient(to top, rgb(0 0 0 / 0.7) 0, transparent 9rem),
         linear-gradient(to right, #000 26%, rgb(0 0 0 / 0.72) 40%, transparent 62%);
     }
     .cafe::after {
       background:
-        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.36) 5rem, rgb(0 0 0 / 0.24) 9rem, transparent 15rem),
+        linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.28) 6rem, transparent 13rem),
         linear-gradient(to top, rgb(0 0 0 / 0.7) 0, transparent 9rem),
         linear-gradient(to right, rgb(0 0 0 / 0.86) 0, rgb(0 0 0 / 0.7) 34%, transparent 64%);
     }
@@ -460,6 +476,10 @@ const { slides } = home;
       align-items: center;
       gap: clamp(2.5rem, 5vw, 5.5rem);
       padding: 1.5rem var(--edge);
+    }
+    .back {
+      display: block;
+      margin: 0.35rem 0 0;
     }
     .band h2 {
       font-size: clamp(2.5rem, 3.3vw, 3.25rem);

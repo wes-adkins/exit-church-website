@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-wide-white.png';
 import Icon from './Icon.astro';
-import { directionsUrl, gatherings, services, site } from '../lib/content';
+import { gatherings, services, site } from '../lib/content';
 import { extraNav, links, nav } from '../lib/links';
 import { clockTime } from '../lib/week';
 
@@ -22,10 +22,6 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
       <p data-on={JSON.stringify(strip)}>
         <b data-label>Sundays</b> <span data-text>{services.map((s) => clockTime(s.start)).join(' and ')}</span>
       </p>
-      <p class="extra">
-        <a href={directionsUrl}>{site.address.street}, {site.address.city}</a>
-        {extraNav.map((item) => <a href={item.href} lang={item.lang} aria-current={current(item.href)}>{item.label}</a>)}
-      </p>
     </div>
   </div>
   <div class="bar">
@@ -37,8 +33,10 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
         {nav.map((item) => (
           <a href={item.href} aria-current={current(item.href)}>
             <b>{item.label}</b>
-            <span>{item.detail}</span>
           </a>
+        ))}
+        {extraNav.filter((item) => item.lang).map((item) => (
+          <a class="language" href={item.href} lang={item.lang} aria-current={current(item.href)}><b>{item.label}</b></a>
         ))}
       </nav>
       <a class="give" href={links.give}>Give</a>
@@ -133,7 +131,6 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     margin-right: 0.4rem;
     color: var(--accent-light);
   }
-  .extra,
   .bar nav,
   .give {
     display: none !important;
@@ -235,20 +232,22 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
 
   @media (min-width: 72rem) {
     header {
-      --bar: 96px;
+      --strip: 20px;
+      --bar: 84px;
     }
     .in {
       justify-content: space-between;
       gap: 1.5rem;
     }
+    /* One calm line on computers: the strip above the menu is for phones. */
     .strip {
-      border: 0;
+      display: none;
     }
-    /* A floating glass bar. Its logo lines up with the words below it, and Give fills its end, cut at the logo's angle. */
+    /* A floating bar of blurred glass with no outline. Its logo lines up with the words below it, and Give fills its end, cut at the logo's angle. */
     .bar .in {
       position: relative;
       max-width: none;
-      height: 78px;
+      height: 68px;
       margin: 0 calc(var(--edge) - 1.5rem);
       padding: 0 0 0 1.5rem;
     }
@@ -257,26 +256,16 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
       position: absolute;
       inset: 0;
       z-index: -1;
-      background: rgb(78 78 82 / 0.52);
-      border: 1px solid rgb(255 255 255 / 0.32);
-      box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
-      -webkit-backdrop-filter: blur(18px) saturate(1.35);
-      backdrop-filter: blur(18px) saturate(1.35);
-    }
-    .extra {
-      display: flex !important;
-      gap: 1.75rem;
-    }
-    .extra a {
-      color: inherit;
-      text-underline-offset: 0.25em;
+      background: rgb(28 28 31 / 0.42);
+      -webkit-backdrop-filter: blur(22px) saturate(1.25);
+      backdrop-filter: blur(22px) saturate(1.25);
     }
     .logo :global(img) {
-      width: 200px;
+      width: 176px;
     }
     .bar nav {
       display: flex !important;
-      gap: clamp(1.1rem, 2vw, 1.9rem);
+      gap: clamp(1.2rem, 2.2vw, 2.1rem);
       margin-left: auto;
     }
     .bar nav a {
@@ -290,15 +279,15 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     }
     .bar nav a:hover,
     .bar nav [aria-current] {
-      border-color: currentColor;
+      border-color: var(--accent);
     }
     .bar nav b {
-      font-size: 1.15rem;
-      letter-spacing: -0.02em;
+      font-size: 1.125rem;
+      font-weight: 600;
+      letter-spacing: -0.015em;
     }
-    .bar nav span {
-      font-size: 0.875rem;
-      color: #e4e4e4;
+    .bar nav .language b {
+      font-weight: 400;
     }
     .give {
       display: inline-flex !important;
@@ -311,6 +300,9 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
       background: var(--white);
       text-decoration: none;
     }
+    header {
+      padding-top: var(--strip);
+    }
     :global(.scrolled) .bar {
       inset: 12px 0 auto;
       border: 0;
@@ -321,32 +313,17 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     }
     :global(.scrolled) .bar .in::before {
       background: rgb(255 255 255 / 0.86);
-      border-color: rgb(0 0 0 / 0.12);
-      box-shadow: 0 10px 30px rgb(0 0 0 / 0.14);
+      box-shadow: 0 8px 28px rgb(0 0 0 / 0.1);
     }
     .give:hover {
       text-decoration: underline;
       text-underline-offset: 0.25em;
-    }
-    :global(.scrolled) .bar nav span {
-      display: none;
-    }
-    :global(.scrolled) .bar nav a:hover,
-    :global(.scrolled) .bar nav [aria-current] {
-      border-color: var(--accent);
     }
     :global(.scrolled) .give {
       color: var(--white);
       background: var(--black);
     }
     .tabs {
-      display: none;
-    }
-  }
-
-  /* Smaller computer screens have room for the links but not the line under each one. */
-  @media (min-width: 72rem) and (max-width: 83.99rem) {
-    .bar nav span {
       display: none;
     }
   }

@@ -81,7 +81,7 @@ const { light, bold, text, photo, alt = '', focus = '50% 40%' } = Astro.props;
     }
     .plain {
       min-height: 0;
-      padding-top: 13rem;
+      padding-top: 11rem;
     }
     .photo {
       left: 14%;
@@ -89,7 +89,7 @@ const { light, bold, text, photo, alt = '', focus = '50% 40%' } = Astro.props;
     }
     .head:not(.plain)::after {
       background:
-        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.36) 5rem, rgb(0 0 0 / 0.24) 9rem, transparent 15rem),
+        linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.28) 6rem, transparent 13rem),
         linear-gradient(to right, #000 14%, rgb(0 0 0 / 0.75) 32%, transparent 62%);
     }
   }

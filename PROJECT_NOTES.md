@@ -140,6 +140,8 @@ Prayer, Contact.
   fifth Sunday note stays hidden until two weeks before (`FIFTH_SUNDAY_NOTICE_DAYS`), on every page that has it.
 - 2026-12-27: the desktop menu is a floating bar of blurred dark glass (white glass after scrolling), an idea from the
   owner's other site. Square corners and the slanted Give end keep it in this site's style. Phones are unchanged.
+  Simplified the same day because the top looked busy: no outline, no strip above it, no small line under each link. The
+  renovation notice is off the home banner; "Back January 10" sits beside the Sunday times there instead.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
