@@ -6,8 +6,7 @@
   --accent: #f45700;
   --tint: #f4f4f4;
   --accent-light: #ff8a45;
-  /* Words on an accent background, and accent words too small for the accent color itself. */
-  --on-accent: #000;
+  /* For small words, which aren't readable in the accent color. The accent is for large words, lines and arrows. */
   --accent-text: #000;
   --cut: clamp(1.75rem, 5vw, 4rem); /* how far the footer's slanted edge climbs */
   --line-dark: #3d3d3d;
@@ -110,6 +109,18 @@ main:focus {
 .button.outline:hover {
   background: var(--white);
   color: var(--black);
+}
+
+/* A short announcement: dark, with an accent line at the start. */
+.note {
+  max-width: none;
+  margin: 0;
+  background: var(--ink);
+  color: var(--white);
+  box-shadow: inset 6px 0 0 var(--accent);
+}
+.note[hidden] {
+  display: none;
 }
 
 /* Shared by the inside pages. */

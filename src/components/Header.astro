@@ -131,9 +131,7 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
   .strip b {
     display: inline-block;
     margin-right: 0.4rem;
-    padding: 0.1rem 0.6rem;
-    background: var(--accent);
-    color: var(--on-accent);
+    color: var(--accent-light);
   }
   .extra,
   .bar nav,
@@ -243,6 +241,28 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
       justify-content: space-between;
       gap: 1.5rem;
     }
+    .strip {
+      border: 0;
+    }
+    /* A floating glass bar. Its logo lines up with the words below it, and Give fills its end, cut at the logo's angle. */
+    .bar .in {
+      position: relative;
+      max-width: none;
+      height: 78px;
+      margin: 0 calc(var(--edge) - 1.5rem);
+      padding: 0 0 0 1.5rem;
+    }
+    .bar .in::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: rgb(78 78 82 / 0.52);
+      border: 1px solid rgb(255 255 255 / 0.32);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.28);
+      -webkit-backdrop-filter: blur(18px) saturate(1.35);
+      backdrop-filter: blur(18px) saturate(1.35);
+    }
     .extra {
       display: flex !important;
       gap: 1.75rem;
@@ -283,12 +303,26 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     .give {
       display: inline-flex !important;
       align-items: center;
-      min-height: 46px;
-      padding: 0 1.5rem;
+      align-self: stretch;
+      padding: 0 1.9rem 0 3rem;
+      clip-path: polygon(1.4rem 0, 100% 0, 100% 100%, 0 100%);
       font-weight: 700;
       color: var(--black);
       background: var(--white);
       text-decoration: none;
+    }
+    :global(.scrolled) .bar {
+      inset: 12px 0 auto;
+      border: 0;
+      background: none;
+    }
+    :global(.scrolled) .bar .in {
+      height: 100%;
+    }
+    :global(.scrolled) .bar .in::before {
+      background: rgb(255 255 255 / 0.86);
+      border-color: rgb(0 0 0 / 0.12);
+      box-shadow: 0 10px 30px rgb(0 0 0 / 0.14);
     }
     .give:hover {
       text-decoration: underline;
@@ -302,8 +336,8 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
       border-color: var(--accent);
     }
     :global(.scrolled) .give {
-      color: var(--on-accent);
-      background: var(--accent);
+      color: var(--white);
+      background: var(--black);
     }
     .tabs {
       display: none;

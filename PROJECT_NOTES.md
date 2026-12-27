@@ -131,12 +131,15 @@ Prayer, Contact.
   off in color. Both were redone from the originals he sent: wider crops so they are enlarged less, natural skin and
   clothing color, calmer stage light, light sharpening only. Don't tone photos of people blue again.
 - 2026-12-27, sixth round: the owner asked to explore a bright web orange in place of the blue. The colors are all in
-  `src/styles/global.css` (`--accent: #f45700`, `--on-accent`, `--accent-text`, `--tint`). Orange carries large words, bars
-  and buttons; words on orange are black, and small words are never orange, so everything stays readable. "Help shape it"
+  `src/styles/global.css` (`--accent: #f45700`, `--accent-text`, `--tint`). The
+  owner doesn't like orange buttons or black words on orange. So orange is for large words, lines and arrows, buttons are
+  black or white, and the one solid orange tile has large white words. Small words are never orange. "Help shape it"
   is black with orange details. If the owner prefers blue, revert the commit "Try orange as the accent color".
 - Same round: the lobby photo is cropped to the hug; pages end with clear space above the footer's slant, which has an
   accent line; Plan a Visit has a tile layout for "Good to know" and a cafe section with the logo and photo. The combined
   fifth Sunday note stays hidden until two weeks before (`FIFTH_SUNDAY_NOTICE_DAYS`), on every page that has it.
+- 2026-12-27: the desktop menu is a floating bar of blurred dark glass (white glass after scrolling), an idea from the
+  owner's other site. Square corners and the slanted Give end keep it in this site's style. Phones are unchanged.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files

@@ -122,8 +122,8 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   .choose {
     align-content: space-between;
     gap: 2rem;
-    background: var(--accent);
-    color: var(--on-accent);
+    background: var(--black);
+    color: var(--white);
   }
   .choose dl {
     display: grid;
@@ -132,7 +132,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   }
   .choose dl div {
     padding-top: 0.75rem;
-    border-top: 3px solid currentColor;
+    border-top: 3px solid var(--accent);
   }
   dt {
     font-weight: 600;
@@ -173,9 +173,14 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
     background: var(--tint);
     color: var(--black);
   }
+  /* Only large, bold words go on the accent color. */
   .ask {
-    background: var(--black);
+    background: var(--accent);
     color: var(--white);
+  }
+  .ask p {
+    font-size: 1.25rem;
+    font-weight: 700;
   }
   .phone {
     width: fit-content;

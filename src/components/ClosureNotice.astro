@@ -11,7 +11,7 @@ const list = closures.filter((c) => c.kind === kind);
 ---
 
 {list.map((c) => (
-  <p class="closure" data-closure={JSON.stringify(c)}>
+  <p class="closure note" data-closure={JSON.stringify(c)}>
     <strong>{spanish ? c.reasonSpanish : c.reason}</strong> {spanish ? backTextSpanish(c) : backText(c)}.
   </p>
 ))}
@@ -28,14 +28,7 @@ const list = closures.filter((c) => c.kind === kind);
 
 <style>
   .closure {
-    max-width: none;
-    margin: 0;
     padding: 0.85rem var(--notice-edge, 1.25rem);
     line-height: 1.4;
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .closure[hidden] {
-    display: none;
   }
 </style>

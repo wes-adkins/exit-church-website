@@ -9,7 +9,7 @@ const { spanish = false } = Astro.props;
 const time = site.combinedServiceTime;
 ---
 
-<p class="fifth" data-fifth-sunday={spanish ? 'es-US' : 'en-US'} hidden>
+<p class="fifth note" data-fifth-sunday={spanish ? 'es-US' : 'en-US'} hidden>
   <strong data-when></strong>{' '}
   {spanish
     ? `Celebramos un solo servicio todos juntos${time && `, a las ${time}`}.`
@@ -38,13 +38,7 @@ const time = site.combinedServiceTime;
 
 <style>
   .fifth {
-    max-width: none;
-    margin: 1.5rem 0 0;
+    margin-top: 1.5rem;
     padding: 1.1rem 1.25rem;
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .fifth[hidden] {
-    display: none;
   }
 </style>

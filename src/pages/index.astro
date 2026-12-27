@@ -195,7 +195,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .shape {
     background: var(--black);
     color: var(--white);
-    scroll-margin-top: 4rem;
+    scroll-margin-top: 5.5rem;
   }
   .shape .inner {
     max-width: var(--page);
@@ -253,11 +253,8 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .shape .idea {
     border: 0;
     margin-top: 1.25rem;
-    background: var(--accent);
-    color: var(--on-accent);
-  }
-  .shape .idea :global(.arrow) {
-    color: inherit;
+    background: var(--white);
+    color: var(--black);
   }
   .idea a {
     padding: 1.25rem !important;
