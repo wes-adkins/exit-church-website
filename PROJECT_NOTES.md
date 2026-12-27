@@ -107,6 +107,8 @@ Prayer, Contact.
   same preview.
 - 2026-12-27, from the owner: kids church is only during the 10:45 service, not the 9:00 (`kidsChurch` in
   `gatherings.json`). The privacy page is approved.
+- 2026-12-27: the cafe's logo is now greyscale, large, at the top of the cafe page, at the owner's request. The gold
+  original is in the shared files (`current-site/images/cafe-logo.jpg`).
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -115,7 +117,7 @@ Prayer, Contact.
 
 ## Design
 - Black and white, a soft denim blue for "help shape it", a pale blue and
-  one-tone blue photo for the cafe. No browns anywhere (only the cafe's own gold logo keeps its color).
+  one-tone blue photo for the cafe. No browns anywhere.
 - Headlines pair light and heavy type, like the "THE exit" logo. The slides wipe in at the angle of the logo mark.
 - Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.
 

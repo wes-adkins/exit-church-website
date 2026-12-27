@@ -14,8 +14,15 @@ import { timeRange } from '../lib/week';
   <div class="cafe">
     <Image class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables, a brick fireplace and a wall of clocks" widths={[640, 1150]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="inner">
-      <h1><span class="light">A late-night coffee shop</span> with purpose</h1>
-      <p class="lead">{home.cafeText}</p>
+      <div class="intro">
+        <div class="logo">
+          <Image src={cafeLogo} alt="Eleventh Hour Late Night Café logo" width={280} densities={[1, 2]} loading="eager" />
+        </div>
+        <div>
+          <h1><span class="light">A late-night coffee shop</span> with purpose</h1>
+          <p class="lead">{home.cafeText}</p>
+        </div>
+      </div>
       <ul class="nights">
         {cafeNights.map((n) => (
           <li>
@@ -26,12 +33,9 @@ import { timeRange } from '../lib/week';
         ))}
       </ul>
       <div class="find">
-        <Image src={cafeLogo} alt="Eleventh Hour Late Night Café logo" width={220} densities={[1, 2]} />
-        <div>
-          <h2>Find us</h2>
-          <p>We’re inside {site.name}, at {fullAddress}.</p>
-          <a class="button" href={directionsUrl}>Get directions</a>
-        </div>
+        <h2>Find us</h2>
+        <p>We’re inside {site.name}, at {fullAddress}.</p>
+        <a class="button" href={directionsUrl}>Get directions</a>
       </div>
     </div>
   </div>
@@ -88,14 +92,19 @@ import { timeRange } from '../lib/week';
     color: var(--blue);
   }
   .find {
-    margin-top: 3.5rem;
-    display: grid;
-    gap: 2rem;
-    align-items: center;
+    margin-top: 3rem;
   }
-  .find :global(img) {
+  /* The logo sits on a tab that climbs onto the photo, so it's in view as the page opens. */
+  .logo {
+    position: relative;
+    width: fit-content;
+    margin: -8.5rem 0 1.5rem;
+    padding: 1.25rem;
+    background: var(--night);
+  }
+  .logo :global(img) {
     display: block;
-    width: 220px;
+    width: 10.5rem;
     height: auto;
     mix-blend-mode: multiply;
   }
@@ -107,9 +116,20 @@ import { timeRange } from '../lib/week';
       grid-template-columns: 1fr 1fr;
       column-gap: 3rem;
     }
-    .find {
+  }
+  @media (min-width: 60rem) {
+    .intro {
+      display: grid;
       grid-template-columns: auto 1fr;
-      gap: 3rem;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .logo {
+      margin: -10.5rem 0 1.5rem;
+      padding: 2rem;
+    }
+    .logo :global(img) {
+      width: 17.5rem;
     }
   }
 </style>
