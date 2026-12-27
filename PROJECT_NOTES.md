@@ -97,6 +97,8 @@ Prayer, Contact.
   Slides change every 7 seconds; they can be swiped, picked by name or paused, picking one stops the rotation, and they
   don't move for people who ask for less motion. The cafe and lobby photos are toned blue-gray to sit with the stage photo.
   A Community Market slide can be added once there is a photo and hours.
+- 2026-12-27, fifth round: the bright blue was too harsh. The site's blue is now a softer denim (`--blue: #3b5b92`, with a
+  pale and a light partner), and the stage, cafe and lobby photos are toned down to match.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -104,7 +106,7 @@ Prayer, Contact.
   until the owner confirms both people are adults and happy to be shown. The two quote graphics aren't used.
 
 ## Design
-- Black and white, a blue from the stage lights for "help shape it", a pale blue and
+- Black and white, a soft denim blue for "help shape it", a pale blue and
   one-tone blue photo for the cafe. No browns anywhere (only the cafe's own gold logo keeps its color).
 - Headlines pair light and heavy type, like the "THE exit" logo. The slides wipe in at the angle of the logo mark.
 - Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.
