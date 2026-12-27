@@ -41,13 +41,17 @@ export function upcoming(
   off: Closure[] = closures,
 ): UpcomingDay[] {
   const today = churchToday(now);
+  const isClosed = (kind: string, date: CalendarDay) => {
+    const closure = closedOn(off, kind, date);
+    return closure !== undefined && !closure.unconfirmed;
+  };
   const result: UpcomingDay[] = [];
   for (let i = 0; i < length; i++) {
     const date = addDays(today, i);
     const weekday = DAYS[new Date(Date.UTC(date.year, date.month - 1, date.day)).getUTCDay()];
     const fifth = daysBetween(date, nextFifthSunday(date)) === 0;
     const items: (UpcomingItem & { start: string })[] = weekly
-      .filter((g) => g.day === weekday && !(fifth && g.kind === 'service') && (closedOn(off, g.kind, date)?.unconfirmed ?? true))
+      .filter((g) => g.day === weekday && !(fifth && g.kind === 'service') && !isClosed(g.kind, date))
       .map((g) => ({
         title: g.title,
         detail: closedOn(off, g.kind, date)?.reason ?? g.detail,
