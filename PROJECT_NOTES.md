@@ -127,6 +127,9 @@ Prayer, Contact.
   production branch `main`. The Worker's name must be `exit-church-website`. No domain is attached yet.
   Connected the same day, with the owner's yes to moving the site into `main`:
   https://exit-church-website.wesadk.workers.dev. The contact form still needs `RESEND_API_KEY` there.
+- 2026-12-27: the owner said the two service photos on the home page (Spanish worship, Pastor Janiel) looked fuzzy and
+  off in color. Both were redone from the originals he sent: wider crops so they are enlarged less, natural skin and
+  clothing color, calmer stage light, light sharpening only. Don't tone photos of people blue again.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
