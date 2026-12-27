@@ -1,9 +1,13 @@
 ---
-import { gatherings, site } from '../lib/content';
+import { gatherings, services, site } from '../lib/content';
 import { clockTime, DAYS, timeRange } from '../lib/week';
+import { Image } from 'astro:assets';
 import FifthSunday from './FifthSunday.astro';
+import spanishWorship from '../assets/spanish-worship.jpg';
+import teaching from '../assets/janiel-teaching.jpg';
 
-const days = DAYS.map((day) => ({ day, items: gatherings.weekly.filter((g) => g.day === day) })).filter(
+const others = gatherings.weekly.filter((g) => g.kind !== 'service');
+const days = DAYS.map((day) => ({ day, items: others.filter((g) => g.day === day) })).filter(
   (d) => d.items.length > 0,
 );
 const longDate = (date: string) =>
@@ -17,9 +21,28 @@ const longDate = (date: string) =>
 
 <section class="week" aria-labelledby="week-title">
   <h2 id="week-title"><span class="light">Every week at</span> {site.address.street}</h2>
+  <ul class="services">
+    {services.map((s) => (
+      <li data-slot={JSON.stringify({ day: s.day, start: s.start, end: s.end })} data-kind={s.kind}>
+        <Image
+          src={s.titleIsSpanish ? spanishWorship : teaching}
+          alt={s.titleIsSpanish ? 'Three singers leading worship on stage' : 'Pastor Janiel teaching from the stage'}
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 40rem) 45vw, 92vw"
+        />
+        <div class="card">
+          <span class="when">{s.day}</span>
+          <span class="time">{clockTime(s.start)}</span>
+          <span class="title" lang={s.titleIsSpanish ? 'es' : undefined}>{s.title}</span>
+          <span class="detail">{s.detail}</span>
+          <span class="status" data-status hidden></span>
+        </div>
+      </li>
+    ))}
+  </ul>
   <div class="days">
     {days.map(({ day, items }) => (
-      <div class:list={['day', items[0]?.kind]}>
+      <div class="day">
         <h3>{day}</h3>
         <ul>
           {items.map((g) => (
@@ -80,7 +103,7 @@ const longDate = (date: string) =>
   }
   .days {
     display: grid;
-    margin-top: 2.25rem;
+    margin-top: 2rem;
     border-top: 4px solid var(--black);
   }
   .day {
@@ -111,9 +134,37 @@ const longDate = (date: string) =>
     letter-spacing: -0.035em;
     line-height: 1.25;
   }
-  .day.service .time {
-    font-size: clamp(2.6rem, 3.6vw, 3.25rem);
-    line-height: 1.1;
+  .services {
+    margin-top: 2.25rem;
+    gap: 1.5rem;
+  }
+  .services li {
+    justify-items: stretch;
+  }
+  .services :global(img) {
+    display: block;
+    width: 100%;
+    height: clamp(15rem, 34vw, 26rem);
+    object-fit: cover;
+    object-position: 50% 28%;
+  }
+  .card {
+    display: grid;
+    justify-items: start;
+    align-content: start;
+    padding-top: 1rem;
+  }
+  .when {
+    font-weight: 700;
+  }
+  .services .time {
+    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    line-height: 1.05;
+  }
+  .services .title {
+    font-size: 1.35rem;
+    letter-spacing: -0.015em;
+    margin-top: 0.35rem;
   }
   .title {
     font-weight: 700;
@@ -150,13 +201,13 @@ const longDate = (date: string) =>
     letter-spacing: -0.02em;
   }
   @media (min-width: 40rem) {
-    .day.service ul {
+    .services {
       grid-template-columns: 1fr 1fr;
     }
   }
   @media (min-width: 60rem) {
     .days {
-      grid-template-columns: 2.5fr 1fr 1.2fr 1.2fr;
+      grid-template-columns: repeat(3, 1fr);
       column-gap: 2rem;
       border-bottom: 1px solid #b5b5b5;
       margin-bottom: 1.5rem;
@@ -165,7 +216,7 @@ const longDate = (date: string) =>
       border: 0;
       padding: 1.25rem 0 2rem;
     }
-    .day:not(.service) .time {
+    .day .time {
       margin-top: 0.5rem;
       line-height: 1.1;
       margin-bottom: 0.4rem;

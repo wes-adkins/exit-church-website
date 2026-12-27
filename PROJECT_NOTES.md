@@ -84,8 +84,14 @@ Prayer, Contact.
 - To confirm: Tuesday prayer service (7 to 8 p.m.) is weekly (the old calendar only showed one week); kids' care;
   cafe hours on New Year's Eve and New Year's Day.
 
+- 2026-12-27, second round of feedback: no brown background for the cafe (now cream), and the menu needs more
+  character. Three menu mockups went to the owner; **waiting for a choice**. Rough code is in the shared files (`menu-mockups/`).
+- Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
+  (`photos-cleaned/`). A child was cropped out of the teaching photo. The kids' ministry volunteers photo is **on hold**
+  until the owner confirms both people are adults and happy to be shown. The two quote graphics aren't used.
+
 ## Design
-- Black and white, a blue from the stage lights for "help shape it", amber and brown for the cafe.
+- Black and white, a blue from the stage lights for "help shape it", cream and copper for the cafe.
 - Headlines pair light and heavy type, like the "THE exit" logo. The hero's split diamond is the logo mark, with
   Sunday worship above and the late-night cafe below.
 - Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.

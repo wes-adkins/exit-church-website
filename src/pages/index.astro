@@ -5,6 +5,7 @@ import Arrow from '../components/Arrow.astro';
 import Diamond from '../components/Diamond.astro';
 import Week from '../components/Week.astro';
 import cafePhoto from '../assets/cafe.jpg';
+import crowdPhoto from '../assets/worship-crowd.jpg';
 import hugPhoto from '../assets/welcome-hug.jpg';
 import pastorsPhoto from '../assets/pastors.jpg';
 import { cafeNights, directionsUrl, emailAbout, home, services, site } from '../lib/content';
@@ -50,7 +51,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
       <h2 id="cafe-title"><span class="light">The</span> Eleventh Hour <span class="light">Cafe</span></h2>
       <p class="hours">{cafeDays}<br />{cafeHours}</p>
       <p>{home.cafeText}</p>
-      <a class="button amber" href="/eleventh-hour-cafe">Visit the cafe</a>
+      <a class="button copper" href="/eleventh-hour-cafe">Visit the cafe</a>
     </div>
   </section>
 
@@ -84,6 +85,13 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
       <div class="intro">
         <h2 id="shape-title"><span class="light">{home.shapeLight}</span> {home.shapeBold}</h2>
         <p>{home.shapeText}</p>
+        <Image
+          class="crowd"
+          src={crowdPhoto}
+          alt="People standing with hands raised during worship"
+          widths={[480, 800, 1200]}
+          sizes="(min-width: 60rem) 34rem, 92vw"
+        />
       </div>
       <ul>
         {home.shapeOptions.map((option) => (
@@ -183,8 +191,8 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
 
   .cafe {
     display: grid;
-    background: var(--night);
-    color: #fff4e3;
+    background: var(--cream);
+    color: var(--espresso);
   }
   .cafe .photo {
     height: 100%;
@@ -200,20 +208,20 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.03em;
-    color: var(--amber);
+    color: var(--copper);
   }
   .cafe p {
     margin: 0 0 1.75rem;
     max-width: 44ch;
   }
-  .amber {
-    border-color: var(--amber);
-    background: var(--amber);
-    color: var(--night);
+  .copper {
+    border-color: var(--copper);
+    background: var(--copper);
+    color: var(--white);
   }
-  .amber:hover {
+  .copper:hover {
     background: transparent;
-    color: var(--amber);
+    color: var(--copper);
   }
 
   .local {
@@ -275,6 +283,12 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .shape p {
     margin: 1.4rem 0 0;
     max-width: 44ch;
+  }
+  .crowd {
+    display: block;
+    width: 100%;
+    height: auto;
+    margin-top: 2.25rem;
   }
   .shape ul {
     list-style: none;
