@@ -35,7 +35,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
       <h2 id="cafe-title"><span class="light">The</span> Eleventh Hour <span class="light">Cafe</span></h2>
       <p class="hours">{cafeDays}<br />{cafeHours}</p>
       <p>{home.cafeText}</p>
-      <a class="button copper" href="/eleventh-hour-cafe">Visit the cafe</a>
+      <a class="button" href="/eleventh-hour-cafe">Visit the cafe</a>
     </div>
   </section>
 
@@ -123,8 +123,8 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
 
   .cafe {
     display: grid;
-    background: var(--cream);
-    color: var(--espresso);
+    background: var(--night);
+    color: var(--black);
   }
   .cafe .photo {
     height: 100%;
@@ -140,7 +140,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.03em;
-    color: var(--copper);
+    color: var(--blue);
   }
   .cafe p {
     margin: 0 0 1.75rem;
@@ -175,7 +175,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .market .status {
     margin: 0 0 0.4rem;
     font-weight: 700;
-    color: var(--amber);
+    color: var(--glow);
   }
   .also {
     display: flex;

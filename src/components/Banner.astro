@@ -29,13 +29,13 @@ const headline = home.headlineLight;
     </div>
   </section>
   <section class="side cafe" aria-labelledby="banner-cafe">
-    <Image class="photo" src={cafe} alt="Inside the cafe, with warm light, small tables and a wall of clocks" widths={[640, 1150]} sizes="(min-width: 72rem) 50vw, 100vw" loading="eager" />
+    <Image class="photo" src={cafe} alt="Inside the cafe, with small tables, soft curtains and a wall of clocks" widths={[640, 1150]} sizes="(min-width: 72rem) 50vw, 100vw" loading="eager" />
     <div class="band">
       <div>
         <h2 id="banner-cafe">Eleventh Hour Cafe</h2>
         <p>{nights}<br />{hours}</p>
       </div>
-      <a class="button copper" href="/eleventh-hour-cafe">See the cafe</a>
+      <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
     </div>
   </section>
 </div>
@@ -105,8 +105,8 @@ const headline = home.headlineLight;
     color: var(--black);
   }
   .cafe .band {
-    background: var(--cream);
-    color: var(--espresso);
+    background: var(--night);
+    color: var(--black);
   }
   h2 {
     font-size: clamp(1.7rem, 2.3vw, 2.1rem);
@@ -120,7 +120,7 @@ const headline = home.headlineLight;
     font-size: 1.15rem;
     line-height: 1.35;
     font-weight: 600;
-    color: var(--copper);
+    color: var(--blue);
   }
 
   @media (max-width: 71.99rem) {

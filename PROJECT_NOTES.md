@@ -88,6 +88,9 @@ Prayer, Contact.
   character. After several mockups the owner chose a **full-height split banner**: Sunday worship on one side, the cafe
   on the other, cut at the logo's angle, with the menu on top of the photos. The bottom row has one thing per side
   (visit and cafe), and **the two services and their languages must stand out**.
+- 2026-12-27, third round: the owner doesn't like brown accents and wants the cafe photo closer to the site's colors.
+  Cream and copper are gone; `cafe.jpg` is now a one-tone blue-gray edit (full-color original kept in the shared files,
+  `photos-cleaned/cafe-original-color.jpg`).
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files
@@ -95,7 +98,8 @@ Prayer, Contact.
   until the owner confirms both people are adults and happy to be shown. The two quote graphics aren't used.
 
 ## Design
-- Black and white, a blue from the stage lights for "help shape it", cream and copper for the cafe.
+- Black and white, a blue from the stage lights for "help shape it", a pale blue and
+  one-tone blue photo for the cafe. No browns anywhere (only the cafe's own gold logo keeps its color).
 - Headlines pair light and heavy type, like the "THE exit" logo. The banner's angled cut comes from the logo mark.
 - Other churches' sites nearby rarely show a local purpose or invite ideas, so this site leads with both.
 

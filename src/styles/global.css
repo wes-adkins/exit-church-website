@@ -4,10 +4,8 @@
   --mist: #ebebeb;
   --ink: #1c1c1c;
   --blue: #1b35e0;
-  --cream: #fdf3e1;
-  --espresso: #2b1a0e;
-  --copper: #9a4a0c;
-  --amber: #f3b65a;
+  --night: #e8ebfb;
+  --glow: #aebaff;
   --line-dark: #3d3d3d;
   --page: 78rem;
   --wide: 88rem;
@@ -100,15 +98,6 @@ main:focus {
 .button.outline:hover {
   background: var(--white);
   color: var(--black);
-}
-
-.button.copper {
-  border-color: var(--copper);
-  background: var(--copper);
-}
-.button.copper:hover {
-  background: transparent;
-  color: var(--copper);
 }
 
 .skip {

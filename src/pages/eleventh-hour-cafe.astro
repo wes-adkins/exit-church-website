@@ -30,7 +30,7 @@ import { timeRange } from '../lib/week';
         <div>
           <h2>Find us</h2>
           <p>We’re inside {site.name}, at {fullAddress}.</p>
-          <a class="button copper" href={directionsUrl}>Get directions</a>
+          <a class="button" href={directionsUrl}>Get directions</a>
         </div>
       </div>
     </div>
@@ -39,8 +39,8 @@ import { timeRange } from '../lib/week';
 
 <style>
   .cafe {
-    background: var(--cream);
-    color: var(--espresso);
+    background: var(--night);
+    color: var(--black);
   }
   .photo {
     display: block;
@@ -70,12 +70,12 @@ import { timeRange } from '../lib/week';
     margin: 0;
     padding: 0;
     display: grid;
-    border-top: 3px solid var(--copper);
+    border-top: 3px solid var(--blue);
   }
   .nights li {
     display: grid;
     padding: 1.5rem 0;
-    border-bottom: 1px solid #dcc49f;
+    border-bottom: 1px solid #b3bbe6;
   }
   h2 {
     font-size: 1.5rem;
@@ -85,7 +85,7 @@ import { timeRange } from '../lib/week';
     font-weight: 800;
     line-height: 1.2;
     letter-spacing: -0.04em;
-    color: var(--copper);
+    color: var(--blue);
   }
   .find {
     margin-top: 3.5rem;
