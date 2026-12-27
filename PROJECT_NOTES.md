@@ -18,7 +18,7 @@ version links to pages in our own church management system (CRM), which is a sep
 
 ## Current site, as read on 2026-12-27 (text, look and images)
 Confirmed: built on Nucleus. To be checked with the owner before anything is relied on.
-- Name shown: The Exit Church. Sundays 10:30 a.m. Midweek Bible study Wednesdays 6:30 p.m.
+- Name shown: The Exit Church. Sundays 10:30 a.m. (out of date, see Decisions). Midweek Bible study Wednesdays 6:30 p.m.
 - 2415 Delaware Street, Anderson, Indiana 46016. Phone 317-516-7692. Email theexit.indy@gmail.com
 - Facebook: facebook.com/exitchurch765. Instagram: instagram.com/the_exit_church
 - Page addresses to redirect: `/`, `/about-us`, `/calendar`, `/staff-leaders`, `/next-steps`
@@ -61,6 +61,15 @@ Prayer, Contact.
 ## Decisions
 - 2026-12-27: this repository stays public, so nothing about how the CRM works goes in it. Those notes are in the
   project's shared files (`notes/CRM-CONNECTION.md`).
+
+- 2026-12-27, from the owner. These replace what the current site says:
+  - Address confirmed: 2415 Delaware Street.
+  - Sundays: 9:00 a.m. Spanish-language service; 10:45 a.m. bilingual service (teaching in English, worship in both
+    languages). Every fifth Sunday is one combined service, time not known yet. 2027: Jan 31, May 30, Aug 29, Oct 31.
+  - Give button goes to Church Center for now.
+  - A volunteer updates the site as needed. The CRM may supply sermons and other changing content later.
+- 2026-12-27: plan sent to the owner, **waiting for their OK** (Astro on Cloudflare, Pages CMS for editing, $0 a
+  month, eight pages including a Spanish one). Don't build before the OK.
 
 ## Built so far
 (nothing yet)
