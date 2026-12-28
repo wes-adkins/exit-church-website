@@ -112,6 +112,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   }
   .tiles {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
     margin-top: 2.25rem;
   }
@@ -151,11 +152,10 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   }
   dd {
     margin: 0;
-    font-size: clamp(2.75rem, 5vw, 4rem);
+    font-size: clamp(min(2.75rem, 13.75vw), 4.7vw, 4rem);
     font-weight: 800;
     letter-spacing: -0.05em;
     line-height: 1.1;
-    white-space: nowrap;
   }
   .wear {
     min-height: 20rem;
@@ -197,7 +197,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   .phone {
     width: fit-content;
     margin-top: 0.4rem;
-    font-size: clamp(2rem, 3.6vw, 2.9rem);
+    font-size: clamp(min(2rem, 10vw), 3.6vw, 2.9rem);
     font-weight: 300;
     letter-spacing: -0.045em;
     line-height: 1.2;
@@ -244,7 +244,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   }
   @media (min-width: 45rem) {
     .choose dl {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: auto auto;
     }
     .tiles {
       grid-template-columns: 1fr 1fr;

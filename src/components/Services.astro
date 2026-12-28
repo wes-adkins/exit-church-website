@@ -1,5 +1,6 @@
 ---
 // The two Sunday services, large, with their languages.
+import Languages from './Languages.astro';
 import { services } from '../lib/content';
 import { clockTime } from '../lib/week';
 
@@ -18,7 +19,7 @@ const inSpanish = (s: (typeof services)[number]) =>
   {services.map((s) => (
     <li>
       <span class="time">{clockTime(s.start)}</span>
-      <span class="languages">{s.languages}</span>
+      <span class="languages"><Languages text={s.languages} /></span>
       <span>{spanish ? inSpanish(s) : s.detail}</span>
       {s.kidsChurch && <span class="kids">{spanish ? 'Hay iglesia para niños.' : 'Kids church available.'}</span>}
     </li>

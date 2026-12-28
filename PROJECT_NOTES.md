@@ -179,6 +179,20 @@ Prayer, Contact.
   - **At launch:** add the site to Google Search Console and Bing Webmaster Tools and send them the sitemap; make sure the
     Google Business Profiles for the church and the cafe match the site; if the domain moves to Cloudflare, check that its
     AI bot settings allow search and assistants.
+- 2026-12-28, accessibility check against WCAG 2.2 AA, at the owner's request. No brand colors changed (only the shading over the cafe and
+  Get involved slides is darker on phones and tablets): the orange already passes for
+  large or bold words, lines and arrows. Keep it that way (see the comments in `global.css`).
+  - The keyboard outline is a black ring between two white ones (`:focus-visible` in `global.css`), so it shows on any
+    background. Anything with a slanted `clip-path` cuts the ring off, so put it on something inside, as Give and the ministry
+    panels do.
+  - `scroll-padding` in `global.css` keeps focused items and link targets clear of the menu and the phone buttons. Don't add
+    `scroll-margin-top` on top of it.
+  - The contact form names what to fix under the field itself (`fix` in `ContactForm.astro`).
+  - Use `Languages.astro` for a service's languages. The menu and footer are marked as English, so screen readers read them
+    properly on the Spanish page. If they're translated, change their `lang` too.
+  - Big words use `min(…rem, …vw)` as their smallest size, and times can wrap, so enlarged text stays on the screen.
+  - **Still needs a person:** VoiceOver on an iPhone and NVDA or TalkBack, a fluent Spanish reader (the form's new Spanish
+    error messages too), Safari, and the pages on other sites (Church Center, prayer and group pages).
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files

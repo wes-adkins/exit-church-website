@@ -2,6 +2,7 @@
 import { cafe, sundayServices } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
+import Languages from '../components/Languages.astro';
 import ContactForm from '../components/ContactForm.astro';
 import { cafeNights, directionsUrl, phoneLink, services, site } from '../lib/content';
 import { links } from '../lib/links';
@@ -30,7 +31,7 @@ const { street, city, state, zip } = site.address;
     <div class="when">
       <div>
         <h2>Find us on Sundays</h2>
-        <ul>{services.map((s) => <li><strong>{clockTime(s.start)}</strong> {s.languages}</li>)}</ul>
+        <ul>{services.map((s) => <li><strong>{clockTime(s.start)}</strong> <Languages text={s.languages} /></li>)}</ul>
       </div>
       <div>
         <h2>Or at the cafe</h2>

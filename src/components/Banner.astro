@@ -4,6 +4,7 @@ import Photo from './Photo.astro';
 import worship from '../assets/banner-worship.jpg';
 import cafe from '../assets/banner-cafe.jpg';
 import hug from '../assets/banner-hug.jpg';
+import Languages from './Languages.astro';
 import { cafeNights, home, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -64,7 +65,7 @@ const { slides } = home;
       {services.map((s) => (
         <li>
           <span class="time">{clockTime(s.start)}</span>
-          <span class="languages">{s.languages}</span>
+          <span class="languages"><Languages text={s.languages} /></span>
           <span class="detail">{s.detail}</span>
         </li>
       ))}
@@ -202,6 +203,15 @@ const { slides } = home;
       linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.35) 22%, transparent 40%),
       linear-gradient(to top, rgb(0 0 0 / 0.94) 0, rgb(0 0 0 / 0.76) 42%, transparent 72%);
   }
+  /* These photos are bright behind the words on phones and tablets, so their shading climbs higher. */
+  @media (max-width: 71.99rem) {
+    .slide.cafe::after,
+    .slide.hug::after {
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.35) 22%, transparent 40%),
+        linear-gradient(to top, rgb(0 0 0 / 0.94) 0, rgb(0 0 0 / 0.78) 45%, rgb(0 0 0 / 0.5) 76%, transparent 96%);
+    }
+  }
   .words {
     position: absolute;
     z-index: 1;
@@ -210,10 +220,16 @@ const { slides } = home;
     bottom: 5rem;
   }
   .headline {
-    font-size: clamp(2.3rem, 11.4vw, 4.5rem);
+    font-size: clamp(min(2.3rem, 11.5vw), 11.4vw, 4.5rem);
     line-height: 0.98;
     letter-spacing: -0.045em;
     font-weight: 800;
+  }
+  /* On short tablets and phones held sideways, bigger words would climb over the logo. */
+  @media (min-width: 40rem) and (max-width: 71.99rem) and (max-height: 60rem) {
+    .headline {
+      font-size: 3rem;
+    }
   }
   .headline .light {
     display: block;
@@ -248,6 +264,7 @@ const { slides } = home;
     background: none;
     color: var(--white);
     font: inherit;
+    font-size: min(1.125rem, 5vw);
     font-weight: 600;
     cursor: pointer;
   }
@@ -255,7 +272,7 @@ const { slides } = home;
     position: relative;
     flex: 1 1 auto;
     text-align: left;
-    white-space: nowrap;
+    line-height: 1.2;
   }
   .line {
     position: absolute;
@@ -277,7 +294,8 @@ const { slides } = home;
   .pause {
     display: grid;
     place-items: center;
-    min-width: 2.75rem;
+    flex: none;
+    width: 44px;
   }
   .to-play,
   .paused .to-pause {
@@ -312,7 +330,9 @@ const { slides } = home;
     margin: 0 0 0.4rem;
     padding: 0;
     display: grid;
-    grid-template-columns: repeat(2, minmax(0, 19rem));
+    /* Side by side, or stacked when someone has made their text larger. */
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+    max-width: 42rem;
     gap: clamp(0.75rem, 3vw, 4rem);
   }
   li {
@@ -325,7 +345,6 @@ const { slides } = home;
     font-weight: 800;
     letter-spacing: -0.05em;
     line-height: 1.05;
-    white-space: nowrap;
   }
   .languages {
     margin: 0.2rem 0 0.25rem;
@@ -333,7 +352,6 @@ const { slides } = home;
     font-weight: 700;
     letter-spacing: -0.025em;
     color: var(--accent-text);
-    white-space: nowrap;
   }
   .detail {
     max-width: 19ch;
@@ -487,6 +505,7 @@ const { slides } = home;
     }
     ul {
       grid-template-columns: repeat(2, auto);
+      max-width: none;
       justify-content: start;
       margin: 0;
       gap: clamp(2.5rem, 4vw, 4.5rem);

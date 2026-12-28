@@ -158,6 +158,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   }
   .local {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
   }
   .local .words {
     padding: 4rem var(--gutter) 3rem;
@@ -204,7 +205,6 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   .shape {
     background: var(--black);
     color: var(--white);
-    scroll-margin-top: 5.5rem;
   }
   .shape .inner {
     max-width: var(--page);

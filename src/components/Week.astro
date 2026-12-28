@@ -1,6 +1,7 @@
 ---
 import { gatherings, ministries, nextMeeting, services, site } from '../lib/content';
 import { clockTime, DAYS, timeRange } from '../lib/week';
+import Languages from './Languages.astro';
 import Photo from './Photo.astro';
 import FifthSunday from './FifthSunday.astro';
 import spanishWorship from '../assets/spanish-worship.jpg';
@@ -36,7 +37,7 @@ const longDate = (date: string) =>
         <div class="card">
           <span class="when">{s.day}</span>
           <span class="time">{clockTime(s.start)}</span>
-          <span class="title">{s.languages}</span>
+          <span class="title"><Languages text={s.languages} /></span>
           <span class="detail">{s.detail}</span>
           {s.kidsChurch && <span class="kids">Kids church available.</span>}
           <span class="status" data-status hidden></span>
@@ -126,6 +127,7 @@ const longDate = (date: string) =>
     margin: 0;
     padding: 0;
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1.25rem;
   }
   li {
@@ -165,7 +167,7 @@ const longDate = (date: string) =>
     font-weight: 700;
   }
   .services .time {
-    font-size: clamp(2.75rem, 5vw, 4.25rem);
+    font-size: clamp(min(2.75rem, 13.75vw), 5vw, 4.25rem);
     line-height: 1.05;
   }
   .services .title {

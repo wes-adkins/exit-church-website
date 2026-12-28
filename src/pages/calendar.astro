@@ -6,7 +6,7 @@ import FifthSunday from '../components/FifthSunday.astro';
 import { gatherings, site } from '../lib/content';
 import { clockTime, DAYS, timeRange } from '../lib/week';
 
-const weekly = gatherings.weekly.map(({ title, kind, day, start, end, detail }) => ({ title, kind, day, start, end, detail }));
+const weekly = gatherings.weekly.map(({ title, titleIsSpanish, kind, day, start, end, detail }) => ({ title, titleIsSpanish, kind, day, start, end, detail }));
 const data = { weekly, special: gatherings.special, combined: site.combinedServiceTime };
 const days = DAYS.map((day) => ({ day, items: weekly.filter((g) => g.day === day) })).filter((d) => d.items.length > 0);
 ---
@@ -30,7 +30,7 @@ const days = DAYS.map((day) => ({ day, items: weekly.filter((g) => g.day === day
             {items.map((g) => (
               <li>
                 <span class="time">{g.end ? timeRange(g.start, g.end) : clockTime(g.start)}</span>
-                <strong>{g.title}</strong>
+                <strong lang={g.titleIsSpanish ? 'es' : undefined}>{g.title}</strong>
                 <span class="detail">{g.detail}</span>
               </li>
             ))}
@@ -75,6 +75,7 @@ const days = DAYS.map((day) => ({ day, items: weekly.filter((g) => g.day === day
         a.href = document.querySelector<HTMLAnchorElement>('footer a[href*="eleventh-hour-cafe"]')?.getAttribute('href') ?? '';
         title.append(a);
       } else title.textContent = item.title;
+      if (item.titleIsSpanish) title.lang = 'es';
       li.append(el('span', item.time, 'time'), title, el('span', item.detail, 'detail'));
       return li;
     };

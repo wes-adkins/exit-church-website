@@ -12,39 +12,45 @@ const t = spanish
   ? {
       name: 'Tu nombre', email: 'Tu correo electrónico', phone: 'Tu teléfono (opcional)', topic: '¿De qué se trata?', message: 'Tu mensaje', send: 'Enviar mensaje',
       sending: 'Enviando…', sent: 'Gracias. Recibimos tu mensaje y te responderemos pronto.',
-      failed: `No se pudo enviar tu mensaje. Inténtalo otra vez o llama al ${site.phone}.`, check: 'Revisa este campo e inténtalo otra vez.',
+      failed: `No se pudo enviar tu mensaje. Inténtalo otra vez o llama al ${site.phone}.`, fix: {
+        name: 'Escribe tu nombre.', email: 'Escribe un correo electrónico completo, como nombre@example.com.', phone: 'Revisa tu número de teléfono.',
+        topic: 'Elige una opción de la lista.', message: 'Escribe tu mensaje.',
+      },
       busy: 'Espera un minuto e inténtalo otra vez.', leave: 'Deja este campo vacío',
     }
   : {
       name: 'Your name', email: 'Your email', phone: 'Your phone (optional)', topic: 'What’s this about?', message: 'Your message', send: 'Send message',
       sending: 'Sending…', sent: 'Thank you. We have your message and we’ll get back to you soon.',
-      failed: `Your message didn’t go through. Please try again, or call ${site.phone}.`, check: 'Please check this and try again.',
+      failed: `Your message didn’t go through. Please try again, or call ${site.phone}.`, fix: {
+        name: 'Enter your name.', email: 'Enter a full email address, like name@example.com.', phone: 'Check your phone number.',
+        topic: 'Choose one from the list.', message: 'Enter your message.',
+      },
       busy: 'Please wait a minute and try again.', leave: 'Leave this empty',
     };
 ---
 
-<form id={id} action="/api/contact" method="post" data-contact data-sending={t.sending} data-sent={t.sent} data-failed={t.failed} data-check={t.check} data-busy={t.busy}>
+<form id={id} action="/api/contact" method="post" data-contact data-sending={t.sending} data-sent={t.sent} data-failed={t.failed} data-busy={t.busy}>
   <div class="field">
     <label for={`${id}-name`}>{t.name}</label>
-    <input id={`${id}-name`} name="name" autocomplete="name" maxlength={limits.name} required />
+    <input id={`${id}-name`} name="name" autocomplete="name" maxlength={limits.name} data-fix={t.fix.name} required />
   </div>
   <div class="field">
     <label for={`${id}-email`}>{t.email}</label>
-    <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength={limits.email} required />
+    <input id={`${id}-email`} name="email" type="email" autocomplete="email" maxlength={limits.email} data-fix={t.fix.email} required />
   </div>
   <div class="field">
     <label for={`${id}-phone`}>{t.phone}</label>
-    <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" maxlength={limits.phone} />
+    <input id={`${id}-phone`} name="phone" type="tel" autocomplete="tel" maxlength={limits.phone} data-fix={t.fix.phone} />
   </div>
   <div class="field">
     <label for={`${id}-topic`}>{t.topic}</label>
-    <select id={`${id}-topic`} name="topic">
+    <select id={`${id}-topic`} name="topic" data-fix={t.fix.topic}>
       {Object.entries(topics).map(([key, label]) => <option value={key}>{spanish ? label.es : label.en}</option>)}
     </select>
   </div>
   <div class="field wide">
     <label for={`${id}-text`}>{t.message}</label>
-    <textarea id={`${id}-text`} name="message" rows="6" maxlength={limits.message} required></textarea>
+    <textarea id={`${id}-text`} name="message" rows="6" maxlength={limits.message} data-fix={t.fix.message} required></textarea>
   </div>
   <div class="trap" aria-hidden="true">
     <label for={`${id}-website`}>{t.leave}</label>
@@ -70,10 +76,37 @@ const t = spanish
     const about = wanted.get('about');
     if (about && !message.value) message.value = `${about.slice(0, 200)}\n\n`;
 
+    // Says what to fix under the field itself, tied to it so screen readers read it out with the field.
+    const clearProblem = (field: Element) => {
+      field.removeAttribute('aria-invalid');
+      field.removeAttribute('aria-describedby');
+      document.getElementById(`${field.id}-problem`)?.remove();
+    };
+    const showProblem = (field: HTMLElement) => {
+      clearProblem(field);
+      const note = document.createElement('p');
+      note.id = `${field.id}-problem`;
+      note.className = 'problem';
+      note.textContent = field.dataset.fix ?? '';
+      field.after(note);
+      field.setAttribute('aria-invalid', 'true');
+      field.setAttribute('aria-describedby', note.id);
+      field.focus();
+    };
+    form.addEventListener('input', (event) => clearProblem(event.target as Element));
+
+    let sending = false;
+    const setSending = (on: boolean) => {
+      sending = on;
+      // Not "disabled", which would drop the keyboard's place on the page.
+      button.setAttribute('aria-disabled', String(on));
+    };
+
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
-      if (button.disabled) return;
-      button.disabled = true;
+      if (sending) return;
+      setSending(true);
+      form.querySelectorAll('[aria-invalid]').forEach(clearProblem);
       status.classList.remove('failed');
       status.textContent = words.sending ?? '';
       let result: { ok: boolean; problem?: string } = { ok: false };
@@ -83,7 +116,7 @@ const t = spanish
       } catch {
         // Offline, or the answer wasn't readable. The words below say it didn't send, and nothing typed is lost.
       }
-      button.disabled = false;
+      setSending(false);
       if (result.ok) {
         form.reset();
         status.textContent = words.sent ?? '';
@@ -93,8 +126,8 @@ const t = spanish
       status.classList.add('failed');
       const field = result.problem ? form.elements.namedItem(result.problem) : null;
       if (field instanceof HTMLElement) {
-        status.textContent = words.check ?? '';
-        field.focus();
+        status.textContent = '';
+        showProblem(field);
       } else {
         status.textContent = (result.problem === 'busy' ? words.busy : words.failed) ?? '';
         button.focus();
@@ -108,7 +141,6 @@ const t = spanish
     display: grid;
     gap: 1.25rem 2rem;
     max-width: 52rem;
-    scroll-margin-top: 6rem;
   }
   .field {
     display: grid;
@@ -147,6 +179,7 @@ const t = spanish
     border-color: var(--accent);
     outline: 3px solid var(--accent);
     outline-offset: 0;
+    box-shadow: none;
   }
   .trap {
     position: absolute;
@@ -154,7 +187,6 @@ const t = spanish
   }
   .send {
     display: grid;
-    gap: 1rem;
     justify-items: start;
   }
   .button {
@@ -162,19 +194,25 @@ const t = spanish
     font-weight: 700;
     cursor: pointer;
   }
-  .button:disabled {
+  .button[aria-disabled='true'] {
     opacity: 0.6;
   }
+  /* Never hidden, even while it's empty: some screen readers miss words added to something that was hidden. */
   [data-status] {
-    margin: 0;
+    margin: 1rem 0 0;
     font-weight: 600;
     color: var(--accent-text);
   }
-  [data-status]:empty {
-    display: none;
-  }
-  .failed {
+  .failed,
+  .field :global(.problem) {
     color: #a11717;
+  }
+  .field :global(.problem) {
+    margin: 0;
+    font-weight: 600;
+  }
+  [aria-invalid='true'] {
+    border-color: #a11717;
   }
   @media (min-width: 45rem) {
     form {
