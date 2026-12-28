@@ -16,7 +16,7 @@
   },
   // At most five messages a minute from one visitor.
   "ratelimits": [{ "name": "CONTACT_LIMIT", "namespace_id": "20261227", "simple": { "limit": 5, "period": 60 } }],
-  // Lets Cloudflare build a private-link preview of a change before it goes into main. Empty on purpose: previews have no
+  // Lets Cloudflare build a preview of a change, at its own unlisted address, before it goes into main. Empty on purpose: previews have no
   // email address or key, so their contact form can't send real mail.
   "previews": {}
   // Also needed: the secret RESEND_API_KEY, set in Cloudflare and never in this file.
