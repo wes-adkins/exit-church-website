@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { handleContact, type Env } from '../worker/index.ts';
+import { handleContact, visitorKey, type Env } from '../worker/index.ts';
 
 const env: Env = {
   ASSETS: { fetch: async () => new Response('page') },
@@ -69,4 +69,47 @@ test('never claims to have sent a message that didn’t go', async () => {
 test('without JavaScript, goes to a thank-you page', async () => {
   const { response } = await post(good, { headers: { Accept: 'text/html' } });
   assert.deepEqual([response.status, response.headers.get('Location')], [303, '/message-sent']);
+});
+
+test('hidden characters can’t disguise a name', async () => {
+  const { sent } = await post({ ...good, name: 'Ana\u202e Cruz\0' });
+  assert.equal(sent[0]?.body.subject, 'I’m planning a visit: Ana Cruz');
+});
+
+test('stops reading a message that is far too big', async () => {
+  let chunks = 0;
+  const endless = new ReadableStream({
+    pull(controller) {
+      chunks++;
+      controller.enqueue(new Uint8Array(10_000));
+    },
+  });
+  const request = new Request('https://church.example/api/contact', {
+    method: 'POST', headers: { Origin: 'https://church.example', Accept: 'application/json' }, body: endless, duplex: 'half',
+  } as RequestInit);
+  assert.equal((await handleContact(request, env)).status, 413);
+  assert.ok(chunks < 10);
+});
+
+test('counts one connection as one visitor', () => {
+  assert.equal(visitorKey('203.0.113.7'), '203.0.113.7');
+  assert.equal(visitorKey('2001:db8:1:2:3:4:5:6'), '2001:db8:1:2');
+  assert.equal(visitorKey('2001:db8:1:2::9'), visitorKey('2001:0db8:1:2:ffff::1'));
+  assert.equal(visitorKey('2001:db8::1'), '2001:db8:0:0');
+  assert.notEqual(visitorKey('2001:db8:1:2::1'), visitorKey('2001:db8:1:3::1'));
+});
+
+test('every answer carries the security headers', async () => {
+  const answers = [
+    (await post(good)).response,
+    (await post(good, { headers: { Accept: 'text/html' } })).response,
+    (await post({ ...good, name: '' }, { headers: { Accept: 'text/html' } })).response,
+    await handleContact(new Request('https://church.example/api/contact'), env),
+  ];
+  assert.deepEqual(answers.map((a) => a.status), [200, 303, 400, 405]);
+  for (const { headers } of answers) {
+    assert.equal(headers.get('X-Content-Type-Options'), 'nosniff');
+    assert.equal(headers.get('Cache-Control'), 'no-store');
+    assert.match(headers.get('Content-Security-Policy') ?? '', /frame-ancestors 'none'/);
+  }
 });
