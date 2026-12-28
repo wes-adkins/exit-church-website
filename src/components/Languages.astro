@@ -1,0 +1,9 @@
+---
+// The languages of a service, such as "English + Español". Marks the Spanish so screen readers say it properly.
+interface Props {
+  text: string;
+}
+const parts = Astro.props.text.split(/(Español|English)/);
+---
+
+{parts.map((part) => (part === 'Español' ? <span lang="es">{part}</span> : part === 'English' ? <span lang="en">{part}</span> : part))}

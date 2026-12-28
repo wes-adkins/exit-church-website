@@ -4,6 +4,7 @@ import { clockTime, DAYS, timeRange } from './week.ts';
 
 export interface WeeklyItem {
   title: string;
+  titleIsSpanish?: boolean;
   kind: string;
   day: string;
   start: string;
@@ -19,6 +20,7 @@ export interface SpecialItem {
 }
 export interface UpcomingItem {
   title: string;
+  titleIsSpanish?: boolean;
   time: string;
   detail: string;
   kind: string;
@@ -54,6 +56,7 @@ export function upcoming(
       .filter((g) => g.day === weekday && !(fifth && g.kind === 'service') && !isClosed(g.kind, date))
       .map((g) => ({
         title: g.title,
+        ...(g.titleIsSpanish && { titleIsSpanish: true }),
         detail: closedOn(off, g.kind, date)?.reason ?? g.detail,
         kind: g.kind,
         start: g.start,

@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import logo from '../assets/logo-wide-white.png';
 import mark from '../assets/logo-mark.png';
+import Languages from './Languages.astro';
 import { extraNav, links, nav } from '../lib/links';
 import { cafeNights, directionsUrl, phoneLink, services, site } from '../lib/content';
 import { clockTime, timeRange } from '../lib/week';
@@ -9,7 +10,7 @@ import { clockTime, timeRange } from '../lib/week';
 const { street, city, state, zip } = site.address;
 ---
 
-<footer>
+<footer lang="en">
   <Image class="mark" src={mark} alt="" width={900} loading="lazy" />
   <div class="inner">
     <div class="invite">
@@ -44,7 +45,7 @@ const { street, city, state, zip } = site.address;
         <ul>
           <li data-back hidden></li>
           {services.map((s) => (
-            <li><strong>{clockTime(s.start)}</strong> {s.languages}</li>
+            <li><strong>{clockTime(s.start)}</strong> <Languages text={s.languages} /></li>
           ))}
         </ul>
         <h3>Eleventh Hour Cafe</h3>
@@ -131,7 +132,7 @@ const { street, city, state, zip } = site.address;
     padding-bottom: 3rem;
   }
   .invite h2 {
-    font-size: clamp(3.25rem, 10vw, 6.5rem);
+    font-size: clamp(min(3.25rem, 16.25vw), 10vw, 6.5rem);
     line-height: 0.95;
     letter-spacing: -0.05em;
     font-weight: 800;
@@ -144,6 +145,7 @@ const { street, city, state, zip } = site.address;
   }
   .columns {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 2.75rem 4rem;
     padding: 2.75rem 0;
     border-top: 1px solid rgb(255 255 255 / 0.28);
@@ -151,6 +153,7 @@ const { street, city, state, zip } = site.address;
   .logo {
     display: block;
     width: fit-content;
+    max-width: 100%;
     margin-bottom: 1.5rem;
   }
   .logo :global(img) {

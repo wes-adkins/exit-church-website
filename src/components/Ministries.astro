@@ -78,6 +78,10 @@ const shortDate = (date: string) =>
     height: auto;
     opacity: 0.12;
   }
+  /* Fainter on the accent color, so the white words over it stay readable. */
+  .panel:nth-child(even) > :global(.mark) {
+    opacity: 0.06;
+  }
   .who,
   .text,
   .next {
@@ -87,7 +91,7 @@ const shortDate = (date: string) =>
   }
   h3 {
     margin: 2.5rem 0 1.25rem;
-    font-size: clamp(3.6rem, 15vw, 5.75rem);
+    font-size: clamp(min(3.6rem, 18vw), 15vw, 5.75rem);
     line-height: 1;
     letter-spacing: -0.055em;
     font-weight: 800;
@@ -96,7 +100,7 @@ const shortDate = (date: string) =>
     display: block;
   }
   .text {
-    max-width: 26ch;
+    max-width: min(26ch, 100%);
     margin-bottom: 0.75rem;
   }
   .next {
@@ -113,8 +117,14 @@ const shortDate = (date: string) =>
   .panel:hover > :global(.arrow) {
     transform: translateX(8px);
   }
+  /* The slanted sides would cut off a ring around the whole panel. */
   .panel:focus-visible {
-    outline-color: var(--black);
+    outline: none;
+    box-shadow: none;
+  }
+  .panel:focus-visible h3 {
+    outline: 4px solid var(--white);
+    outline-offset: 10px;
   }
   @media (min-width: 45rem) {
     .panels {

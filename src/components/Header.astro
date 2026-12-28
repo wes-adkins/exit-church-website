@@ -16,7 +16,8 @@ const current = (href: string) => (href === path ? 'page' : undefined);
 const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ title, kind, day, start, end }));
 ---
 
-<header class:list={{ overlay }}>
+{/* The menu is in English on every page, so it says so for screen readers on the Spanish one. */}
+<header class:list={{ overlay }} lang="en">
   <div class="strip">
     <div class="in">
       <p data-on={JSON.stringify(strip)}>
@@ -56,19 +57,19 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
           <a class="language" href={item.href} lang={item.lang} aria-current={current(item.href)}><b>{item.label}</b></a>
         ))}
       </nav>
-      <a class="give" href={links.give}>Give</a>
+      <a class="give" href={links.give}><span>Give</span></a>
     </div>
   </div>
 </header>
 
-<nav class="tabs" aria-label="Quick links">
+<nav class="tabs" aria-label="Quick links" lang="en">
   <a href="/plan-a-visit" aria-current={current('/plan-a-visit')}><Icon name="visit" />Visit</a>
   <a href="/eleventh-hour-cafe" aria-current={current('/eleventh-hour-cafe')}><Icon name="cafe" />Cafe</a>
   <a href={links.give}><Icon name="give" />Give</a>
   <a href="#site-links" data-open-menu><Icon name="more" />More</a>
 </nav>
 
-<dialog id="menu" aria-label="Menu">
+<dialog id="menu" aria-label="Menu" lang="en">
   <button type="button" data-close-menu>Close</button>
   <nav aria-label="All pages">
     {nav.map((item) => (
@@ -119,10 +120,12 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     group.addEventListener('focusout', (e) => {
       if (!hovered && !group.contains(e.relatedTarget as Node | null)) group.open = false;
     });
-    group.addEventListener('keydown', (e) => {
+    // Escape closes it wherever the keyboard is, because a mouse resting on it can open it too.
+    document.addEventListener('keydown', (e) => {
       if (e.key !== 'Escape' || !group.open) return;
-      group.open = false;
-      summary.focus();
+      const inside = group.contains(document.activeElement);
+      hovered = group.open = false;
+      if (inside) summary.focus();
     });
     group.querySelector('.drop')!.addEventListener('click', () => (group.open = false));
     document.addEventListener('click', (e) => {
@@ -136,7 +139,9 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
 
   // Without JavaScript, "More" goes to the links at the bottom of the page.
   const menu = document.querySelector<HTMLDialogElement>('#menu');
-  document.querySelector('[data-open-menu]')?.addEventListener('click', (event) => {
+  const more = document.querySelector('[data-open-menu]');
+  more?.setAttribute('aria-haspopup', 'dialog');
+  more?.addEventListener('click', (event) => {
     event.preventDefault();
     menu?.showModal();
   });
@@ -149,7 +154,7 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
   header {
     --strip: 44px;
     --bar: 80px;
-    height: calc(var(--strip) + var(--bar));
+    min-height: calc(var(--strip) + var(--bar));
     background: var(--black);
     color: var(--white);
     position: relative;
@@ -170,14 +175,19 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     justify-content: center;
   }
   .strip {
-    height: var(--strip);
+    display: grid;
+    min-height: var(--strip);
     font-size: min(0.95rem, 3.9vw);
     border-bottom: 1px solid rgb(255 255 255 / 0.28);
+  }
+  .strip .in {
+    padding: 0 0.5rem;
   }
   .strip p {
     margin: 0;
     max-width: none;
-    white-space: nowrap;
+    line-height: 1.4;
+    text-align: center;
   }
   .strip b {
     display: inline-block;
@@ -234,6 +244,7 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
   }
   .tabs a:focus-visible {
     outline-offset: -3px;
+    box-shadow: none;
   }
   .tabs [aria-current] {
     color: var(--accent-text);
@@ -427,6 +438,15 @@ const strip = gatherings.weekly.map(({ title, kind, day, start, end }) => ({ tit
     :global(.scrolled) .bar .in::before {
       background: rgb(255 255 255 / 0.86);
       box-shadow: 0 8px 28px rgb(0 0 0 / 0.1);
+    }
+    /* The slanted end would cut off a ring around the whole button. */
+    .give:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+    .give:focus-visible span {
+      outline: 3px solid currentColor;
+      outline-offset: 6px;
     }
     .give:hover {
       text-decoration: underline;
