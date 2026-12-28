@@ -225,6 +225,12 @@ const { slides } = home;
     letter-spacing: -0.045em;
     font-weight: 800;
   }
+  /* On short tablets and phones held sideways, bigger words would climb over the logo. */
+  @media (min-width: 40rem) and (max-width: 71.99rem) and (max-height: 60rem) {
+    .headline {
+      font-size: 3rem;
+    }
+  }
   .headline .light {
     display: block;
   }
