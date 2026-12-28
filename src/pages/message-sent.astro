@@ -1,10 +1,15 @@
 ---
 // Where the contact form lands for browsers without JavaScript.
+import { site } from '../lib/content';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 ---
 
-<Page title="Message sent" bannerPage description="Your message was sent.">
+<Page
+  bannerPage
+  title={`Message sent | ${site.name}`}
+  description="Your message was sent."
+>
   <PageHead light="Thank you." bold="We have your message." text="We’ll get back to you soon.">
     <p><a class="button light" href="/">Back to the home page</a></p>
   </PageHead>

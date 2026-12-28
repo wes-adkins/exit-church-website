@@ -151,6 +151,19 @@ Prayer, Contact.
 - 2026-12-27: the cafe photo on Plan a Visit is a plain rectangle with space around it (an angled one looked badly cropped
   next to the footer's slant). The Spanish page banner uses a wider crop, shown smaller beside the words (`beside`), so
   it isn't enlarged as much.
+- 2026-12-28, at the owner's request: search and AI visibility, and faster photos.
+  - Every page sets its own `title` and `description` where it uses `<Page>`. Keep titles under 60 characters and
+    descriptions between 70 and 155. Times and prices in them come from `src/data`.
+  - `src/lib/structured-data.ts` gives search engines and AI assistants the confirmed facts (church, services, cafe hours,
+    pastors, events). Tuesday prayer, Ignite's ages, Wednesdays and the combined service time are left out until confirmed.
+  - `/sitemap.xml` lists every page by itself. `public/robots.txt` lets search engines and AI assistants in. The test address
+    is still kept out of search by `public/_headers`.
+  - Shared links show a photo. Pass `image` to `<Page>` to choose it.
+  - Use `Photo.astro` for photos, not Astro's `Image`. It sends smaller AVIF files that measured the same as before.
+  - No `llms.txt` and no question-and-answer markup: Google says it uses neither.
+  - **At launch:** add the site to Google Search Console and Bing Webmaster Tools and send them the sitemap; make sure the
+    Google Business Profiles for the church and the cafe match the site; if the domain moves to Cloudflare, check that its
+    AI bot settings allow search and assistants.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files

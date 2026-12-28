@@ -120,11 +120,11 @@ const closuresSchema = z.array(
     reasonSpanish: text,
   }),
 );
-closuresSchema.parse(closuresData);
 
 export const site = siteSchema.parse(siteData);
 export const home = homeSchema.parse(homeData);
 export const about = aboutSchema.parse(aboutData);
+export const closures = closuresSchema.parse(closuresData);
 export const gatherings = gatheringsSchema.parse(gatheringsData);
 export const ministries = ministriesSchema.parse(ministriesData);
 /** The ministry's next date, when gatherings.json has a special event with the same name. */

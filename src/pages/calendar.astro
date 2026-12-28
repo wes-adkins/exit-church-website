@@ -10,7 +10,12 @@ const data = { weekly, special: gatherings.special, combined: site.combinedServi
 const days = DAYS.map((day) => ({ day, items: weekly.filter((g) => g.day === day) })).filter((d) => d.items.length > 0);
 ---
 
-<Page title="Calendar" bannerPage description={`What’s happening at ${site.name} and the Eleventh Hour Cafe in ${site.address.city}, Indiana.`}>
+<Page
+  bannerPage
+  name="Calendar"
+  title={`Church and Cafe Calendar | ${site.name}, ${site.address.city}, IN`}
+  description={`See what’s on for the next three weeks at ${site.name} in ${site.address.city}, Indiana: Sunday services, Eleventh Hour Cafe nights and special events.`}
+>
   <PageHead light="What’s on" bold="the next three weeks" />
   <section class="section">
     <ol data-upcoming={JSON.stringify(data)}>

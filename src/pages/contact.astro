@@ -9,7 +9,12 @@ import { clockTime, timeRange } from '../lib/week';
 const { street, city, state, zip } = site.address;
 ---
 
-<Page title="Contact" bannerPage description={`Contact ${site.name}: ${street}, ${city}, ${state} ${zip}. Call ${site.phone} or send a message.`}>
+<Page
+  bannerPage
+  name="Contact"
+  title={`Contact and Directions | ${site.name}, ${city}, ${state}`}
+  description={`Contact ${site.name} at ${street}, ${city}, Indiana ${zip}. Call ${site.phone}, send us a message, ask for prayer or get directions.`}
+>
   <PageHead light="Say hello." bold="We’d love to meet you." />
   <section class="section">
     <h2 class="big"><span class="light">Send us</span> a message</h2>

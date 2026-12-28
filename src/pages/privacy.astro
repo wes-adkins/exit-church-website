@@ -5,7 +5,12 @@ import { contactAbout } from '../lib/contact';
 import { phoneLink, site } from '../lib/content';
 ---
 
-<Page title="Privacy" bannerPage description={`How ${site.name} handles your information on this website.`}>
+<Page
+  bannerPage
+  name="Privacy"
+  title={`Privacy Policy | ${site.name}`}
+  description={`How ${site.name} in ${site.address.city}, Indiana, handles your information: what this website collects, contact form messages and links to other services.`}
+>
   <PageHead light="Your" bold="privacy" />
   <section class="section">
     <h2>What this website collects</h2>

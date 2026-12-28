@@ -59,6 +59,14 @@ img {
   max-width: 100%;
 }
 
+/* Lets the photo inside be laid out as if this wrapper weren't there. */
+picture {
+  display: contents;
+}
+picture > source {
+  display: none;
+}
+
 :focus-visible {
   outline: 3px solid currentColor;
   outline-offset: 4px;

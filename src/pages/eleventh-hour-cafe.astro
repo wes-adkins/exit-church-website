@@ -1,19 +1,28 @@
 ---
 import { Image } from 'astro:assets';
+import Photo from '../components/Photo.astro';
+import sharePhoto from '../assets/banner-cafe.jpg';
+import { cafe } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
 import cafePhoto from '../assets/cafe.jpg';
 import cafeLogo from '../assets/cafe-logo.jpg';
 import { cafeNights, directionsUrl, fullAddress, home, site } from '../lib/content';
 import { timeRange } from '../lib/week';
+
+const collegeNight = cafeNights.find((n) => n.offer);
 ---
 
 <Page
-  title="The Eleventh Hour Cafe"
-  description={`A late-night coffee shop in ${site.address.city}, Indiana. ${cafeNights.map((n) => `${n.day} ${timeRange(n.start, n.end)}`).join(', ')}. ${fullAddress}.`}
+  name="The Eleventh Hour Cafe"
+  title={`The Eleventh Hour Cafe | Late-Night Coffee in ${site.address.city}, IN`}
+  description={`A late-night coffee shop in ${site.address.city}, Indiana, open ${cafeNights.map((n) => n.day).join(' and ')}, ${cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : ''} ${collegeNight ? `${collegeNight.day} is ${collegeNight.offer?.title}: ${collegeNight.offer?.deal} ${collegeNight.offer?.note}.` : ''}`.trim()}
+  image={sharePhoto}
+  imageAlt="Inside the cafe, with small tables, soft curtains and a wall of clocks"
+  facts={[cafe]}
 >
   <div class="cafe">
-    <Image class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables, a brick fireplace and a wall of clocks" widths={[640, 1150]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <Photo class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables, a brick fireplace and a wall of clocks" widths={[640, 1150]} sizes="100vw" loading="eager" fetchpriority="high" />
     <div class="inner">
       <div class="intro">
         <div class="logo">
