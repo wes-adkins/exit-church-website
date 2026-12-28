@@ -14,28 +14,66 @@ export interface Env {
 
 const MAX_BYTES = 40_000;
 
+// The same protections as public/_headers, which only covers plain files. Answers here are never stored.
+const securityHeaders = {
+  'Cache-Control': 'no-store',
+  'Content-Security-Policy': "default-src 'none'; frame-ancestors 'none'",
+  'Strict-Transport-Security': 'max-age=31536000',
+  'X-Content-Type-Options': 'nosniff',
+  'X-Frame-Options': 'DENY',
+  'Referrer-Policy': 'strict-origin-when-cross-origin',
+};
+
+/** Reads what was sent, giving up as soon as it's too big rather than holding all of it. */
+async function readUpTo(request: Request, max: number): Promise<Uint8Array<ArrayBuffer> | null> {
+  const all = new Uint8Array(max);
+  let size = 0;
+  if (!request.body) return all.slice(0, 0);
+  const reader = request.body.getReader();
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) return all.slice(0, size);
+    if (size + value.byteLength > max) {
+      await reader.cancel();
+      return null;
+    }
+    all.set(value, size);
+    size += value.byteLength;
+  }
+}
+
+/** Who to count messages against. One home or phone has a huge block of IPv6 addresses, so the block counts as one. */
+export function visitorKey(ip: string): string {
+  if (!ip.includes(':') || ip.includes('.')) return ip;
+  const [start = '', end] = ip.toLowerCase().split('::');
+  const left = start ? start.split(':') : [];
+  const right = end ? end.split(':') : [];
+  const groups = end === undefined ? left : [...left, ...Array<string>(Math.max(0, 8 - left.length - right.length)).fill('0'), ...right];
+  return groups.slice(0, 4).map((g) => g.replace(/^0+(?=.)/, '')).join(':');
+}
+
 export async function handleContact(request: Request, env: Env, send: typeof fetch = fetch): Promise<Response> {
   const wantsJson = (request.headers.get('Accept') ?? '').includes('application/json');
   const answer = (status: number, result: { ok: boolean; problem?: string }) => {
-    if (wantsJson) return Response.json(result, { status });
+    if (wantsJson) return Response.json(result, { status, headers: securityHeaders });
     // For browsers without JavaScript.
-    if (result.ok) return new Response(null, { status: 303, headers: { Location: '/message-sent' } });
+    if (result.ok) return new Response(null, { status: 303, headers: { ...securityHeaders, Location: '/message-sent' } });
     return new Response('Your message was not sent. Please go back, check the form and try again, or call us.', {
       status,
-      headers: { 'Content-Type': 'text/plain; charset=utf-8' },
+      headers: { ...securityHeaders, 'Content-Type': 'text/plain; charset=utf-8' },
     });
   };
 
-  if (request.method !== 'POST') return new Response('Not allowed', { status: 405, headers: { Allow: 'POST' } });
+  if (request.method !== 'POST') return new Response('Not allowed', { status: 405, headers: { ...securityHeaders, Allow: 'POST' } });
   if (request.headers.get('Origin') !== new URL(request.url).origin) return answer(403, { ok: false });
 
-  const visitor = request.headers.get('CF-Connecting-IP') ?? 'unknown';
+  const visitor = visitorKey(request.headers.get('CF-Connecting-IP') ?? 'unknown');
   if (env.CONTACT_LIMIT && !(await env.CONTACT_LIMIT.limit({ key: visitor })).success) {
     return answer(429, { ok: false, problem: 'busy' });
   }
 
-  const body = await request.arrayBuffer();
-  if (body.byteLength > MAX_BYTES) return answer(413, { ok: false, problem: 'message' });
+  const body = await readUpTo(request, MAX_BYTES);
+  if (!body) return answer(413, { ok: false, problem: 'message' });
   let data: FormData;
   try {
     data = await new Response(body, { headers: { 'Content-Type': request.headers.get('Content-Type') ?? '' } }).formData();

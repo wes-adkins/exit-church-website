@@ -4,9 +4,18 @@ https://:worker.:account.workers.dev/*
 https://:version.:worker.:account.workers.dev/*
   X-Robots-Tag: noindex
 
+# Security rules for every page. Browsers only run scripts and styles from this site's own files, and other
+# websites can't show these pages inside their own. If the site starts using another service (a video player, a map,
+# visitor statistics), its address has to be added to Content-Security-Policy first.
+# The contact form's answers have their own copy of these in worker/index.ts.
 /*
+  Content-Security-Policy: default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000
   X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
   Referrer-Policy: strict-origin-when-cross-origin
+  Cross-Origin-Opener-Policy: same-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 
 # These file names change whenever the file does, so browsers can keep them for a year.
 /_astro/*

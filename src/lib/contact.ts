@@ -26,11 +26,14 @@ export interface Message {
   message: string;
 }
 
+// Invisible characters that can disguise text, such as by making it read backwards. Tabs and line breaks are fine.
+const hidden = /[\0-\x08\x0b\x0c\x0e-\x1f\x7f-\x9f\u200e\u200f\u202a-\u202e\u2066-\u2069]/g;
+
 /** Checks what came from the form. Returns the message, or the name of the first field that needs fixing. */
 export function readMessage(data: FormData): { message: Message } | { problem: keyof Message } {
   const get = (name: string) => {
     const value = data.get(name);
-    return typeof value === 'string' ? value.trim() : '';
+    return typeof value === 'string' ? value.replace(hidden, '').trim() : '';
   };
   // One line each, so nothing can be slipped into the email's subject or address.
   const line = (name: string) => get(name).replace(/\s+/g, ' ');

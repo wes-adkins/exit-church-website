@@ -151,6 +151,20 @@ Prayer, Contact.
 - 2026-12-27: the cafe photo on Plan a Visit is a plain rectangle with space around it (an angled one looked badly cropped
   next to the footer's slant). The Spanish page banner uses a wider crop, shown smaller beside the words (`beside`), so
   it isn't enlarged as much.
+- 2026-12-28, security review, at the owner's request:
+  - `public/_headers` now has a strict set of browser rules: only this site's own scripts and styles run, no other site can
+    frame its pages, and visits stay encrypted. `worker/index.ts` has the same for the form's answers.
+  - So scripts and styles can't be written into a page (no `is:inline`, `define:vars` or `style=`), and any outside service
+    (video, map, statistics, Turnstile) must be added to `Content-Security-Policy` first. `scripts/check-pages.mjs` stops
+    the build if a page breaks this. JSON-LD structured data is allowed.
+  - The form stops reading oversized messages early, removes invisible disguising characters, and counts one IPv6
+    connection as one visitor.
+  - `overrides` in `package.json` moves two build tools used by Astro to fixed versions. Remove it once Astro's own
+    version of `svgo` uses them (`npm audit` stays clean without it).
+  - **At launch, in Cloudflare:** turn on "Always Use HTTPS" for exitanderson.com and set the minimum TLS version to 1.2.
+    The test address also answers on plain http, which can't be switched off there. `Strict-Transport-Security` leaves out
+    `includeSubDomains` on purpose, because other addresses on the domain (such as mail) aren't ours to force.
+  - **For the owner, in GitHub:** turn on Dependabot alerts and security updates, and protect `main`.
 - 2026-12-28, at the owner's request: search and AI visibility, and faster photos.
   - Every page sets its own `title` and `description` where it uses `<Page>`. Keep titles under 60 characters and
     descriptions between 70 and 155. Times and prices in them come from `src/data`.

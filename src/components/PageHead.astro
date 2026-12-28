@@ -9,8 +9,8 @@ interface Props {
   text?: string;
   photo?: ImageMetadata;
   alt?: string;
-  /** Which part of the photo to keep in view, such as "50% 30%". */
-  focus?: string;
+  /** Which part of the photo to keep in view. Each choice needs a line in the styles below. */
+  focus?: '50% 28%' | '50% 32%' | '50% 40%' | '72% 0%';
   /** On computers, show the photo smaller, beside the words. For photos too small to fill the whole banner. */
   beside?: boolean;
 }
@@ -19,7 +19,7 @@ const { light, bold, text, photo, alt = '', focus = '50% 40%', beside = false } 
 
 <div class:list={['head', { plain: !photo, beside }]}>
   {photo && (
-    <Photo class="photo" src={photo} alt={alt} widths={[800, 1200, 1440, 1760, 2160]} sizes={`(max-width: 71.99rem) 130vw, ${beside ? 66 : 86}vw`} loading="eager" fetchpriority="high" style={`object-position: ${focus}`} />
+    <Photo class="photo" src={photo} alt={alt} widths={[800, 1200, 1440, 1760, 2160]} sizes={`(max-width: 71.99rem) 130vw, ${beside ? 66 : 86}vw`} loading="eager" fetchpriority="high" data-focus={focus} />
   )}
   <div class="words">
     <h1><span class="light">{light}</span> {bold}</h1>
@@ -48,6 +48,19 @@ const { light, bold, text, photo, alt = '', focus = '50% 40%', beside = false } 
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* Not a style attribute, because the site's security rules block those. */
+  [data-focus='50% 28%'] {
+    object-position: 50% 28%;
+  }
+  [data-focus='50% 32%'] {
+    object-position: 50% 32%;
+  }
+  [data-focus='50% 40%'] {
+    object-position: 50% 40%;
+  }
+  [data-focus='72% 0%'] {
+    object-position: 72% 0%;
   }
   .head:not(.plain)::after {
     content: '';
