@@ -179,7 +179,8 @@ Prayer, Contact.
   - **At launch:** add the site to Google Search Console and Bing Webmaster Tools and send them the sitemap; make sure the
     Google Business Profiles for the church and the cafe match the site; if the domain moves to Cloudflare, check that its
     AI bot settings allow search and assistants.
-- 2026-12-28, accessibility check against WCAG 2.2 AA, at the owner's request. No colors changed: the orange already passes for
+- 2026-12-28, accessibility check against WCAG 2.2 AA, at the owner's request. No brand colors changed (only the shading over the cafe and
+  Get involved slides is darker on phones and tablets): the orange already passes for
   large or bold words, lines and arrows. Keep it that way (see the comments in `global.css`).
   - The keyboard outline is a black ring between two white ones (`:focus-visible` in `global.css`), so it shows on any
     background. Anything with a slanted `clip-path` cuts the ring off, so put it on something inside, as Give and the ministry

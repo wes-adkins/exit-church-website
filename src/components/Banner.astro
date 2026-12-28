@@ -203,6 +203,15 @@ const { slides } = home;
       linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.35) 22%, transparent 40%),
       linear-gradient(to top, rgb(0 0 0 / 0.94) 0, rgb(0 0 0 / 0.76) 42%, transparent 72%);
   }
+  /* These photos are bright behind the words on phones and tablets, so their shading climbs higher. */
+  @media (max-width: 71.99rem) {
+    .slide.cafe::after,
+    .slide.hug::after {
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.78) 0, rgb(0 0 0 / 0.35) 22%, transparent 40%),
+        linear-gradient(to top, rgb(0 0 0 / 0.94) 0, rgb(0 0 0 / 0.78) 45%, rgb(0 0 0 / 0.5) 76%, transparent 96%);
+    }
+  }
   .words {
     position: absolute;
     z-index: 1;
