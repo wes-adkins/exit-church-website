@@ -1,4 +1,5 @@
 ---
+import { ministryGroups, specialEvents } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import { contactAbout } from '../lib/contact';
@@ -10,7 +11,14 @@ const longDate = (date: string) =>
 const names = ministries.map((m) => `${m.light} ${m.bold}`).join(' and ');
 ---
 
-<Page title="Ministries" bannerPage description={`${names} at ${site.name} in ${site.address.city}, Indiana.`}>
+<Page
+  bannerPage
+  name="Ministries"
+  title={`Ministries: ${names} | ${site.name}`}
+  description={`Find your people at ${site.name} in ${site.address.city}, Indiana. Get to know ${names}, see what’s coming up and ask us a question.`}
+  type="CollectionPage"
+  facts={[...ministryGroups, ...specialEvents.filter((e) => String(e.url).includes('/ministries#'))]}
+>
   <PageHead light="You don’t have to" bold="do this alone." text="Find people to talk with, pray with and grow with." />
   <div class="section">
     {ministries.map((m) => {

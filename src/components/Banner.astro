@@ -1,6 +1,6 @@
 ---
 // Full-height rotating slides. The Sunday services stay in view underneath, whichever slide is showing.
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import worship from '../assets/banner-worship.jpg';
 import cafe from '../assets/banner-cafe.jpg';
 import hug from '../assets/banner-hug.jpg';
@@ -18,16 +18,16 @@ const { slides } = home;
 ---
 
 <div class="banner">
-  <h1>{site.name}, {site.address.city}</h1>
+  <h1>{site.name} in {site.address.city}, Indiana</h1>
   <section class="slides" aria-roledescription="carousel" aria-label="Highlights">
     {slides.map((slide, i) => {
       const text = slide.showCafeHours ? `${nights}, ${hours}` : slide.text;
       return (
         <div class:list={['slide', slide.photo, { active: i === 0 }]} role="group" aria-roledescription="slide" aria-label={`${i + 1} of ${slides.length}`}>
-          <Image
+          <Photo
             class="photo"
             {...photos[slide.photo]}
-            widths={[800, 1440, 2160, 3000]}
+            widths={[800, 1200, 1440, 1760, 2160, 3000]}
             sizes="(max-width: 71.99rem) 130vw, 100vw"
             loading={i === 0 ? 'eager' : 'lazy'}
             fetchpriority={i === 0 ? 'high' : 'low'}

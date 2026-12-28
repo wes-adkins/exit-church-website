@@ -1,7 +1,7 @@
 ---
 import { gatherings, ministries, nextMeeting, services, site } from '../lib/content';
 import { clockTime, DAYS, timeRange } from '../lib/week';
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import FifthSunday from './FifthSunday.astro';
 import spanishWorship from '../assets/spanish-worship.jpg';
 import teaching from '../assets/janiel-teaching.jpg';
@@ -27,7 +27,7 @@ const longDate = (date: string) =>
   <ul class="services">
     {services.map((s) => (
       <li data-slot={JSON.stringify({ kind: s.kind, day: s.day, start: s.start, end: s.end })} data-kind={s.kind}>
-        <Image
+        <Photo
           src={s.titleIsSpanish ? spanishWorship : teaching}
           alt={s.titleIsSpanish ? 'Three singers leading worship on stage' : 'Pastor Janiel teaching from the stage'}
           widths={[480, 800, 1200]}

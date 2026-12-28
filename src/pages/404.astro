@@ -1,8 +1,12 @@
 ---
+import { site } from '../lib/content';
 import Page from '../layouts/Page.astro';
 ---
 
-<Page title="Page not found" description="We couldn't find that page.">
+<Page
+  title={`Page not found | ${site.name}`}
+  description="We couldn’t find that page."
+>
   <section>
     <h1>We couldn’t find that page</h1>
     <p>It may have moved when we rebuilt our website.</p>

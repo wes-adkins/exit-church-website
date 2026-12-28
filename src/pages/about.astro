@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import Photo from '../components/Photo.astro';
+import { beliefs, pastors } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import photo from '../assets/banner-worship.jpg';
@@ -7,7 +8,14 @@ import pastorsPhoto from '../assets/pastors-close.jpg';
 import { about, site } from '../lib/content';
 ---
 
-<Page title="About" bannerPage description={`${site.name} is a young church in ${site.address.city}, Indiana. Meet the pastors and read what we believe.`}>
+<Page
+  bannerPage
+  name="About"
+  title={`About Us: Our Pastors and Beliefs | ${site.name}`}
+  description={`${site.name} is a young church in ${site.address.city}, Indiana. Meet Pastor Janiel and Leana Caraballo, and read our story and what we believe.`}
+  type="AboutPage"
+  facts={[...pastors, beliefs]}
+>
   <PageHead light={about.headLight} bold={about.headBold} photo={photo} alt="Four people singing together on stage" focus="50% 32%" />
 
   <section class="section story">
@@ -20,7 +28,7 @@ import { about, site } from '../lib/content';
 
   <section class="tint" id="pastors">
     <div class="section pastors">
-      <Image src={pastorsPhoto} alt="Pastor Janiel and Leana Caraballo standing together in a garden plaza" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 32rem, 92vw" />
+      <Photo src={pastorsPhoto} alt="Pastor Janiel and Leana Caraballo standing together in a garden plaza" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 32rem, 92vw" />
       <div>
         <h2><span class="light">Meet</span> Janiel and Leana</h2>
         <ul>

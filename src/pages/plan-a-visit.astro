@@ -1,5 +1,7 @@
 ---
 import { Image } from 'astro:assets';
+import Photo from '../components/Photo.astro';
+import { cafe, sundayServices } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import Services from '../components/Services.astro';
@@ -9,7 +11,7 @@ import cafeLogo from '../assets/cafe-logo.jpg';
 import cafePhoto from '../assets/cafe.jpg';
 import crowd from '../assets/worship-crowd.jpg';
 import photo from '../assets/visit.jpg';
-import { cafeNights, directionsUrl, fullAddress, phoneLink, services, site } from '../lib/content';
+import { cafeNights, directionsUrl, phoneLink, services, site } from '../lib/content';
 import { contactAbout } from '../lib/contact';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -19,7 +21,15 @@ const nights = cafeNights.map((n) => n.day).join(' or ');
 const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
 ---
 
-<Page title="Plan a Visit" bannerPage description={`Visit ${site.name} at ${fullAddress}. Sundays at ${services.map((s) => clockTime(s.start)).join(' and ')}.`}>
+<Page
+  bannerPage
+  name="Plan a Visit"
+  title={`Plan a Visit: Sunday Service Times | ${site.name}`}
+  description={`Join us Sundays at ${services.map((s) => `${clockTime(s.start)} (${s.titleIsSpanish ? 'Spanish' : 'bilingual'})`).join(' or ')} at ${site.address.street}, ${site.address.city}, Indiana. Come as you are, and bring the kids.`}
+  image={photo}
+  imageAlt="Pastor Janiel teaching while people listen from their tables"
+  facts={[...sundayServices, cafe]}
+>
   <PageHead light="New here?" bold="Start with a Sunday." text="Two services, two languages, and people who are glad you came." photo={photo} alt="Pastor Janiel teaching while people listen from their tables" focus="50% 40%" />
 
   <section class="section">
@@ -53,7 +63,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
         </div>
       )}
       <div class="tile wear">
-        <Image src={crowd} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 32rem, 92vw" loading="lazy" />
+        <Photo src={crowd} alt="" widths={[480, 800, 1200]} sizes="(min-width: 60rem) 32rem, 92vw" loading="lazy" />
         <h3>Come as you are</h3>
         <p>You’ll see plenty of T-shirts and jeans.</p>
       </div>
@@ -82,7 +92,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
         <p>The Eleventh Hour Cafe is in the same building.</p>
         <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
       </div>
-      <Image class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables and a brick fireplace" widths={[640, 1150]} sizes="(min-width: 60rem) 41rem, 92vw" loading="lazy" />
+      <Photo class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables and a brick fireplace" widths={[640, 1150]} sizes="(min-width: 60rem) 41rem, 92vw" loading="lazy" />
     </div>
   </section>
 </Page>

@@ -1,6 +1,6 @@
 ---
 // The dark top of every inside page. The menu sits on it, so use it with <Page bannerPage>.
-import { Image } from 'astro:assets';
+import Photo from './Photo.astro';
 import type { ImageMetadata } from 'astro';
 
 interface Props {
@@ -19,7 +19,7 @@ const { light, bold, text, photo, alt = '', focus = '50% 40%', beside = false } 
 
 <div class:list={['head', { plain: !photo, beside }]}>
   {photo && (
-    <Image class="photo" src={photo} alt={alt} widths={[800, 1440, 2160]} sizes={`(max-width: 71.99rem) 130vw, ${beside ? 66 : 86}vw`} loading="eager" fetchpriority="high" data-focus={focus} />
+    <Photo class="photo" src={photo} alt={alt} widths={[800, 1200, 1440, 1760, 2160]} sizes={`(max-width: 71.99rem) 130vw, ${beside ? 66 : 86}vw`} loading="eager" fetchpriority="high" data-focus={focus} />
   )}
   <div class="words">
     <h1><span class="light">{light}</span> {bold}</h1>

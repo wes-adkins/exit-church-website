@@ -1,4 +1,5 @@
 ---
+import { cafe, sundayServicesInSpanish } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -6,7 +7,7 @@ import FifthSunday from '../components/FifthSunday.astro';
 import Services from '../components/Services.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
 import photo from '../assets/spanish-banner.jpg';
-import { cafeNights, directionsUrl, fullAddress, phoneLink, services, site } from '../lib/content';
+import { cafeNights, directionsUrl, phoneLink, services, site } from '../lib/content';
 import { links } from '../lib/links';
 import { clockTime, timeRange } from '../lib/week';
 
@@ -18,7 +19,16 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end).
 const first = services.find((s) => s.titleIsSpanish);
 ---
 
-<Page title="Español" lang="es" bannerPage description={`${site.name}, una iglesia nueva en Anderson, Indiana. Servicio en español los domingos${first ? ` a las ${clockTime(first.start)}` : ''} ${fullAddress}.`}>
+<Page
+  bannerPage
+  name="Español"
+  lang="es"
+  title={`Iglesia en español en ${site.address.city}, Indiana | ${site.name}`}
+  description={`Iglesia cristiana en ${site.address.city}, Indiana. Servicio en español los domingos${first ? ` a las ${clockTime(first.start)}` : ''} en ${site.address.street}. Hay un lugar para ti y tu familia.`}
+  image={photo}
+  imageAlt="Cuatro personas cantando y adorando en la plataforma"
+  facts={[...sundayServicesInSpanish, cafe]}
+>
   <PageHead light="Una iglesia nueva" bold="para Anderson." text="Aquí hay un lugar para ti y para tu familia." photo={photo} alt="Cuatro personas cantando y adorando en la plataforma" focus="72% 0%" beside />
 
   <section class="section">

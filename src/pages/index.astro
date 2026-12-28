@@ -1,5 +1,6 @@
 ---
-import { Image } from 'astro:assets';
+import Photo from '../components/Photo.astro';
+import { cafe, ministryGroups, pastors, specialEvents, sundayServices } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import Arrow from '../components/Arrow.astro';
 import Banner from '../components/Banner.astro';
@@ -14,13 +15,18 @@ import { contactAbout } from '../lib/contact';
 import { links } from '../lib/links';
 import { clockTime, timeRange } from '../lib/week';
 
-const { street, city } = site.address;
+const { city } = site.address;
 const cafeDays = cafeNights.map((n) => n.day).join(' and ');
 const cafeHours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) : '';
 const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
 ---
 
-<Page bannerPage description={`A new church in ${city}, Indiana. Sundays at ${serviceTimes}, ${street}. The Eleventh Hour Cafe is open ${cafeDays}, ${cafeHours}.`}>
+<Page
+  bannerPage
+  title={`${site.name} | Bilingual Church in ${city}, Indiana`}
+  description={`A new church in ${city}, Indiana, with Sunday services at ${serviceTimes} in Spanish and English. Home of the late-night Eleventh Hour Cafe.`}
+  facts={[...sundayServices, cafe, ...ministryGroups, ...specialEvents, ...pastors]}
+>
   <Banner />
 
   <Week />
@@ -28,7 +34,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   <Ministries />
 
   <section class="cafe" aria-labelledby="cafe-title">
-    <Image
+    <Photo
       class="photo"
       src={cafePhoto}
       alt="Inside the cafe: a long wooden counter, small tables, a brick fireplace and a wall of clocks"
@@ -59,7 +65,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
         <a href={links.prayer}>Ask for prayer</a>
       </p>
     </div>
-    <Image
+    <Photo
       class="photo"
       src={hugPhoto}
       alt="Two people hugging in the church lobby"
@@ -73,7 +79,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
       <div class="intro">
         <h2 id="shape-title"><span class="light">{home.shapeLight}</span> {home.shapeBold}</h2>
         <p>{home.shapeText}</p>
-        <Image
+        <Photo
           class="crowd"
           src={crowdPhoto}
           alt="People standing with hands raised during worship"
@@ -103,7 +109,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   </section>
 
   <section class="pastors">
-    <Image
+    <Photo
       class="photo"
       src={pastorsPhoto}
       alt="Pastor Janiel and Leana Caraballo standing together in a garden plaza"
