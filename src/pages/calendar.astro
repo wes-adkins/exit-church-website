@@ -1,4 +1,5 @@
 ---
+import { cafe, specialEvents, sundayServices } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import FifthSunday from '../components/FifthSunday.astro';
@@ -13,6 +14,8 @@ const days = DAYS.map((day) => ({ day, items: weekly.filter((g) => g.day === day
 <Page
   bannerPage
   name="Calendar"
+  type="CollectionPage"
+  facts={[...sundayServices, cafe, ...specialEvents]}
   title={`Church and Cafe Calendar | ${site.name}, ${site.address.city}, IN`}
   description={`See what’s on for the next three weeks at ${site.name} in ${site.address.city}, Indiana: Sunday services, Eleventh Hour Cafe nights and special events.`}
 >

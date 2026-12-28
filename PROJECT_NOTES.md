@@ -155,7 +155,8 @@ Prayer, Contact.
   - Every page sets its own `title` and `description` where it uses `<Page>`. Keep titles under 60 characters and
     descriptions between 70 and 155. Times and prices in them come from `src/data`.
   - `src/lib/structured-data.ts` gives search engines and AI assistants the confirmed facts (church, services, cafe hours,
-    pastors, events). Tuesday prayer, Ignite's ages, Wednesdays and the combined service time are left out until confirmed.
+    pastors, beliefs, ministries, events). Each page carries every type that fits what it shows: pass `facts` and `type` to
+    `<Page>`. No type is added for things not on the page. Tuesday prayer, Ignite's ages, Wednesdays and the combined service time are left out until confirmed.
   - `/sitemap.xml` lists every page by itself. `public/robots.txt` lets search engines and AI assistants in. The test address
     is still kept out of search by `public/_headers`.
   - Shared links show a photo. Pass `image` to `<Page>` to choose it.

@@ -1,4 +1,5 @@
 ---
+import { linkList } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import Arrow from '../components/Arrow.astro';
@@ -40,6 +41,7 @@ const groups = [
 <Page
   bannerPage
   name="Next Steps"
+  facts={groups.map((g) => linkList(`${g.light} ${g.bold}`, g.steps))}
   title={`Next Steps: Baptism, Groups and Prayer | ${site.name}`}
   description={`Explore faith, ask for prayer, talk about baptism, join a group or help shape a young church in ${site.address.city}, Indiana. Find your next step here.`}
   image={photo}

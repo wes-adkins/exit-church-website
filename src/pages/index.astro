@@ -1,6 +1,6 @@
 ---
 import Photo from '../components/Photo.astro';
-import { cafe, sundayServices } from '../lib/structured-data';
+import { cafe, ministryGroups, pastors, specialEvents, sundayServices } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import Arrow from '../components/Arrow.astro';
 import Banner from '../components/Banner.astro';
@@ -25,7 +25,7 @@ const serviceTimes = services.map((s) => clockTime(s.start)).join(' and ');
   bannerPage
   title={`${site.name} | Bilingual Church in ${city}, Indiana`}
   description={`A new church in ${city}, Indiana, with Sunday services at ${serviceTimes} in Spanish and English. Home of the late-night Eleventh Hour Cafe.`}
-  facts={[...sundayServices, cafe]}
+  facts={[...sundayServices, cafe, ...ministryGroups, ...specialEvents, ...pastors]}
 >
   <Banner />
 

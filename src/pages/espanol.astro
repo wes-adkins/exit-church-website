@@ -1,5 +1,5 @@
 ---
-import { sundayServices } from '../lib/structured-data';
+import { cafe, sundayServicesInSpanish } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import ContactForm from '../components/ContactForm.astro';
@@ -27,7 +27,7 @@ const first = services.find((s) => s.titleIsSpanish);
   description={`Iglesia cristiana en ${site.address.city}, Indiana. Servicio en español los domingos${first ? ` a las ${clockTime(first.start)}` : ''} en ${site.address.street}. Hay un lugar para ti y tu familia.`}
   image={photo}
   imageAlt="Cuatro personas cantando y adorando en la plataforma"
-  facts={sundayServices}
+  facts={[...sundayServicesInSpanish, cafe]}
 >
   <PageHead light="Una iglesia nueva" bold="para Anderson." text="Aquí hay un lugar para ti y para tu familia." photo={photo} alt="Cuatro personas cantando y adorando en la plataforma" focus="72% 0%" beside />
 

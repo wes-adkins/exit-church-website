@@ -1,6 +1,6 @@
 ---
 import Photo from '../components/Photo.astro';
-import { pastors } from '../lib/structured-data';
+import { beliefs, pastors } from '../lib/structured-data';
 import Page from '../layouts/Page.astro';
 import PageHead from '../components/PageHead.astro';
 import photo from '../assets/banner-worship.jpg';
@@ -13,7 +13,8 @@ import { about, site } from '../lib/content';
   name="About"
   title={`About Us: Our Pastors and Beliefs | ${site.name}`}
   description={`${site.name} is a young church in ${site.address.city}, Indiana. Meet Pastor Janiel and Leana Caraballo, and read our story and what we believe.`}
-  facts={pastors}
+  type="AboutPage"
+  facts={[...pastors, beliefs]}
 >
   <PageHead light={about.headLight} bold={about.headBold} photo={photo} alt="Four people singing together on stage" focus="50% 32%" />
 

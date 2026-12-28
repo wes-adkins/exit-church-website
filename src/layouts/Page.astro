@@ -7,7 +7,7 @@ import Footer from '../components/Footer.astro';
 import worshipPhoto from '../assets/banner-worship.jpg';
 import { site } from '../lib/content';
 import { hiddenPages } from '../lib/pages';
-import { pageGraph, type Thing } from '../lib/structured-data';
+import { pageGraph, type PageType, type Thing } from '../lib/structured-data';
 
 interface Props {
   /** The headline in search results and on the browser tab. Best under 60 characters. */
@@ -21,6 +21,8 @@ interface Props {
   imageAlt?: string;
   /** Facts for search engines about what's on this page, from src/lib/structured-data.ts. */
   facts?: Thing[];
+  /** What kind of page it is, for search engines. */
+  type?: PageType;
   lang?: string;
   /** The page opens with a full-height banner that the menu sits on. */
   bannerPage?: boolean;
@@ -32,6 +34,7 @@ const {
   image = worshipPhoto,
   imageAlt = 'Four people singing together on stage',
   facts = [],
+  type = 'WebPage',
   lang = 'en',
   bannerPage = false,
 } = Astro.props;
@@ -66,7 +69,7 @@ const { announcement } = site;
     <meta property="og:image:alt" content={imageAlt} />
     <meta name="twitter:card" content="summary_large_image" />
     {!hidden && (
-      <script type="application/ld+json" set:html={pageGraph({ url, name, title, description, lang, image: shareUrl, extra: facts })} />
+      <script type="application/ld+json" set:html={pageGraph({ type, url, name, title, description, lang, image: shareUrl, imageAlt, extra: facts })} />
     )}
   </head>
   <body>
