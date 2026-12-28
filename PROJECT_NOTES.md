@@ -148,6 +148,9 @@ Prayer, Contact.
   `gatherings.json`. Belief answers slide open. Footer has social icons. Every page ends with clear space above the slant.
   **To confirm:** the owner says "Ignite Youth"; the old site says ages 18 to 25, Wednesday 6:30. The Ignite group photo
   on the old site isn't used until the owner confirms everyone in it is an adult or has permission.
+- 2026-12-27: the cafe photo on Plan a Visit is a plain rectangle with space around it (an angled one looked badly cropped
+  next to the footer's slant). The Spanish page banner uses a wider crop, shown smaller beside the words (`beside`), so
+  it isn't enlarged as much.
 - For a full-screen banner, only the professional worship photo is large enough. The phone photos and the cafe photo
   (1150 pixels wide) are not.
 - Photos the owner sent were cleaned up with sharpening, noise and light only. Copies are in the shared files

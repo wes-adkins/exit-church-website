@@ -73,15 +73,17 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
     </div>
   </section>
 
-  <section class="coffee" aria-labelledby="coffee-title">
-    <div class="words">
-      <Image class="cafe-logo" src={cafeLogo} alt="Eleventh Hour Late Night Café logo" width={280} densities={[1, 2]} loading="lazy" />
-      <h2 id="coffee-title"><span class="light">Not ready for a Sunday?</span> Have a coffee first.</h2>
-      <p class="hours">{nights}<br />{hours}</p>
-      <p>The Eleventh Hour Cafe is in the same building.</p>
-      <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
+  <section class="tint" aria-labelledby="coffee-title">
+    <div class="section coffee">
+      <div class="words">
+        <Image class="cafe-logo" src={cafeLogo} alt="Eleventh Hour Late Night Café logo" width={280} densities={[1, 2]} loading="lazy" />
+        <h2 id="coffee-title"><span class="light">Not ready for a Sunday?</span> Have a coffee first.</h2>
+        <p class="hours">{nights}<br />{hours}</p>
+        <p>The Eleventh Hour Cafe is in the same building.</p>
+        <a class="button" href="/eleventh-hour-cafe">See the cafe</a>
+      </div>
+      <Image class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables and a brick fireplace" widths={[640, 1150]} sizes="(min-width: 60rem) 41rem, 92vw" loading="lazy" />
     </div>
-    <Image class="photo" src={cafePhoto} alt="Inside the cafe: a long wooden counter, small tables and a brick fireplace" widths={[640, 1150]} sizes="(min-width: 60rem) 56vw, 100vw" loading="lazy" />
   </section>
 </Page>
 
@@ -200,11 +202,7 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
 
   .coffee {
     display: grid;
-    background: var(--tint);
-    color: var(--black);
-  }
-  .coffee .words {
-    padding: 3.5rem var(--gutter) 3rem;
+    gap: 2.5rem 5rem;
   }
   .coffee :global(.cafe-logo) {
     display: block;
@@ -230,9 +228,9 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
   .coffee .photo {
     display: block;
     width: 100%;
-    height: 20rem;
+    height: auto;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%);
   }
   @media (min-width: 45rem) {
     .choose dl {
@@ -263,16 +261,9 @@ const hours = cafeNights[0] ? timeRange(cafeNights[0].start, cafeNights[0].end) 
       grid-row: auto;
     }
     .coffee {
-      grid-template-columns: 46fr 54fr;
-    }
-    .coffee .words {
-      align-self: center;
-      padding: 4.5rem clamp(2rem, 4vw, 4rem) 4.5rem max(var(--gutter), calc((100vw - var(--page)) / 2 + var(--gutter)));
-    }
-    .coffee .photo {
-      height: 100%;
-      min-height: 40rem;
-      clip-path: polygon(16% 0, 100% 0, 100% 100%, 0 100%);
+      grid-template-columns: 1fr 1.35fr;
+      align-items: center;
+      padding-block: 5rem 3rem;
     }
   }
 </style>

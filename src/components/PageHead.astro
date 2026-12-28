@@ -11,13 +11,15 @@ interface Props {
   alt?: string;
   /** Which part of the photo to keep in view, such as "50% 30%". */
   focus?: string;
+  /** On computers, show the photo smaller, beside the words. For photos too small to fill the whole banner. */
+  beside?: boolean;
 }
-const { light, bold, text, photo, alt = '', focus = '50% 40%' } = Astro.props;
+const { light, bold, text, photo, alt = '', focus = '50% 40%', beside = false } = Astro.props;
 ---
 
-<div class:list={['head', { plain: !photo }]}>
+<div class:list={['head', { plain: !photo, beside }]}>
   {photo && (
-    <Image class="photo" src={photo} alt={alt} widths={[800, 1440, 2160]} sizes="(max-width: 71.99rem) 130vw, 86vw" loading="eager" fetchpriority="high" style={`object-position: ${focus}`} />
+    <Image class="photo" src={photo} alt={alt} widths={[800, 1440, 2160]} sizes={`(max-width: 71.99rem) 130vw, ${beside ? 66 : 86}vw`} loading="eager" fetchpriority="high" style={`object-position: ${focus}`} />
   )}
   <div class="words">
     <h1><span class="light">{light}</span> {bold}</h1>
@@ -91,6 +93,15 @@ const { light, bold, text, photo, alt = '', focus = '50% 40%' } = Astro.props;
       background:
         linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.28) 6rem, transparent 13rem),
         linear-gradient(to right, #000 14%, rgb(0 0 0 / 0.75) 32%, transparent 62%);
+    }
+    .beside .photo {
+      left: 34%;
+      width: 66%;
+    }
+    .beside:not(.plain)::after {
+      background:
+        linear-gradient(to bottom, rgb(0 0 0 / 0.5) 0, rgb(0 0 0 / 0.28) 6rem, transparent 13rem),
+        linear-gradient(to right, #000 34%, rgb(0 0 0 / 0.6) 44%, transparent 60%);
     }
   }
 </style>

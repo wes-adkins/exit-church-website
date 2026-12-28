@@ -5,7 +5,7 @@ import ContactForm from '../components/ContactForm.astro';
 import FifthSunday from '../components/FifthSunday.astro';
 import Services from '../components/Services.astro';
 import ClosureNotice from '../components/ClosureNotice.astro';
-import photo from '../assets/spanish-worship.jpg';
+import photo from '../assets/spanish-banner.jpg';
 import { cafeNights, directionsUrl, fullAddress, phoneLink, services, site } from '../lib/content';
 import { links } from '../lib/links';
 import { clockTime, timeRange } from '../lib/week';
@@ -19,7 +19,7 @@ const first = services.find((s) => s.titleIsSpanish);
 ---
 
 <Page title="Español" lang="es" bannerPage description={`${site.name}, una iglesia nueva en Anderson, Indiana. Servicio en español los domingos${first ? ` a las ${clockTime(first.start)}` : ''} ${fullAddress}.`}>
-  <PageHead light="Una iglesia nueva" bold="para Anderson." text="Aquí hay un lugar para ti y para tu familia." photo={photo} alt="Tres personas cantando y adorando en la plataforma" focus="60% 0%" />
+  <PageHead light="Una iglesia nueva" bold="para Anderson." text="Aquí hay un lugar para ti y para tu familia." photo={photo} alt="Cuatro personas cantando y adorando en la plataforma" focus="72% 0%" beside />
 
   <section class="section">
     <h2><span class="light">Los domingos en</span> {site.address.street}</h2>
